@@ -12,9 +12,9 @@
   --parked: light-dark(#a8a397, #5b6069);
   --step: light-dark(rgb(29 78 216 / 0.26), rgb(138 180 255 / 0.32));
 
-  /* Board width in cells: 0.6 margin track + 1 header + 10 data cells.
-     Keep in sync with the 0.6fr tracks in .board. */
-  --board-units: 11.6;
+  /* Board width in cells: 0.45 margin track + 1 header + 10 data cells.
+     Keep in sync with the 0.45fr tracks in .board. */
+  --board-units: 11.45;
 
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   -webkit-text-size-adjust: 100%;
@@ -46,11 +46,12 @@ body {
   grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-areas: 'result' 'board' 'explain';
   gap: 0.75rem;
+  /* Narrow sides: in portrait the phone's width is what limits the board. */
   padding:
     max(0.75rem, env(safe-area-inset-top))
-    max(0.75rem, env(safe-area-inset-right))
+    max(0.25rem, env(safe-area-inset-right))
     max(0.75rem, env(safe-area-inset-bottom))
-    max(0.75rem, env(safe-area-inset-left));
+    max(0.25rem, env(safe-area-inset-left));
 }
 
 /* Result strip: at the top in portrait, away from the finger. */
@@ -61,20 +62,20 @@ body {
   justify-content: center;
   min-height: 3.5rem;
   text-align: center;
-  font-size: clamp(1.5rem, 7vw, 2.4rem);
+  font-size: clamp(1.25rem, 5.6vmin, 2.4rem);
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 
 .result[data-state='none'] {
-  font-size: clamp(1rem, 4.4vw, 1.3rem);
+  font-size: clamp(1rem, 4.4vmin, 1.3rem);
   font-weight: 400;
   color: var(--muted);
 }
 
 .result[data-state='row'],
 .result[data-state='col'] {
-  font-size: clamp(1.2rem, 5.5vw, 1.8rem);
+  font-size: clamp(1.1rem, 4.8vmin, 1.8rem);
 }
 
 .board-wrap {
@@ -91,9 +92,10 @@ body {
   width: var(--side);
   height: var(--side);
   display: grid;
-  grid-template-columns: minmax(0, 0.6fr) repeat(11, minmax(0, 1fr));
-  grid-template-rows: minmax(0, 0.6fr) repeat(11, minmax(0, 1fr));
-  font-size: calc(var(--side) / var(--board-units) * 0.42);
+  grid-template-columns: minmax(0, 0.45fr) repeat(11, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 0.45fr) repeat(11, minmax(0, 1fr));
+  /* Cell numbers about half a cell tall; "100" still fits when selected. */
+  font-size: calc(var(--side) / var(--board-units) * 0.48);
   font-variant-numeric: tabular-nums;
   touch-action: none;
   user-select: none;
@@ -152,9 +154,14 @@ body {
 .cell[data-selected] {
   z-index: 2;
   font-weight: 800;
-  font-size: 1.15em;
+  font-size: 1.1em;
   box-shadow: inset 0 0 0 0.16em var(--accent);
   border-radius: 0.12em;
+}
+
+/* "100" is the only three-digit product: unscaled, it fits inside the frame. */
+.cell[data-row='10'][data-col='10'][data-selected] {
+  font-size: 1em;
 }
 
 .cell:focus-visible {
@@ -177,12 +184,12 @@ body {
   background: var(--accent);
 }
 .handle-row {
-  width: 72%;
-  height: 46%;
+  width: 90%;
+  height: 40%;
 }
 .handle-col {
-  width: 46%;
-  height: 72%;
+  width: 40%;
+  height: 90%;
 }
 .handle[data-parked] {
   background: var(--parked);
@@ -302,14 +309,15 @@ button:focus-visible {
   justify-content: center;
   /* In em so the reference line (smaller) keeps the same proportions. */
   gap: 0.05em 0.3em;
-  font-size: 1.6rem;
+  /* About 1.4 times the board's numbers on a phone: the table stays the focus. */
+  font-size: 1.3rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 /* The swapped operation's sum, kept above as a reference: smaller and muted. */
 .sum-reference {
-  font-size: 1.2rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--muted);
 }

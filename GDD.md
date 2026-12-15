@@ -35,7 +35,7 @@ Pendiente de observar:
 - Con 6 × 7, ¿fija la fila 6 y cuenta 7? ¿Reconoce que da lo mismo que 7 × 6?
 - ¿Sabe que los encabezados de arriba también indican la columna? ¿Puede encontrar el resultado sin contar?
 - ¿Cómo lee «7 × 6» su escuela: «7 grupos de 6» o «6 repetido 7 veces»?
-- Tamaño de las casillas (unos 29 px en un teléfono de 360 px de ancho). En las pruebas del adulto se sienten «un poco pequeñas, pero usables». Falta la prueba con el niño. Si hace falta más espacio, se puede achicar el margen de las asas.
+- Tamaño de las casillas. En las pruebas del adulto se sentían «un poco pequeñas, pero usables», y la suma y el resultado se veían casi el doble de grandes que los números de la tabla. Tras probar la 0.3 se ajustó: márgenes laterales más finos y margen de las asas más estrecho (casillas de unos 31 px en un teléfono de 360 px), números de las casillas de unos 15 px, y suma y resultado de unos 21 px (alrededor de 1.4 veces). Falta la prueba con el niño.
 
 ## 2. El tablero
 
@@ -320,6 +320,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | `vite-plugin-pwa` como dependencia de desarrollo; registro del service worker escrito a mano | 0.2 |
 | Ver como suma: tarjeta que empieza en cero, con «+», «−», «Intercambiar» y «Cerrar»; sin carrusel; botón y tarjeta debajo de la tabla | 0.3 |
 | «Intercambiar» muestra las dos sumas completas (la anterior como referencia) en lugar de volver a cero | 0.3, tras probarla |
+| La tabla manda en tamaño: casillas más grandes, y suma y resultado a unas 1.4 veces los números de la tabla | 0.3, tras probarla |
 | Dirección de la suma: convención «fila = grupos» (baja por la columna); «Intercambiar» muestra el recorrido por la fila | 0.3 |
 | En horizontal, la tabla va a la izquierda y el resultado y la tarjeta a la derecha | 0.3 |
 | Actualizaciones: se descargan en segundo plano y se aplican solo cuando la app pasa a segundo plano | 0.2 |
