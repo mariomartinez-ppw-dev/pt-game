@@ -1,13 +1,13 @@
 # Tabla pitagórica · Laboratorio de multiplicación
 
-Documento de diseño (GDD) · Borrador 0.3 · 14 de diciembre de 2026 · Nombre provisional  
+Documento de diseño (GDD) · Borrador 0.4 · 15 de diciembre de 2026 · Nombre provisional  
 PWA para teléfonos y tabletas · Español e inglés · Tema claro y oscuro · Uso individual o acompañado
 
 > **Cómo leer este documento.** Es un documento vivo. Las decisiones tienen tres estados: **acordada** (confirmada), **propuesta** (recomendada, a la espera de confirmación) y **pendiente** (abierta). Cada estado se indica en el lugar donde aplica y se resume en la sección 8. La evidencia de uso real (sección 1.1) tiene prioridad sobre las suposiciones del resto del documento.
 
 ## 1. Experiencia que queremos crear
 
-Un niño busca cuánto es 4 × 6. Desliza una guía hasta el 4 y otra hasta el 6. En el cruce lee 24. Al elegir **Ver de otra forma → Suma**, recorre 6, 12, 18 y 24. Después intercambia los factores y llega al mismo número en seis pasos de cuatro. Puede repetirlo, cambiar un factor o dejar el tablero preparado para que otra persona le haga una pregunta.
+Un niño busca cuánto es 4 × 6. Desliza una guía hasta el 4 y otra hasta el 6. En el cruce lee 24. Al elegir **Ver como suma** en el menú, recorre 6, 12, 18 y 24. Después intercambia los factores y llega al mismo número en seis pasos de cuatro. Puede repetirlo, cambiar un factor o dejar el tablero preparado para que otra persona le haga una pregunta.
 
 La experiencia central consiste en **elegir, anticipar, comprobar y explicar**. El niño decide cuándo detenerse. Una consulta de cinco segundos es tan válida como una sesión completa de exploración.
 
@@ -16,6 +16,7 @@ La experiencia central consiste en **elegir, anticipar, comprobar y explicar**. 
 - Cero anuncios, rastreadores, cuentas, compras dentro de la sesión o notificaciones.
 - Una vez preparada la aplicación, todas las actividades funcionan sin internet.
 - Abrir directamente la tabla. Sin tutorial obligatorio, música de fondo, animaciones automáticas, puntos, rachas o cronómetro.
+- **La pantalla principal es la tabla con las guías, y nada más.** Es lo que se usa la mayor parte del tiempo. Toda función para explorar (la suma, tapar, los patrones…) es una modalidad opcional que se elige en el menú. La app siempre abre en la tabla, sin ninguna modalidad activa. *(Acordado, borrador 0.4.)*
 - El adulto puede preparar una actividad y pasar el dispositivo al niño sin cambiar de perfil.
 - La aplicación nunca exige responder una pregunta para seguir explorando.
 
@@ -45,13 +46,13 @@ La primera versión usa factores del 1 al 10. El tamaño queda como constante pa
 
 La aplicación abre directamente en la tabla clásica. El niño puede empezar tocando un número. La pantalla tiene tres elementos.
 
-1. **Menú.** Un botón con icono y texto abre las modalidades. Su etiqueta incluye la modalidad actual, por ejemplo «Menú · Reglas».
+1. **Menú y ajustes.** Un botón con icono y texto abre las modalidades. Su etiqueta incluye la modalidad actual, por ejemplo «Menú · Suma». Un botón con un engranaje abre los ajustes (por ahora, el idioma). Los dos van en la franja de arriba, sin quitarle espacio a la tabla.
 2. **Tabla con guías.** Ocupa la mayor parte de la pantalla. Los encabezados se distinguen por forma y contraste. Las guías (sección 3.1) forman parte del tablero, y un marco señala la casilla seleccionada incluso sin color.
-3. **Resultado.** Fuera del área que cubre el dedo (en vertical, arriba de la tabla), una franja muestra «Tocá una casilla para empezar». Con una sola guía colocada muestra solo esa fila o columna («Fila del 7»). Con las dos guías muestra «4 × 6 = 24» y, cuando exista, «Ver de otra forma».
+3. **Resultado.** Fuera del área que cubre el dedo (en vertical, arriba de la tabla), una franja muestra «Tocá una casilla para empezar». Con una sola guía colocada muestra solo esa fila o columna («Fila del 7»). Con las dos guías muestra «4 × 6 = 24».
 
 No hay barra permanente de herramientas. El mismo tablero sirve para el niño y el adulto. **En la primera versión la tabla siempre cabe entera en la pantalla, sin zoom ni desplazamiento.** Ampliar o desplazar sin perder los encabezados se evaluará solo si las pruebas en teléfono muestran que las casillas son demasiado pequeñas. *(Propuesta: el zoom choca con los gestos del navegador y con el arrastre de las guías.)*
 
-El menú no aparece hasta que haya al menos dos cosas entre las que elegir (entrega 0.5).
+El menú llega en la entrega 0.4, con dos modalidades: Tabla y Suma.
 
 ### 2.2 Un menú visual para descubrir modalidades
 
@@ -76,6 +77,16 @@ La primera prueba incluye las cuatro primeras modalidades. Las demás se incorpo
 - **Miniaturas SVG fijas** que ilustren 4 × 6, en lugar de miniaturas generadas en vivo a partir del tablero.
 - **Sin color decorativo.** La tabla es neutra por defecto y el color aparece solo cuando significa algo (patrones, selección).
 
+*Acordado (borrador 0.4), tras probar la 0.3:* cada iteración agregaba algo visible a la pantalla principal, y la app se iba llenando de funciones sin que nadie lo decidiera. Por eso el menú se adelanta a la 0.4 y fija estas reglas:
+
+1. **Una modalidad a la vez.** Al elegirla, la pantalla muestra solo lo que esa modalidad necesita.
+2. **Cada vez que se abre, la app empieza en Tabla.** No recuerda la última modalidad. El idioma sí se recuerda, porque es una preferencia y no un modo de uso.
+3. **Cada función nueva entra como modalidad del menú**, no como un botón más en la pantalla principal. Si no encaja como modalidad, se discute antes de hacerla.
+4. **En la pantalla principal solo se agregan el botón del menú y el engranaje de ajustes.**
+5. **Los ajustes** (engranaje) van aparte de las modalidades. En la 0.4 solo contienen el idioma, que reemplaza a `?lang=` y al botón de idioma que estaba pendiente.
+6. **Primera versión del menú:** una lista con un icono y un nombre por modalidad. Las miniaturas de la tabla se considerarán cuando haya más modalidades.
+7. Al cambiar de modalidad se conserva la operación seleccionada (sección 2.4).
+
 Elegir una miniatura cierra el menú y activa una sola modalidad. Al volver a abrirlo, una sección plegable «Ajustes de esta vista» ofrece únicamente acciones pertinentes. En Reglas permite modificar las bandas, en Comparar permite elegir series y en Patrones permite cambiar la regla. «Restaurar tablero» queda al final del menú. Cerrar sin elegir conserva el trabajo.
 
 ### 2.3 Ver el mismo resultado de otra forma
@@ -93,6 +104,8 @@ La modalidad determina cómo se manipula el tablero. La representación determin
 | División | 24 ÷ 6 = 4 grupos | Posterior |
 
 *Acordado (entrega 0.3):* mientras solo existan Operación y Suma, no hay carrusel. Debajo de la tabla aparece un botón directo «Ver como suma», en el mismo lugar donde se abre la tarjeta, al alcance del pulgar y sin mover la tabla. Se pasará al carrusel cuando haya tres representaciones o más. La preferencia de «última vista» se aplazará hasta que exista más de una.
+
+*Acordado (borrador 0.4):* «Ver como suma» deja la pantalla principal y pasa a ser una modalidad del menú (Suma). Al elegirla, la tarjeta se abre debajo de la tabla con la operación seleccionada. Sin casilla seleccionada, en su lugar se lee «Tocar una casilla para verla como suma». Tocar otra casilla reinicia la suma sin salir de la modalidad. «Cerrar» vuelve a Tabla. El párrafo siguiente (recordar la última vista entre sesiones) queda descartado: la app siempre empieza en Tabla.
 
 La tarjeta recuerda la última vista elegida en el dispositivo. Si queda abierta en Suma y el niño selecciona 5 × 6, verá cinco grupos de seis sin volver al menú. Si la pliega, permanece plegada hasta que decida abrirla. Al iniciar otra sesión comienza plegada y recupera la preferencia al abrirse.
 
@@ -249,12 +262,15 @@ Plan reordenado en el borrador 0.3 para validar primero el mayor riesgo: el tama
 | 0.1 | Tabla 1–10 con regla horizontal, guía vertical, cruce enmarcado, franja de resultado y teclado. Se prueba en el dispositivo real a través de la red local |
 | 0.2 | PWA: instalable, funciona sin conexión, aviso «Disponible sin conexión», preferencias locales |
 | 0.3 | Ver como suma: paso a paso, añadir y quitar grupo, intercambiar, la serie se ilumina en cada paso |
-| 0.4 | Tapar y revelar casillas, y Comparar en modo Atenuar |
-| 0.5 | Menú y Patrones: Espejo, Mismo resultado, Múltiplos |
-| 0.6 | Prueba en familia con las actividades de la sección 5 y ajustes según lo observado |
-| Después | Contraer, fichas, grupos de puntos, recta numérica, según lo que se observe |
+| 0.4 | Menú (Tabla y Suma como modalidades) y ajustes con engranaje (idioma). «Ver como suma» sale de la pantalla principal |
+| 0.5 | Tapar y revelar, como modalidad |
+| 0.6 | Patrones, como modalidades: Espejo, Mismo resultado, Múltiplos |
+| 0.7 | Prueba en familia con las actividades de la sección 5 y ajustes según lo observado |
+| Después | Comparar (Atenuar y, si hace falta, Contraer), fichas, grupos de puntos, recta numérica, según lo que se observe |
 
-Las entregas 0.1 a 0.6 forman la primera versión del laboratorio. Las siguientes se decidirán tras observar su uso.
+*Reordenado en el borrador 0.4:* el menú se adelanta para que cada función nueva entre como modalidad y no sature la pantalla principal (sección 2.2). Comparar se separa de Tapar: necesita un panel propio para elegir series y no aporta lo suficiente para entrar antes.
+
+Las entregas 0.1 a 0.7 forman la primera versión del laboratorio. Las siguientes se decidirán tras observar su uso.
 
 ### Arquitectura
 
@@ -301,7 +317,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 5. Cerrar la aplicación, activar modo avión y abrirla de nuevo. Probar todas las herramientas entregadas.
 6. Probar en vertical y horizontal, con teclado y con un solo dedo.
 7. Cambiar entre las modalidades con 4 × 6. Comprobar que hay una sola modalidad activa y que la selección sigue en 4 × 6.
-8. Elegir Suma, consultar otro producto y reabrir la aplicación sin conexión. Confirmar que la tarjeta comienza plegada y recupera Suma al abrirla.
+8. Elegir Suma, consultar otro producto y reabrir la aplicación sin conexión. Confirmar que empieza en Tabla, sin modalidad activa, y que conserva el idioma elegido.
 
 **Criterio para ampliar el proyecto.** Si el niño encuentra el resultado pero no logra explicar el recorrido, revisar primero la representación de la suma. Si dos instrumentos producen la misma experiencia, conservar el más sencillo.
 
@@ -324,6 +340,12 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | «Intercambiar» muestra las dos sumas completas (la anterior como referencia) en lugar de volver a cero | 0.3, tras probarla |
 | La tabla manda en tamaño: casillas más grandes, y suma y resultado a unas 1.4 veces los números de la tabla | 0.3, tras probarla |
 | Tarjeta de la suma compacta: título bajo la franja de resultado, «Intercambiar» y «Cerrar» en una fila, mismos tamaños táctiles | 0.3, tras probarla |
+| La pantalla principal es solo la tabla con las guías; toda función para explorar es una modalidad opcional del menú | Borrador 0.4 |
+| La 0.4 es el menú: Tabla y Suma como modalidades, una a la vez; «Ver como suma» sale de la pantalla principal | Borrador 0.4 |
+| La app siempre empieza en Tabla, sin recordar la última modalidad | Borrador 0.4 |
+| Ajustes con un engranaje, aparte del menú; en la 0.4 solo el idioma (Español, English, Según el dispositivo), aplicado al instante sin recargar; se quita `?lang=` | Borrador 0.4 |
+| En la modalidad Suma, «Cerrar» vuelve a Tabla | Borrador 0.4 |
+| Plan: 0.5 Tapar y revelar, 0.6 Patrones, 0.7 prueba en familia; Comparar después | Borrador 0.4 |
 | Dirección de la suma: convención «fila = grupos» (baja por la columna); «Intercambiar» muestra el recorrido por la fila | 0.3 |
 | En horizontal, la tabla va a la izquierda y el resultado y la tarjeta a la derecha | 0.3 |
 | Actualizaciones: se descargan en segundo plano y se aplican solo cuando la app pasa a segundo plano | 0.2 |
@@ -333,7 +355,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Registro de la interfaz en español: infinitivo impersonal («Tocar una casilla») | 14/12/2026 |
 | Orientación principal: vertical | 14/12/2026 |
 | Guías siempre visibles: las asas descansan en el margen hasta que se usan | 14/12/2026 |
-| Idioma en la 0.1: `?lang=es`, `?lang=en` y `?lang=auto` en la dirección, recordado como preferencia. Después, un botón; al final, el cambio irá en el menú | 14/12/2026 |
+| Idioma en la 0.1: `?lang=es`, `?lang=en` y `?lang=auto` en la dirección, recordado como preferencia. *Reemplazado en la 0.4 por los ajustes.* | 14/12/2026 |
 | `vitest` como dependencia de desarrollo | 14/12/2026 |
 
 ### Propuestas (a la espera de confirmación)
@@ -342,22 +364,22 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 |---|---|
 | Fusionar Clásica y Reglas en «Tabla con guías» y descartar Dedos | 2.2 |
 | Tabla siempre completa en pantalla, sin zoom, en la primera versión | 2.1 |
-| Tapar y revelar como herramienta independiente | 3.3 |
+| Tapar y revelar como modalidad independiente de Comparar | 3.3 |
 | Atenuar primero; Contraer después, si hace falta | 3.3 |
 | Quitar «Pares e impares» y dejarlo como sugerencia dentro de Múltiplos de 2 | 3.4 |
 | Sin color decorativo | 2.2 |
-| Plan de entregas reordenado | 6 |
 
 ### Pendientes
 
 | Pregunta | Afecta a |
 |---|---|
 | Lectura escolar de «7 × 6»: confirmar con el niño la convención de la suma | 2, 3.2 |
-| Botón para cambiar de idioma antes del menú (en una iteración posterior a la 0.1) | Interfaz |
 | Posición vertical del tablero en pantallas altas (arriba, centrado o abajo, al alcance del pulgar) | 0.1, según la prueba real |
 
 ### Historial
 
+- **0.4 (entrega 0.4 del código):** menú con Tabla y Suma, ajustes con idioma.
+- **0.4:** principio «la pantalla principal es solo la tabla»; menú adelantado a la 0.4; ajustes con engranaje; plan reordenado.
 - **0.3 (entrega 0.3 del código):** «Ver como suma» y su dirección.
 - **0.3 (entrega 0.2 del código):** PWA sin conexión, política de actualización y publicación en GitHub Pages.
 - **0.3:** observaciones de uso real; regla y guía como instrumento base; propuestas de simplificación; plan reordenado; arquitectura; registro de decisiones; código en inglés, interfaz bilingüe y tema claro/oscuro.

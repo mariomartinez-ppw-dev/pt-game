@@ -2,9 +2,7 @@ import type { Strings } from './i18n';
 import {
   addGroup,
   closeSum,
-  openSum,
   removeGroup,
-  summarize,
   sumView,
   swapFactors,
   type State,
@@ -23,22 +21,28 @@ function make<K extends keyof HTMLElementTagNameMap>(
   return el;
 }
 
+export interface SumCard {
+  render(state: State, t: Strings): void;
+  /** Puts the focus on "+", for when the mode has just been chosen. */
+  focus(): void;
+}
+
 /**
- * "View as a sum" card: builds 4 × 6 as 6 + 6 + 6 + 6, one group at a time,
+ * The 'sum' mode card: builds 4 × 6 as 6 + 6 + 6 + 6, one group at a time,
  * starting from zero. Guides stay on the chosen operation; the board marks
  * the cells of the column reached so far.
  *
  * The card is kept short so the board keeps its size: its title ("4 groups
  * of 6") lives under the result strip, and swap and close share one row.
+ * Without a selected cell, a one-line hint takes its place.
  */
 export function createSumCard(
-  openButton: HTMLButtonElement,
   card: HTMLElement,
   title: HTMLElement,
+  empty: HTMLElement,
   store: Store,
-  t: Strings,
-): (state: State) => void {
-  openButton.textContent = t.viewAsSum;
+  onClose: () => void,
+): SumCard {
   card.setAttribute('aria-labelledby', title.id);
 
   const actions = make('div', 'sum-actions', card);
@@ -46,7 +50,6 @@ export function createSumCard(
   swap.type = 'button';
   const close = make('button', 'sum-close', actions);
   close.type = 'button';
-  close.textContent = t.close;
 
   // After a swap, the previous operation's complete sum stays above as a reference.
   const reference = make('p', 'sum-expression sum-reference', card);
@@ -58,20 +61,14 @@ export function createSumCard(
   const remove = make('button', 'sum-step', controls);
   remove.type = 'button';
   remove.textContent = '−';
-  remove.setAttribute('aria-label', t.removeGroup);
   const progress = make('span', 'sum-progress', controls);
   const add = make('button', 'sum-step sum-add', controls);
   add.type = 'button';
   add.textContent = '+';
-  add.setAttribute('aria-label', t.addGroup);
 
-  openButton.addEventListener('click', () => {
-    store.set(openSum());
-    add.focus();
-  });
   close.addEventListener('click', () => {
     store.set(closeSum());
-    openButton.focus();
+    onClose();
   });
   add.addEventListener('click', () => store.set(addGroup(store.get())));
   remove.addEventListener('click', () => store.set(removeGroup(store.get())));
@@ -88,17 +85,21 @@ export function createSumCard(
 
   let lastKey = '';
 
-  return function render(state: State): void {
+  function render(state: State, t: Strings): void {
     const view = sumView(state);
-    openButton.hidden = view !== null || summarize(state).kind !== 'product';
     card.hidden = view === null;
     title.hidden = view === null;
+    empty.hidden = !(state.mode === 'sum' && view === null);
+    empty.textContent = t.sumEmpty;
     if (!view) {
       lastKey = '';
       return;
     }
 
     title.textContent = t.groupsOf(view.groups, view.size);
+    close.textContent = t.close;
+    add.setAttribute('aria-label', t.addGroup);
+    remove.setAttribute('aria-label', t.removeGroup);
     progress.textContent = t.sumProgress(view.added, view.groups);
     add.disabled = !view.canAdd;
     remove.disabled = !view.canRemove;
@@ -106,7 +107,9 @@ export function createSumCard(
     swap.disabled = !view.canSwap;
 
     const ref = view.reference;
-    const key = JSON.stringify([view.terms, view.total, ref]);
+    // The language (via one of its texts) is part of the key, so a language
+    // change rewrites the accessible texts too.
+    const key = JSON.stringify([view.terms, view.total, ref, t.close]);
     if (key === lastKey) return;
     lastKey = key;
 
@@ -118,5 +121,7 @@ export function createSumCard(
     renderLine(expression, view);
     const current = t.cellLabel(view.added, view.size, view.total);
     live.textContent = ref ? `${t.cellLabel(ref.groups, ref.size, ref.total)}. ${current}` : current;
-  };
+  }
+
+  return { render, focus: () => add.focus() };
 }

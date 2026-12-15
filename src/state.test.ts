@@ -8,25 +8,27 @@ import {
   closeSum,
   createStore,
   initialState,
-  openSum,
   removeGroup,
+  setMode,
   summarize,
   sumView,
   swapFactors,
   type State,
 } from './state';
 
-const at = (row: number, col: number, sum: number | null = null, compare = false): State => ({
-  row,
-  col,
-  sum,
-  compare,
-});
+/** A state; the mode defaults to 'sum' when the sum is open, else 'table'. */
+const at = (
+  row: number,
+  col: number,
+  sum: number | null = null,
+  compare = false,
+  mode: State['mode'] = sum === null ? 'table' : 'sum',
+): State => ({ mode, row, col, sum, compare });
 
 describe('store', () => {
-  it('starts with both guides parked and the sum closed', () => {
+  it('starts in the plain table: guides parked, sum closed', () => {
     expect(createStore().get()).toEqual(initialState);
-    expect(initialState).toEqual(at(0, 0));
+    expect(initialState).toEqual(at(0, 0, null, false, 'table'));
   });
 
   it('moves each guide independently', () => {
@@ -107,12 +109,56 @@ describe('summarize and result text', () => {
   });
 });
 
+describe('modes', () => {
+  it('opens the sum at zero when choosing the sum mode on a selected cell', () => {
+    const store = createStore();
+    store.set({ row: 4, col: 6 });
+    store.set(setMode('sum'));
+    expect(store.get()).toEqual(at(4, 6, 0));
+  });
+
+  it('in sum mode, waits for both guides and then opens at zero', () => {
+    const store = createStore();
+    store.set(setMode('sum'));
+    expect(store.get()).toEqual(at(0, 0, null, false, 'sum'));
+    expect(sumView(store.get())).toBeNull();
+    store.set({ row: 4 });
+    expect(store.get().sum).toBeNull();
+    store.set({ col: 6 });
+    expect(store.get()).toEqual(at(4, 6, 0));
+  });
+
+  it('never opens the sum in table mode', () => {
+    const store = createStore();
+    store.set({ row: 4, col: 6, sum: 3 });
+    expect(store.get()).toEqual(at(4, 6));
+  });
+
+  it('back to the table closes the sum and keeps the selection', () => {
+    const store = createStore();
+    store.set({ row: 4, col: 6 });
+    store.set(setMode('sum'));
+    store.set(addGroup(store.get()));
+    store.set(setMode('table'));
+    expect(store.get()).toEqual(at(4, 6));
+  });
+
+  it('choosing the sum mode again starts it fresh', () => {
+    const store = createStore();
+    store.set({ row: 4, col: 6 });
+    store.set(setMode('sum'));
+    store.set(swapFactors(store.get()));
+    store.set(setMode('sum'));
+    expect(store.get()).toEqual(at(6, 4, 0));
+  });
+});
+
 describe('sum card', () => {
-  /** Opens the sum on row × col and returns the store. */
+  /** Chooses the sum mode on row × col and returns the store. */
   function sumOn(row: number, col: number) {
     const store = createStore();
     store.set({ row, col });
-    store.set(openSum());
+    store.set(setMode('sum'));
     return store;
   }
   const add = (store: ReturnType<typeof createStore>) => store.set(addGroup(store.get()));
@@ -212,7 +258,7 @@ describe('sum card', () => {
     store.set(swapFactors(store.get()));
     store.set(closeSum());
     expect(store.get()).toEqual(at(4, 3));
-    store.set(openSum());
+    store.set(setMode('sum'));
     expect(sumView(store.get())!.reference).toBeNull();
   });
 
@@ -227,16 +273,11 @@ describe('sum card', () => {
     expect(sumView(sumOn(5, 5).get())!.canSwap).toBe(false);
   });
 
-  it('closes without losing the selection, and needs both guides to exist', () => {
+  it('"Close" returns to the table mode without losing the selection', () => {
     const store = sumOn(4, 6);
     add(store);
     store.set(closeSum());
-    expect(store.get()).toEqual(at(4, 6));
+    expect(store.get()).toEqual(at(4, 6, null, false, 'table'));
     expect(sumView(store.get())).toBeNull();
-
-    const single = createStore();
-    single.set({ row: 4 });
-    single.set(openSum());
-    expect(single.get().sum).toBeNull();
   });
 });

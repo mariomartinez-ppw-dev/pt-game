@@ -2,20 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { resolveLanguage, strings } from '.';
 
 describe('resolveLanguage', () => {
-  it('prefers an explicit URL choice', () => {
-    expect(resolveLanguage('en', 'es', ['es-AR'])).toBe('en');
+  it('prefers the language chosen in settings', () => {
+    expect(resolveLanguage('en', ['es-MX'])).toBe('en');
+    expect(resolveLanguage('es', ['en-US'])).toBe('es');
   });
 
-  it('then the stored preference', () => {
-    expect(resolveLanguage(null, 'en', ['es-MX'])).toBe('en');
-    expect(resolveLanguage('auto', 'es', ['en-US'])).toBe('es');
-  });
-
-  it('then the device language: Spanish for any es-*, English otherwise', () => {
-    expect(resolveLanguage(null, undefined, ['es-419'])).toBe('es');
-    expect(resolveLanguage(null, undefined, ['ES'])).toBe('es');
-    expect(resolveLanguage(null, undefined, ['fr-FR', 'es'])).toBe('en');
-    expect(resolveLanguage(null, undefined, [])).toBe('en');
+  it('otherwise follows the device: Spanish for any es-*, English otherwise', () => {
+    expect(resolveLanguage(undefined, ['es-419'])).toBe('es');
+    expect(resolveLanguage(undefined, ['ES'])).toBe('es');
+    expect(resolveLanguage(undefined, ['fr-FR', 'es'])).toBe('en');
+    expect(resolveLanguage(undefined, [])).toBe('en');
   });
 });
 
@@ -27,7 +23,9 @@ describe('strings', () => {
   it('has no empty texts', () => {
     for (const table of Object.values(strings)) {
       for (const value of Object.values(table)) {
-        const text = typeof value === 'function' ? value(2, 3, '6') : value;
+        // Text functions take different arguments; sample values fit them all.
+        const text =
+          typeof value === 'function' ? (value as (...args: unknown[]) => string)(2, 3, '6') : value;
         expect(text.trim()).not.toBe('');
       }
     }

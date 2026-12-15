@@ -55,13 +55,54 @@ body {
 }
 
 /* Result strip: at the top in portrait, away from the finger. Its fixed
-   height holds the sum title too, so opening the sum does not move it. */
+   height holds the sum title too, so opening the sum does not move it.
+   The menu and settings buttons sit at its ends, so the board loses no
+   height to them; equal side tracks keep short results centered. */
 .result-area {
   grid-area: result;
   display: grid;
-  align-content: center;
-  justify-items: center;
+  /* Side tracks never shrink below their button; the middle one wraps. */
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  align-items: center;
+  column-gap: 0.25rem;
   min-height: 3.5rem;
+}
+
+.result-text {
+  grid-column: 2;
+  display: grid;
+  justify-items: center;
+}
+
+.top-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.menu-open {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.settings-open {
+  grid-column: 3;
+  justify-self: end;
+  justify-content: center;
+}
+
+.icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .result {
@@ -267,14 +308,12 @@ button:focus-visible {
   align-content: start;
 }
 
-.sum-open {
-  min-height: 2.75rem;
-  padding: 0.5rem 1.25rem;
-  border: 0.1rem solid var(--accent);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--accent);
-  font-weight: 650;
+/* Sum mode without a selected cell. */
+.sum-empty {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  color: var(--muted);
+  text-align: center;
 }
 
 .sum {
@@ -406,4 +445,123 @@ button:focus-visible {
 .cell[data-current]:not([data-selected]) {
   outline: 0.1em dashed var(--accent);
   outline-offset: -0.22em;
+}
+
+/* --- Menu and settings: dialogs near the top, where their buttons are --- */
+
+.sheet {
+  width: min(100% - 1rem, 24rem);
+  max-height: calc(100% - 2rem);
+  margin: max(3.5rem, env(safe-area-inset-top)) auto auto;
+  padding: 0.25rem 0.75rem 0.75rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.3);
+}
+
+.sheet::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.sheet-close {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+.mode-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mode-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 0.1rem solid transparent;
+  border-radius: 0.75rem;
+  background: var(--header-bg);
+  text-align: start;
+}
+
+/* The current mode: accent border and a check mark, not color alone. */
+.mode-option[aria-current] {
+  border-color: var(--accent);
+}
+
+.mode-option[aria-current] .mode-name::after {
+  content: ' ✓';
+  color: var(--accent);
+}
+
+.mode-option .icon {
+  color: var(--accent);
+}
+
+.mode-text {
+  display: grid;
+}
+
+.mode-name {
+  font-weight: 650;
+}
+
+.mode-hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.choice-group {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice-group legend {
+  padding: 0 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--header-bg);
+  cursor: pointer;
+}
+
+.choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--accent);
 }

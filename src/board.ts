@@ -20,7 +20,8 @@ export interface DataArea {
 
 export interface Board {
   element: HTMLElement;
-  update(state: State): void;
+  /** Texts come with every update so the language can change at any time. */
+  update(state: State, t: Strings): void;
   /** Screen geometry of the data cells, measured on demand. */
   dataArea(): DataArea;
   focusCell(row: number, col: number): void;
@@ -38,9 +39,8 @@ function make(tag: string, className: string, parent: HTMLElement): HTMLElement 
   return el;
 }
 
-export function createBoard(el: HTMLElement, t: Strings): Board {
+export function createBoard(el: HTMLElement): Board {
   el.setAttribute('role', 'grid');
-  el.setAttribute('aria-label', t.boardLabel);
   el.setAttribute('aria-rowcount', String(TABLE_SIZE + 1));
   el.setAttribute('aria-colcount', String(TABLE_SIZE + 1));
 
@@ -60,7 +60,6 @@ export function createBoard(el: HTMLElement, t: Strings): Board {
   headerRow.setAttribute('role', 'row');
   const corner = make('div', 'corner', headerRow);
   corner.setAttribute('role', 'columnheader');
-  corner.setAttribute('aria-label', t.cornerLabel);
   corner.textContent = '×';
   place(corner, LINE_OFFSET, LINE_OFFSET);
 
@@ -99,13 +98,21 @@ export function createBoard(el: HTMLElement, t: Strings): Board {
   let focusable = cells[1][1];
   focusable.tabIndex = 0;
 
-  function update(state: State): void {
+  let lastStrings: Strings | null = null;
+
+  function update(state: State, t: Strings): void {
+    if (t !== lastStrings) {
+      el.setAttribute('aria-label', t.boardLabel);
+      corner.setAttribute('aria-label', t.cornerLabel);
+      lastStrings = t;
+    }
     for (const row of factors()) {
       for (const col of factors()) {
         const view = cellView(state, row, col);
         const cell = cells[row][col];
         if (cell.textContent !== view.text) cell.textContent = view.text;
-        cell.setAttribute('aria-label', t.cellLabel(row, col, view.text));
+        const label = t.cellLabel(row, col, view.text);
+        if (cell.getAttribute('aria-label') !== label) cell.setAttribute('aria-label', label);
         cell.toggleAttribute('data-selected', view.selected);
         cell.toggleAttribute('data-visited', view.visited);
         cell.toggleAttribute('data-current', view.current);

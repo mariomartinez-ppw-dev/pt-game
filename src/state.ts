@@ -1,8 +1,18 @@
 import { TABLE_SIZE, product, repeatedSum } from './math';
 
 /**
+ * Modes chosen in the menu, one at a time. The app always starts in 'table':
+ * the board with its guides and nothing else.
+ */
+export type Mode = 'table' | 'sum';
+
+export const MODES: readonly Mode[] = ['table', 'sum'];
+
+/**
  * Exploration state of the board.
  *
+ * `mode` is the menu choice. In 'sum' mode the sum card is open whenever
+ * both guides are placed.
  * `row` is the horizontal ruler (first factor, number of groups).
  * `col` is the vertical guide (second factor, size of each group).
  * 0 means the guide is parked in the margin and marks no factor.
@@ -12,13 +22,14 @@ import { TABLE_SIZE, product, repeatedSum } from './math';
  * swapped operation (col × row) as a reference.
  */
 export interface State {
+  mode: Mode;
   row: number;
   col: number;
   sum: number | null;
   compare: boolean;
 }
 
-export const initialState: State = { row: 0, col: 0, sum: null, compare: false };
+export const initialState: State = { mode: 'table', row: 0, col: 0, sum: null, compare: false };
 
 type Listener = (state: State) => void;
 
@@ -38,10 +49,12 @@ export function clampIndex(value: number): number {
  * Applies a patch and enforces the invariants:
  * - moving a guide is a new question: an open sum restarts at zero groups
  *   and the comparison is dropped (swap sets both explicitly);
- * - the sum only exists with both guides placed, within 0..row groups;
+ * - the sum only exists in 'sum' mode with both guides placed, within
+ *   0..row groups, and it opens at zero as soon as both guides are placed;
  * - there is nothing to compare while the card is closed.
  */
 export function applyPatch(state: State, patch: Partial<State>): State {
+  const mode = patch.mode ?? state.mode;
   const row = patch.row === undefined ? state.row : clampIndex(patch.row);
   const col = patch.col === undefined ? state.col : clampIndex(patch.col);
   let sum = patch.sum === undefined ? state.sum : patch.sum;
@@ -52,8 +65,10 @@ export function applyPatch(state: State, patch: Partial<State>): State {
   if (sum !== null) {
     sum = row && col ? Math.min(row, Math.max(0, Math.trunc(sum) || 0)) : null;
   }
+  if (mode !== 'sum') sum = null;
+  else if (sum === null && row && col) sum = 0;
   if (sum === null) compare = false;
-  return { row, col, sum, compare };
+  return { mode, row, col, sum, compare };
 }
 
 export function createStore(initial: State = initialState): Store {
@@ -64,6 +79,7 @@ export function createStore(initial: State = initialState): Store {
     set(patch) {
       const next = applyPatch(state, patch);
       if (
+        next.mode === state.mode &&
         next.row === state.row &&
         next.col === state.col &&
         next.sum === state.sum &&
@@ -78,10 +94,12 @@ export function createStore(initial: State = initialState): Store {
   };
 }
 
-// --- Sum card actions (patches for store.set) ---
+// --- Actions (patches for store.set) ---
 
-export const openSum = (): Partial<State> => ({ sum: 0, compare: false });
-export const closeSum = (): Partial<State> => ({ sum: null });
+/** Choosing a mode starts it fresh: the sum opens at zero, with no comparison. */
+export const setMode = (mode: Mode): Partial<State> => ({ mode, sum: null, compare: false });
+/** "Close" on the sum card leaves the mode and returns to the plain table. */
+export const closeSum = (): Partial<State> => ({ mode: 'table' });
 export const addGroup = (state: State): Partial<State> => ({ sum: (state.sum ?? 0) + 1 });
 export const removeGroup = (state: State): Partial<State> => ({ sum: (state.sum ?? 0) - 1 });
 /**
