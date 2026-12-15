@@ -3,6 +3,7 @@ import { createBoard } from './board';
 import { attachGuides } from './guides';
 import { isLang, resolveLanguage, strings, type Lang } from './i18n';
 import { loadPrefs, savePrefs } from './prefs';
+import { registerServiceWorker } from './pwa';
 import { renderResult } from './result';
 import { createStore } from './state';
 
@@ -41,3 +42,13 @@ function render(): void {
 attachGuides(board, store);
 store.subscribe(render);
 render();
+
+// Shown once, only after every essential file is cached. Tap or wait to dismiss.
+const STATUS_DURATION_MS = 6000;
+const statusEl = document.querySelector<HTMLElement>('#status')!;
+statusEl.addEventListener('click', () => (statusEl.hidden = true));
+registerServiceWorker(() => {
+  statusEl.textContent = t.offlineReady;
+  statusEl.hidden = false;
+  setTimeout(() => (statusEl.hidden = true), STATUS_DURATION_MS);
+});

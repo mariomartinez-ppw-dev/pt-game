@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#1d4ed8"/>
+<rect x="72" y="256.0" width="368.0" height="92.0" fill="#6183e4"/>
+<rect x="164.0" y="72" width="92.0" height="368.0" fill="#6183e4"/>
+<line x1="72" y1="72.0" x2="440.0" y2="72.0" stroke="#a9bdf1" stroke-width="6"/>
+<line x1="72.0" y1="72" x2="72.0" y2="440.0" stroke="#a9bdf1" stroke-width="6"/>
+<line x1="72" y1="164.0" x2="440.0" y2="164.0" stroke="#a9bdf1" stroke-width="6"/>
+<line x1="164.0" y1="72" x2="164.0" y2="440.0" stroke="#a9bdf1" stroke-width="6"/>
+<line x1="72" y1="256.0" x2="440.0" y2="256.0" stroke="#a9bdf1" stroke-width="6"/>
+<line x1="256.0" y1="72" x2="256.0" y2="440.0" stroke="#a9bdf1" stroke-width="6"/>
+<line x1="72" y1="348.0" x2="440.0" y2="348.0" stroke="#a9bdf1" stroke-width="6"/>
+<line x1="348.0" y1="72" x2="348.0" y2="440.0" stroke="#a9bdf1" stroke-width="6"/>
+<line x1="72" y1="440.0" x2="440.0" y2="440.0" stroke="#a9bdf1" stroke-width="6"/>
+<line x1="440.0" y1="72" x2="440.0" y2="440.0" stroke="#a9bdf1" stroke-width="6"/>
+<rect x="174.0" y="266.0" width="72.0" height="72.0" rx="14" fill="#ffffff"/>
+</svg>

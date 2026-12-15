@@ -4,6 +4,7 @@ export const es = {
   boardLabel: 'Tabla de multiplicar del 1 al 10',
   cornerLabel: 'Filas por columnas',
   hint: 'Tocar una casilla o deslizar una guía',
+  offlineReady: 'Disponible sin conexión',
   rowOnly: (row: number) => `Fila del ${row}`,
   colOnly: (col: number) => `Columna del ${col}`,
   operation: (row: number, col: number, result: string) => `${row} × ${col} = ${result}`,

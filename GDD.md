@@ -266,11 +266,12 @@ No se crean abstracciones (registros de instrumentos, plugins) hasta que haya tr
 ### Reglas técnicas
 
 - Separar los factores reales, la selección, la visibilidad de las casillas y la presentación. Calcular cada producto a partir de sus dos factores.
-- Incluir manifiesto, iconos y un service worker que guarde todos los recursos esenciales. Evitar fuentes, bibliotecas y servicios externos en tiempo de ejecución. Se usan fuentes del sistema. *(Propuesta: generar el service worker con `vite-plugin-pwa`, una dependencia que solo actúa al compilar, porque conoce los nombres con hash que genera Vite y actualiza la caché de forma atómica.)*
+- Incluir manifiesto, iconos y un service worker que guarde todos los recursos esenciales. Evitar fuentes, bibliotecas y servicios externos en tiempo de ejecución. Se usan fuentes del sistema. El service worker lo genera `vite-plugin-pwa` al compilar, porque conoce los nombres con hash de Vite y actualiza la caché de forma atómica. El registro está escrito a mano (`src/pwa.ts`), así que la app no carga ninguna librería del plugin.
 - Textos de la interfaz en `src/i18n/es.ts` y `src/i18n/en.ts`, con tipos que avisan si falta una clave. No hay textos visibles en el código y no se usa librería de traducción.
 - Colores como variables CSS con `light-dark()` y `color-scheme: light dark`. Cada elemento visual se comprueba en los dos temas.
 - Las guías usan `touch-action: none` solo en las zonas que se arrastran, además de captura del puntero y ajuste a cada casilla.
 - La primera carga requiere conexión. Mostrar «Disponible sin conexión» solo después de verificar la caché completa. Una actualización incompleta debe conservar la versión funcional anterior.
+- **Política de actualización:** la versión nueva se descarga en segundo plano y espera. Se aplica solo cuando la app pasa a segundo plano, así que nunca se recarga mientras se usa. Al volver, se abre la versión nueva con la tabla limpia; la exploración no se guarda.
 - Guardar únicamente preferencias locales. Abrir una sesión nueva con la tabla completa. «Restaurar» limpia la exploración y conserva las preferencias de accesibilidad.
 - Toda acción de arrastre tendrá alternativa por toque. Evitar depender de gestos simultáneos, color, sonido o vibración.
 
@@ -311,6 +312,9 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | No mostrar valores intermedios durante el recorrido | Observación 1 (§1.1) |
 | Primer factor = fila, segundo factor = columna | Observación 1 (§1.1) |
 | Repositorio git, con un commit por cada iteración aprobada | 14/12/2026 |
+| Repositorio público en GitHub con licencia MIT, y publicación en GitHub Pages con GitHub Actions al hacer push a `main` (solo si pasan las pruebas) | 14/12/2026 |
+| `vite-plugin-pwa` como dependencia de desarrollo; registro del service worker escrito a mano | 0.2 |
+| Actualizaciones: se descargan en segundo plano y se aplican solo cuando la app pasa a segundo plano | 0.2 |
 | Todo el código en inglés (identificadores, comentarios, archivos, commits) | 14/12/2026 |
 | Interfaz en español e inglés desde la primera versión; idioma inicial según el dispositivo | 14/12/2026 |
 | La app sigue el tema claro u oscuro del dispositivo, sin selector manual en la primera versión | 14/12/2026 |
@@ -332,7 +336,6 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Quitar «Pares e impares» y dejarlo como sugerencia dentro de Múltiplos de 2 | 3.4 |
 | Sin color decorativo | 2.2 |
 | Plan de entregas reordenado | 6 |
-| `vite-plugin-pwa` (desde 0.2), solo de desarrollo | 6 |
 
 ### Pendientes
 
@@ -344,5 +347,6 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.3 (entrega 0.2 del código):** PWA sin conexión, política de actualización y publicación en GitHub Pages.
 - **0.3:** observaciones de uso real; regla y guía como instrumento base; propuestas de simplificación; plan reordenado; arquitectura; registro de decisiones; código en inglés, interfaz bilingüe y tema claro/oscuro.
 - **0.2:** borrador inicial.

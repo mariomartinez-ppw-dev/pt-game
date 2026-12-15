@@ -1,8 +1,43 @@
+import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
-// Production builds are served from GitHub Pages at /pt-game/.
-export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/pt-game/' : '/',
+// Production builds (and `vite preview`) are served at /pt-game/, like GitHub Pages.
+// The dev server stays at the root.
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === 'build' || isPreview ? '/pt-game/' : '/',
+  plugins: [
+    VitePWA({
+      // The waiting worker is activated by src/pwa.ts, never mid-session.
+      registerType: 'prompt',
+      // Registration is hand-written in src/pwa.ts (no workbox-window at runtime).
+      injectRegister: false,
+      // Manifest and its icons are precached automatically; add the rest here.
+      includeAssets: ['apple-touch-icon.png'],
+      manifest: {
+        name: 'Tabla pitagórica',
+        short_name: 'Tabla',
+        description: 'Laboratorio de la tabla de multiplicar. Sin anuncios, sin cuentas, sin conexión.',
+        lang: 'es',
+        display: 'standalone',
+        start_url: '.',
+        scope: '.',
+        background_color: '#fbfaf7',
+        // Matches --bg (light). Pages override it per theme with <meta name="theme-color">.
+        theme_color: '#fbfaf7',
+        icons: [
+          { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{html,js,css,svg}'],
+        cleanupOutdatedCaches: true,
+        // Never serve the app shell for unknown files.
+        navigateFallbackDenylist: [/\.[a-z0-9]+$/i],
+      },
+    }),
+  ],
   test: {
     include: ['src/**/*.test.ts'],
   },

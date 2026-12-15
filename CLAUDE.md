@@ -51,7 +51,7 @@ Una PWA educativa basada en la tabla pitagórica de multiplicación: un laborato
 
 ## Stack
 
-Vite, TypeScript (strict), HTML semántico, CSS Grid, SVG cuando haga falta, Pointer Events, PWA y `localStorage`. **Sin framework.** Cada dependencia nueva se justifica y se acuerda primero. Las previstas son `vitest`, y `vite-plugin-pwa` a partir de la entrega 0.2; ambas solo de desarrollo.
+Vite, TypeScript (strict), HTML semántico, CSS Grid, SVG cuando haga falta, Pointer Events, PWA y `localStorage`. **Sin framework.** Cada dependencia nueva se justifica y se acuerda primero. Las actuales son `vitest` y `vite-plugin-pwa`, ambas solo de desarrollo. La app publicada no carga ninguna librería.
 
 Diseño mobile-first para teléfono, tableta y escritorio. En la primera versión la tabla siempre cabe entera en la pantalla, sin zoom.
 
@@ -80,7 +80,19 @@ Evita la sobreingeniería. No crees abstracciones (registros, plugins, jerarquí
 - `npm run dev -- --host`: servidor de desarrollo, accesible desde el teléfono en la red local.
 - `npm test`: Vitest (funciones puras: matemática, estado, textos).
 - `npm run typecheck`: TypeScript 7 (`tsc --noEmit`).
-- `npm run build` y `npm run preview`: compilación de producción, con comprobación de tipos. Necesaria para probar la PWA sin conexión desde la entrega 0.2.
+- `npm run build` y `npm run preview`: compilación de producción, con comprobación de tipos. La vista previa se sirve en `http://localhost:4173/pt-game/`, igual que en GitHub Pages. El service worker solo existe en producción; en `npm run dev` no se registra.
+- Para probar la PWA sin conexión, usar la compilación (vista previa o el sitio publicado). Ojo: `vite preview` responde `index.html` con código 200 a cualquier archivo que no existe, así que no sirve para probar actualizaciones incompletas. Para eso hace falta un servidor estático que responda 404.
+
+## Publicación
+
+- Repositorio público: https://github.com/mariomartinez-ppw-dev/pt-game (licencia MIT).
+- Cada push a `main` ejecuta `.github/workflows/deploy.yml`: `npm ci`, pruebas, compilación y publicación en https://mariomartinez-ppw-dev.github.io/pt-game/. Si algo falla, no se publica.
+- En este repositorio, git usa el correo anónimo de GitHub. No subas datos personales: el repositorio es público.
+
+## PWA
+
+- Iconos: `public/icon.svg` es la fuente. Los PNG (`pwa-192`, `pwa-512`, `maskable-512` y `apple-touch-icon`) se generan con ImageMagick (`convert -density 384 …`). Usar colores sólidos, porque ImageMagick ignora `fill-opacity`. La versión *maskable* mantiene el contenido dentro del 80 % central.
+- Las actualizaciones se aplican solo cuando la app pasa a segundo plano (`src/pwa.ts`). No hay que recargar la página mientras se usa.
 
 ## Verificación
 

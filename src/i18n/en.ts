@@ -5,6 +5,7 @@ export const en: Strings = {
   boardLabel: 'Multiplication table from 1 to 10',
   cornerLabel: 'Rows times columns',
   hint: 'Tap a cell or slide a guide',
+  offlineReady: 'Available offline',
   rowOnly: (row) => `Row ${row}`,
   colOnly: (col) => `Column ${col}`,
   operation: (row, col, result) => `${row} × ${col} = ${result}`,

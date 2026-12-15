@@ -181,3 +181,24 @@ body {
 .handle[data-parked] {
   background: var(--parked);
 }
+
+/* One-time "available offline" note, in the empty space below the board. */
+.status {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--header-bg);
+  color: var(--fg);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.status::before {
+  content: '✓ ';
+  color: var(--accent);
+  font-weight: 700;
+}
