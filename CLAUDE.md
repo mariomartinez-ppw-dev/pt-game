@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guía para trabajar en este repositorio. La visión del producto, las decisiones y el plan de entregas están en **GDD.md**. Léelo antes de proponer o implementar cualquier cosa. La sección 8 (registro de decisiones) indica qué está acordado, qué está propuesto y qué sigue pendiente.
+Guía para trabajar en este repositorio. La visión del producto, las decisiones y el plan de entregas están en **GDD.md**. Léelo antes de proponer o implementar cualquier cosa. La sección 9 (registro de decisiones) indica qué está acordado, qué está propuesto y qué sigue pendiente.
 
 ## Qué es
 
@@ -13,6 +13,7 @@ Una PWA educativa basada en la tabla pitagórica de multiplicación: un laborato
 - Sin gamificación: ni puntos, ni rachas, ni cronómetros, ni música, ni tutoriales obligatorios.
 - La app abre directamente en la tabla. Divulgación progresiva: la interfaz no se satura y las herramientas se descubren de forma natural.
 - **La pantalla principal es la tabla con las guías, y nada más.** Toda función para explorar es una modalidad opcional del menú, una a la vez, y la app siempre empieza en Tabla. No agregues botones a la pantalla principal: además del menú, solo existe el engranaje de ajustes (GDD §2.2).
+- **La inquietud original manda: saber cómo se obtiene el resultado de una multiplicación.** Las modalidades se agrupan en tres secciones del menú (GDD §1): **Entender el resultado** (Tabla, Suma, Tapar, Grupos…: cómo se obtiene un resultado concreto), **Curiosidades** (propiedades: Intercambiar, Mismo resultado, Múltiplos…) y **Taller** (pintar la tabla e imprimirla). Prioridad: Entender, luego Taller; las curiosidades, de una en una y según la prueba real. Al proponer algo nuevo, decir en qué sección va.
 - Toda acción de arrastre tiene una alternativa por toque y por teclado. Nada depende solo del color, el sonido, la vibración o los gestos con varios dedos.
 - **La evidencia de uso real (GDD §1.1) tiene prioridad sobre las suposiciones del diseño.**
 
@@ -27,7 +28,7 @@ Una PWA educativa basada en la tabla pitagórica de multiplicación: un laborato
   6. Resumir los cambios.
   7. **Detenerse y esperar la aprobación** antes de seguir.
 - No adelantar funciones de entregas futuras del GDD.
-- Mantener una actitud crítica: si algo del GDD parece redundante, pedagógicamente dudoso o perjudicial para la experiencia, decirlo y argumentarlo. El GDD es un documento vivo. Al cerrar decisiones, actualizar su sección 8.
+- Mantener una actitud crítica: si algo del GDD parece redundante, pedagógicamente dudoso o perjudicial para la experiencia, decirlo y argumentarlo. El GDD es un documento vivo. Al cerrar decisiones, actualizar su sección 9.
 - La comunicación con el usuario y la documentación del proyecto (GDD.md, CLAUDE.md) van en **español**.
 
 ## Idioma del código
@@ -74,7 +75,7 @@ Evita la sobreingeniería. No crees abstracciones (registros, plugins, jerarquí
 
 - Factores del 1 al 10 (`SIZE` es una constante).
 - **Primer factor = fila, segundo factor = columna.** La fila indica cuántos grupos hay y la columna cuántos elementos tiene cada grupo. Se respeta en explicaciones, recorridos y ARIA. (Falta confirmar la lectura que usa la escuela; ver GDD §1.1.)
-- Ver como suma (GDD §3.2): es la modalidad `'sum'` del menú. La suma baja por la columna (fila = grupos) y empieza en cero. Mover una guía la reinicia a cero, porque es una pregunta nueva. «Intercambiar» no la reinicia: muestra la suma intercambiada completa y deja la anterior como referencia (`compare` en el estado). Las casillas recorridas las marca `cellView` (`visited` y `current`). El total se lee de la tabla a través de `cellView`, no se calcula aparte.
+- Ver como suma (GDD §3.2): es la modalidad `'sum'` del menú. La suma baja por la columna (fila = grupos) y empieza en cero. Mover una guía la reinicia a cero, porque es una pregunta nueva. «Intercambiar» no la reinicia: muestra la suma intercambiada completa y deja la anterior como referencia (`compare` en el estado). *Acordado en el borrador 0.5:* «Intercambiar» saldrá de la tarjeta y será una curiosidad propia (GDD §4.1); hasta esa entrega sigue en el código. Las casillas recorridas las marca `cellView` (`visited` y `current`). El total se lee de la tabla a través de `cellView`, no se calcula aparte.
 - Tapar (GDD §3.3): modalidad `'cover'`. Solo se tapa el cruce de las guías hasta «Revelar» (`revealed` en el estado); mover una guía vuelve a taparlo. `cellView` devuelve `hidden` y el texto «?», así que la tabla, la franja y ARIA nunca ven el producto. Su panel no tiene «Cerrar».
 - Las modalidades se cambian **solo desde el menú**: ningún panel tiene «Cerrar».
 - Instrumento base (GDD §3.1): una regla horizontal fija sobre una fila y una guía vertical que avanza casilla por casilla y se puede arrastrar desde cualquier punto de su banda. Tocar una casilla coloca las dos a la vez. Con una sola guía nunca se inventa el segundo factor.
@@ -101,7 +102,7 @@ Evita la sobreingeniería. No crees abstracciones (registros, plugins, jerarquí
 
 ## Verificación
 
-Antes de dar por terminada una entrega, recorre las comprobaciones de GDD §7 que le correspondan. Como mínimo:
+Antes de dar por terminada una entrega, recorre las comprobaciones de GDD §8 que le correspondan. Como mínimo:
 
 - Pruebas de las funciones matemáticas y de `cellView` (los 100 productos y el intercambio de factores).
 - Revisar la interfaz en español y en inglés, con tema claro y con tema oscuro.

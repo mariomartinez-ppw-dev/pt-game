@@ -1,22 +1,38 @@
 # Tabla pitagórica · Laboratorio de multiplicación
 
-Documento de diseño (GDD) · Borrador 0.4 · 15 de diciembre de 2026 · Nombre provisional  
+Documento de diseño (GDD) · Borrador 0.5 · 15 de diciembre de 2026 · Nombre provisional  
 PWA para teléfonos y tabletas · Español e inglés · Tema claro y oscuro · Uso individual o acompañado
 
-> **Cómo leer este documento.** Es un documento vivo. Las decisiones tienen tres estados: **acordada** (confirmada), **propuesta** (recomendada, a la espera de confirmación) y **pendiente** (abierta). Cada estado se indica en el lugar donde aplica y se resume en la sección 8. La evidencia de uso real (sección 1.1) tiene prioridad sobre las suposiciones del resto del documento.
+> **Cómo leer este documento.** Es un documento vivo. Las decisiones tienen tres estados: **acordada** (confirmada), **propuesta** (recomendada, a la espera de confirmación) y **pendiente** (abierta). Cada estado se indica en el lugar donde aplica y se resume en la sección 9. La evidencia de uso real (sección 1.1) tiene prioridad sobre las suposiciones del resto del documento.
 
 ## 1. Experiencia que queremos crear
 
-Un niño busca cuánto es 4 × 6. Desliza una guía hasta el 4 y otra hasta el 6. En el cruce lee 24. Al elegir **Ver como suma** en el menú, recorre 6, 12, 18 y 24. Después intercambia los factores y llega al mismo número en seis pasos de cuatro. Puede repetirlo, cambiar un factor o dejar el tablero preparado para que otra persona le haga una pregunta.
+**La inquietud original:** saber cómo se obtiene el resultado de dos números que se multiplican. Todo lo que entra en la aplicación tiene que ayudar a responderla, o declararse como lo que es: una curiosidad o un juego creativo.
+
+Un niño busca cuánto es 4 × 6. Desliza una guía hasta el 4 y otra hasta el 6. En el cruce lee 24. Al elegir **Suma** en el menú, construye 6, 12, 18 y 24. Si quiere, lo ve como cuatro filas de seis puntos. Más tarde descubre, como curiosidad, que 6 × 4 también da 24. Otro día pinta la tabla a su gusto y la imprime.
 
 La experiencia central consiste en **elegir, anticipar, comprobar y explicar**. El niño decide cuándo detenerse. Una consulta de cinco segundos es tan válida como una sesión completa de exploración.
+
+### Tres secciones *(acordado, borrador 0.5)*
+
+Las modalidades del menú se organizan en tres secciones, en este orden:
+
+| Sección | Para qué sirve | Modalidades |
+|---|---|---|
+| **Entender el resultado** | Resolver la operación y ver de otra forma cómo se obtiene | Tabla, Suma, Tapar *(propuesta)*, Grupos (rectángulo), Saltos, División |
+| **Curiosidades** | Propiedades y regularidades de la tabla: interesantes, pero no responden «¿cómo se obtiene?» | Intercambiar (conmutatividad), Mismo resultado, Múltiplos, Comparar filas y columnas, Diagonal |
+| **Taller** | Decorar la tabla con colores y llevársela impresa | Pintar, Imprimir |
+
+Criterio para clasificar una idea nueva: si ayuda a obtener o explicar **un** resultado concreto, va en Entender. Si muestra una propiedad de **muchos** resultados, va en Curiosidades. Si el niño la transforma a su gusto, va en Taller. Las ideas que no encajan se discuten antes de hacerlas.
+
+Prioridad: primero Entender, después Taller y por último Curiosidades. Las curiosidades se suman de una en una y solo si la prueba real muestra que despiertan preguntas.
 
 ### Compromisos del producto
 
 - Cero anuncios, rastreadores, cuentas, compras dentro de la sesión o notificaciones.
-- Una vez preparada la aplicación, todas las actividades funcionan sin internet.
+- Una vez preparada la aplicación, todas las actividades funcionan sin internet, incluida la impresión.
 - Abrir directamente la tabla. Sin tutorial obligatorio, música de fondo, animaciones automáticas, puntos, rachas o cronómetro.
-- **La pantalla principal es la tabla con las guías, y nada más.** Es lo que se usa la mayor parte del tiempo. Toda función para explorar (la suma, tapar, los patrones…) es una modalidad opcional que se elige en el menú. La app siempre abre en la tabla, sin ninguna modalidad activa. *(Acordado, borrador 0.4.)*
+- **La pantalla principal es la tabla con las guías, y nada más.** Es lo que se usa la mayor parte del tiempo. Toda función es una modalidad opcional que se elige en el menú. La app siempre abre en la tabla, sin ninguna modalidad activa. *(Acordado, borrador 0.4.)*
 - El adulto puede preparar una actividad y pasar el dispositivo al niño sin cambiar de perfil.
 - La aplicación nunca exige responder una pregunta para seguir explorando.
 
@@ -31,96 +47,60 @@ Conclusiones para el diseño:
 - Elige el segundo factor **contando casillas**. Una guía que avanza casilla por casilla le ayuda a contar. No hace falta mostrarle valores intermedios.
 - Se desplaza **a lo largo de la fila**, no por el borde superior. La guía vertical tiene que poder arrastrarse desde cualquier punto de la banda.
 
+**Observación 2 · Pruebas del adulto en el teléfono (0.3 a 0.5).** Cada entrega agregaba algo visible y la app empezaba a saturarse; de ahí el menú (§2.2). «Tapar» resultó divertido. Al revisar el plan de Patrones, varias funciones se percibieron como curiosidades más que como respuestas a la inquietud original; de ahí las tres secciones.
+
 Pendiente de observar:
 
 - Con 6 × 7, ¿fija la fila 6 y cuenta 7? ¿Reconoce que da lo mismo que 7 × 6?
 - ¿Sabe que los encabezados de arriba también indican la columna? ¿Puede encontrar el resultado sin contar?
 - ¿Cómo lee «7 × 6» su escuela: «7 grupos de 6» o «6 repetido 7 veces»?
-- Tamaño de las casillas. En las pruebas del adulto se sentían «un poco pequeñas, pero usables», y la suma y el resultado se veían casi el doble de grandes que los números de la tabla. Tras probar la 0.3 se ajustó: márgenes laterales más finos y margen de las asas más estrecho (casillas de unos 31 px en un teléfono de 360 px), números de las casillas de unos 15 px, y suma y resultado de unos 21 px (alrededor de 1.4 veces). Falta la prueba con el niño.
+- En Tapar, ¿usa las casillas vecinas como pista?
+- Tamaño de las casillas. En las pruebas del adulto se sentían «un poco pequeñas, pero usables». Tras probar la 0.3 se ajustó: casillas de unos 31 px en un teléfono de 360 px, números de unos 15 px, y suma y resultado de unos 21 px. Falta la prueba con el niño.
 
-## 2. El tablero
+## 2. El tablero y el menú
 
 La primera versión usa factores del 1 al 10. El tamaño queda como constante para poder probar más adelante 0–10 o 1–12. El primer factor es la fila y el segundo es la columna, que coincide con el orden que usa el niño (sección 1.1). La fila indica cuántos grupos hay y la columna indica cuántos elementos contiene cada grupo. Esta convención se mantiene en las explicaciones, los recorridos y las etiquetas de accesibilidad. *(Pendiente: confirmar que la lectura «grupos de» coincide con la de la escuela.)*
 
 ### 2.1 Pantalla principal
 
-La aplicación abre directamente en la tabla clásica. El niño puede empezar tocando un número. La pantalla tiene tres elementos.
+La aplicación abre directamente en la tabla. El niño puede empezar tocando un número. La pantalla tiene tres elementos.
 
 1. **Menú y ajustes.** Un botón con icono y texto abre las modalidades. Su etiqueta incluye la modalidad actual, por ejemplo «Menú · Suma». Un botón con un engranaje abre los ajustes (por ahora, el idioma). Los dos van en la franja de arriba, sin quitarle espacio a la tabla.
 2. **Tabla con guías.** Ocupa la mayor parte de la pantalla. Los encabezados se distinguen por forma y contraste. Las guías (sección 3.1) forman parte del tablero, y un marco señala la casilla seleccionada incluso sin color.
-3. **Resultado.** Fuera del área que cubre el dedo (en vertical, arriba de la tabla), una franja muestra «Tocá una casilla para empezar». Con una sola guía colocada muestra solo esa fila o columna («Fila del 7»). Con las dos guías muestra «4 × 6 = 24».
+3. **Resultado.** Fuera del área que cubre el dedo (en vertical, arriba de la tabla), una franja muestra la indicación inicial. Con una sola guía colocada muestra solo esa fila o columna («Fila del 7»). Con las dos guías muestra «4 × 6 = 24».
 
-No hay barra permanente de herramientas. El mismo tablero sirve para el niño y el adulto. **En la primera versión la tabla siempre cabe entera en la pantalla, sin zoom ni desplazamiento.** Ampliar o desplazar sin perder los encabezados se evaluará solo si las pruebas en teléfono muestran que las casillas son demasiado pequeñas. *(Propuesta: el zoom choca con los gestos del navegador y con el arrastre de las guías.)*
+No hay barra permanente de herramientas. El mismo tablero sirve para el niño y el adulto. **En la primera versión la tabla siempre cabe entera en la pantalla, sin zoom ni desplazamiento.** *(Propuesta: el zoom choca con los gestos del navegador y con el arrastre de las guías.)*
 
-El menú llega en la entrega 0.4, con dos modalidades: Tabla y Suma.
+### 2.2 El menú
 
-### 2.2 Un menú visual para descubrir modalidades
-
-Al abrir el menú aparece una galería de miniaturas del propio tablero. Todas ilustran la misma operación para que se entienda qué cambia. La modalidad activa lleva una marca. «Clásica» siempre aparece primero. Solo se muestran las opciones ya disponibles.
-
-| Modalidad | Miniatura para 4 × 6 | Invitación al niño |
-|---|---|---|
-| Clásica | Casilla 24 enmarcada | Tocá un resultado |
-| Reglas | Dos bandas que se cruzan en 24 | Deslizá las reglas |
-| Comparar | Columnas 2, 4 y 6 juntas | Elegí las tablas que querés ver |
-| Patrones | Varias casillas con 24 marcadas | Buscá números que se repiten |
-| Fichas | Una ficha 24 junto a un hueco | Completá el tablero |
-| Áreas | Rectángulo de cuatro filas y seis columnas | Contá los puntos |
-| Dedos | Dos recorridos hasta el cruce | Seguí los caminos |
-
-La primera prueba incluye las cuatro primeras modalidades. Las demás se incorporarán si aportan una forma distinta de investigar. Los colores son una opción de vista dentro del menú. No necesitan otra modalidad.
-
-**Propuestas 0.3 sobre el menú:**
-
-- **Fusionar Clásica y Reglas.** Tocar una casilla ya coloca las dos guías. Arrastrar una guía es solo otra forma de mover la misma selección, y la observación de la sección 1.1 muestra que las guías son el uso natural, no una modalidad aparte. El tablero base sería «Tabla con guías» y se simplifican las reglas de la sección 2.4.
-- **Descartar Dedos.** Es redundante con las guías.
-- **Miniaturas SVG fijas** que ilustren 4 × 6, en lugar de miniaturas generadas en vivo a partir del tablero.
-- **Sin color decorativo.** La tabla es neutra por defecto y el color aparece solo cuando significa algo (patrones, selección).
-
-*Acordado (borrador 0.4), tras probar la 0.3:* cada iteración agregaba algo visible a la pantalla principal, y la app se iba llenando de funciones sin que nadie lo decidiera. Por eso el menú se adelanta a la 0.4 y fija estas reglas:
+*Acordado (borrador 0.4), tras probar la 0.3:* cada iteración agregaba algo visible a la pantalla principal, y la app se iba llenando de funciones sin que nadie lo decidiera. El menú fija estas reglas:
 
 1. **Una modalidad a la vez.** Al elegirla, la pantalla muestra solo lo que esa modalidad necesita.
 2. **Cada vez que se abre, la app empieza en Tabla.** No recuerda la última modalidad. El idioma sí se recuerda, porque es una preferencia y no un modo de uso.
 3. **Cada función nueva entra como modalidad del menú**, no como un botón más en la pantalla principal. Si no encaja como modalidad, se discute antes de hacerla.
 4. **En la pantalla principal solo se agregan el botón del menú y el engranaje de ajustes.**
-5. **Los ajustes** (engranaje) van aparte de las modalidades. En la 0.4 solo contienen el idioma, que reemplaza a `?lang=` y al botón de idioma que estaba pendiente.
-6. **Primera versión del menú:** una lista con un icono y un nombre por modalidad. Las miniaturas de la tabla se considerarán cuando haya más modalidades.
-7. Al cambiar de modalidad se conserva la operación seleccionada (sección 2.4).
+5. **Los ajustes** (engranaje) van aparte de las modalidades. Por ahora solo contienen el idioma.
+6. **Lista con un icono, un nombre y una pista por modalidad.** Las miniaturas de la tabla se considerarán si la lista crece.
+7. Al cambiar de modalidad se conserva la operación seleccionada.
+8. *(Ajuste tras probar la 0.5.)* Ninguna modalidad tiene «Cerrar» en su panel: se cambia de modalidad solo desde el menú.
 
-Elegir una miniatura cierra el menú y activa una sola modalidad. Al volver a abrirlo, una sección plegable «Ajustes de esta vista» ofrece únicamente acciones pertinentes. En Reglas permite modificar las bandas, en Comparar permite elegir series y en Patrones permite cambiar la regla. «Restaurar tablero» queda al final del menú. Cerrar sin elegir conserva el trabajo.
+*Acordado (borrador 0.5):* el menú se divide en las **tres secciones** de la sección 1 (Entender el resultado, Curiosidades, Taller), cada una con su título. Tabla va primero, dentro de Entender. Una sección sin modalidades disponibles no se muestra. *(Propuesta: en teléfono, las secciones se muestran siempre desplegadas mientras quepan sin desplazar; si no caben, solo Entender queda desplegada.)*
 
-### 2.3 Ver el mismo resultado de otra forma
+Descartado en el borrador 0.5: la galería de siete modalidades del borrador 0.2 (Clásica, Reglas, Comparar, Patrones, Fichas, Áreas, Dedos). Clásica y Reglas son hoy la Tabla con guías; Áreas pasa a ser Grupos; Dedos es redundante con las guías; Patrones se reparte en Curiosidades; Fichas espera (sección 6). También se descarta el carrusel «Ver de otra forma» con «Anterior» y «Siguiente»: cada representación es una modalidad de Entender y se elige en el menú.
 
-La modalidad determina cómo se manipula el tablero. La representación determina cómo se explica el producto. Ambas elecciones son independientes.
+### 2.3 Qué se conserva al cambiar de modalidad
 
-«Ver de otra forma» despliega una tarjeta sobre el borde inferior. Muestra una representación a la vez, su nombre y controles «Anterior» y «Siguiente» para cambiar de vista. También se puede deslizar horizontalmente. La primera vez abre Suma. Al plegarla queda la operación visible.
+- La operación seleccionada (las dos guías) se conserva siempre.
+- Lo propio de cada modalidad (la suma construida, el «Revelar», la comparación) vuelve a empezar al elegirla de nuevo.
+- En el Taller, el dibujo es independiente de la selección. *(Pendiente: si se conserva al salir y volver, ver sección 5.)*
 
-| Representación | Ejemplo | Disponibilidad propuesta |
-|---|---|---|
-| Operación | 4 × 6 = 24 | Inicial |
-| Suma | 6 + 6 + 6 + 6 = 24 | Inicial |
-| Grupos | Cuatro grupos de seis puntos | Posterior |
-| Saltos | Cuatro saltos de seis desde cero | Posterior |
-| División | 24 ÷ 6 = 4 grupos | Posterior |
+## 3. Entender el resultado
 
-*Acordado (entrega 0.3):* mientras solo existan Operación y Suma, no hay carrusel. Debajo de la tabla aparece un botón directo «Ver como suma», en el mismo lugar donde se abre la tarjeta, al alcance del pulgar y sin mover la tabla. Se pasará al carrusel cuando haya tres representaciones o más. La preferencia de «última vista» se aplazará hasta que exista más de una.
+> Responder «¿cuánto es y cómo se obtiene?» para una operación concreta.
 
-*Acordado (borrador 0.4):* «Ver como suma» deja la pantalla principal y pasa a ser una modalidad del menú (Suma). Al elegirla, la tarjeta se abre debajo de la tabla con la operación seleccionada. Sin casilla seleccionada, en su lugar se lee «Tocar una casilla para verla como suma». Tocar otra casilla reinicia la suma sin salir de la modalidad. Se sale de ella desde el menú (desde la 0.5 la tarjeta no tiene «Cerrar»). El párrafo siguiente (recordar la última vista entre sesiones) queda descartado: la app siempre empieza en Tabla.
+Todas las modalidades de esta sección parten de la operación elegida con las guías. La tabla dice **cuánto**; las demás modalidades muestran **cómo**.
 
-La tarjeta recuerda la última vista elegida en el dispositivo. Si queda abierta en Suma y el niño selecciona 5 × 6, verá cinco grupos de seis sin volver al menú. Si la pliega, permanece plegada hasta que decida abrirla. Al iniciar otra sesión comienza plegada y recupera la preferencia al abrirse.
-
-### 2.4 Qué se conserva al cambiar de modalidad
-
-- De Clásica a Reglas, 4 × 6 conserva el orden de los factores y coloca las bandas en el 4 y el 6. Al pasar a Áreas se muestra el rectángulo correspondiente.
-- Al entrar en Comparar con filtros previos, se incluyen los factores seleccionados para que la operación siga visible. Si el niño los quita deliberadamente, se borra la selección incompatible.
-- Una respuesta tapada sigue protegida al cambiar de vista. Se ofrece «Revelar» antes de mostrar una explicación o una pista que la descubra. Entrar en Fichas conserva las coordenadas y oculta el producto del hueco.
-- «Restaurar tablero» vuelve a Clásica con todas las casillas visibles, sin selección ni filtros. Mantiene las preferencias de representación y accesibilidad.
-
-## 3. Primera versión utilizable
-
-El objetivo es probar si un niño puede localizar un producto, reconstruirlo mediante sumas y descubrir una relación entre dos tablas.
-
-### 3.1 Consulta con regla y guía *(acordado, basado en la sección 1.1)*
+### 3.1 Tabla: consulta con regla y guía *(acordado, basado en la sección 1.1)*
 
 El instrumento digitaliza el método real del niño: apoyar una regla sobre una fila y desplazarse por ella hasta el otro número.
 
@@ -131,24 +111,20 @@ El instrumento digitaliza el método real del niño: apoyar una regla sobre una 
 | Cruce | Suelta la guía | La casilla común queda enmarcada y la franja muestra «7 × 6 = 42» |
 | Atajo | Toca una casilla | Se colocan las dos guías a la vez |
 
-- Las guías son simétricas: también se puede fijar primero la columna y mover después la fila. No se impone un orden, aunque el orden natural del niño sea fila → columna.
+- Las guías son simétricas: también se puede fijar primero la columna y mover después la fila.
 - Con una sola guía se destaca la serie completa, sin inventar el segundo factor. Al mover una guía se conserva la otra.
-- Durante el recorrido **no se muestran valores intermedios** (7, 14, 21…), porque el niño cuenta casillas y no los usa. Más adelante podría ofrecerse, como opción, un puente hacia contar de n en n.
-- El dedo tapa el cruce mientras se arrastra. Al soltar, la casilla queda enmarcada y el resultado se lee también en la franja, lejos del dedo. Es lo primero que hay que observar en el dispositivo real.
+- Durante el recorrido **no se muestran valores intermedios** (7, 14, 21…), porque el niño cuenta casillas y no los usa.
+- Al soltar, la casilla queda enmarcada y el resultado se lee también en la franja, lejos del dedo.
 - Teclado: las flechas mueven las guías y Tab recorre las casillas (roving tabindex).
-- Estado inicial *(acordado)*: las dos asas están siempre visibles, apoyadas en el margen como una regla junto a la hoja. Mientras no se mueven no marcan ningún factor.
+- Estado inicial *(acordado)*: las dos asas están siempre visibles, apoyadas en el margen. Mientras no se mueven no marcan ningún factor.
 
 **Cómo se usa.** Pedí 7 × 6 y dejá que coloque la regla en la fila del 7 y cuente casillas con la guía. Más adelante: fijá la columna del 6 y bajá la regla una fila cada vez. Antes de moverla, preguntá «¿Cuánto creés que va a aparecer ahora?».
 
-### 3.2 Ver la suma
+### 3.2 Suma *(entregada en 0.3, modalidad desde 0.4)*
 
 > Multiplicar nos ayuda a sumar más rápido cuando repetimos la misma cantidad.
 
-Al seleccionar 4 × 6, el tablero muestra 24 inmediatamente. «Ver como suma» abre una tarjeta que **empieza en cero grupos**, para que el niño construya la suma. Cada toque en **«+»** agrega un grupo y marca la siguiente casilla de la columna 6 (fondo más intenso, número en negrita y un punto; la última casilla agregada lleva además un borde discontinuo). Las guías no se mueven: la operación elegida sigue a la vista.
-
-*Acordado (entrega 0.3):* los controles se reducen a **«+», «−», «Intercambiar» y «Cerrar»**. Empezar en cero cumple la función de «Paso a paso», y bajar con «−» hasta cero cumple la de «Reiniciar».
-
-*Ajuste tras probar la 0.3:* la tarjeta es compacta para que la tabla no pierda protagonismo. Su título («4 grupos de 6») aparece bajo la franja de resultado, «Intercambiar» y «Cerrar» comparten una fila (desde la 0.5, solo «Intercambiar»), y debajo van la suma y los botones «−» y «+». Los botones conservan su tamaño táctil (52 px «−» y «+», al menos 44 px los demás). En un teléfono de 360 × 686 px (navegador con barra de dirección) la tabla mantiene su ancho completo con sumas cortas y baja a unos 320 px con las más largas tras intercambiar.
+Al elegir Suma con 4 × 6, una tarjeta debajo de la tabla **empieza en cero grupos**, para que el niño construya la suma. Cada toque en **«+»** agrega un grupo y marca la siguiente casilla de la columna 6 (fondo más intenso, número en negrita y un punto; la última casilla agregada lleva además un borde discontinuo). Las guías no se mueven. Sin operación elegida se lee «Tocar una casilla para verla como suma».
 
 | Paso | Suma construida | Total | Casilla |
 |---|---|---:|---|
@@ -158,172 +134,197 @@ Al seleccionar 4 × 6, el tablero muestra 24 inmediatamente. «Ver como suma» a
 | 3 | 6 + 6 + 6 | 18 | 3 × 6 |
 | 4 | 6 + 6 + 6 + 6 | 24 | 4 × 6 |
 
-- «−» retira un grupo, hasta llegar a cero.
-- «Intercambiar: 6 × 4» selecciona 6 × 4 y muestra **las dos sumas completas**, una sobre la otra: la anterior (`6 + 6 + 6 + 6 = 24`) más tenue, como referencia, y la actual (`4 + 4 + 4 + 4 + 4 + 4 = 24`) destacada. En la tabla se marca el recorrido de la operación actual. Volver a intercambiar regresa a la original, también completa. «−» sigue funcionando sobre la suma actual. Con factores iguales (5 × 5) el botón está desactivado.
-- *Por qué (ajuste tras probar la 0.3):* intercambiar no plantea una pregunta nueva, sino «¿por qué da lo mismo?». Para responderla hay que comparar las dos sumas a la vez. En la primera versión, intercambiar volvía a cero y borraba la suma anterior. Mover una guía sí es una pregunta nueva: la suma vuelve a cero y la comparación desaparece.
-- Si cambia un factor, se reinicia la explicación para la nueva operación. Cerrar el panel conserva la selección.
+- «−» retira un grupo, hasta llegar a cero. Empezar en cero cumple la función de «Paso a paso», y bajar hasta cero la de «Reiniciar».
+- Mover una guía es una pregunta nueva: la suma vuelve a cero.
+- Dirección *(acordado, 0.3)*: la suma sigue la convención «fila = grupos»: 7 × 6 baja por la **columna** 6 (6, 12… 42). Hay que confirmarlo con el niño y con la lectura de su escuela.
+- La tarjeta es compacta para que la tabla no pierda protagonismo: el título («4 grupos de 6») aparece bajo la franja de resultado. Los botones «−» y «+» miden 52 px.
 - Para 1 × 6 se muestra un solo grupo de seis. Las expresiones largas se distribuyen en varias líneas sin reducir la letra.
-- Si la comparación quitó filas necesarias para el recorrido, la explicación muestra los pasos en una lista independiente. Nunca se presenta un salto de dos filas como una sola suma.
-- *Acordado (entrega 0.3):* dirección del recorrido. La suma sigue la convención «fila = grupos»: 7 × 6 baja por la **columna** 6 (6, 12… 42). El recorrido del niño por la **fila** 7 corresponde a 6 × 7, y aparece con «Intercambiar». Así se ven los dos caminos y se comprueba que llegan al mismo número. Hay que confirmarlo al probarlo con el niño y con la lectura de su escuela.
 
-### 3.3 Comparar filas y columnas
+*Acordado (borrador 0.5):* **«Intercambiar» sale de la tarjeta** y pasa a Curiosidades (sección 4.1), porque muestra una propiedad, no cómo se obtiene este resultado. La tarjeta queda con el título, la suma, «−» y «+». *(Hoy, en el código de la 0.5, «Intercambiar» sigue en la tarjeta; se cambia en la próxima entrega.)*
 
-Desde «Comparar» se elige el eje y se marcan los factores que se desean conservar. La selección se realiza en un panel independiente para evitar confundirla con el movimiento de una guía.
+### 3.3 Tapar *(entregada en 0.5)*
 
-| Acción | Resultado |
-|---|---|
-| Atenuar | Conserva la cuadrícula y reduce el contraste de las series restantes |
-| Contraer | Junta las series elegidas y conserva sus encabezados originales |
-| Tapar resultados | Mantiene las casillas y sustituye sus productos por signos de interrogación |
-| Mostrar todo | Recupera los dos ejes completos y destapa los productos |
+*Propuesta (borrador 0.5): Tapar va en Entender.* No muestra una propiedad: es el ciclo «anticipar y comprobar» sobre una operación concreta, y obliga a obtener el resultado antes de verlo.
 
-*Propuestas 0.3:*
+Solo se tapa **el cruce de las guías**: la casilla muestra «?», la franja «7 × 8 = ?» y el lector de pantalla «7 grupos de 8: tapado». Todas las demás casillas siguen visibles como pistas (7 × 7 = 49, entonces 7 × 8 es 7 más). Debajo de la tabla aparece «Revelar»; al revelar se lee «Mover una guía para otra pregunta». Mover una guía plantea una pregunta nueva, otra vez tapada. No se recuerda qué casillas se revelaron. El panel no tiene «Cerrar». El reflejo (8 × 7) queda visible a propósito.
 
-- **«Tapar y revelar» como herramienta independiente.** Predecir y comprobar es el núcleo del ciclo y tiene sentido en cualquier vista, no solo al comparar.
-- **Empezar solo con Atenuar.** Contraer cambia la geometría y complica las guías, la suma y los patrones. Se añadirá si en el teléfono hace falta espacio.
+**Regla de ocultación.** Hasta revelar la casilla, el producto permanece oculto en la casilla, la franja, las etiquetas accesibles y las explicaciones. Se garantiza en un único lugar (`cellView`, sección 7).
 
-Debe quedar al menos una fila y una columna. Si desaparece el factor seleccionado, se borra la selección. Al contraer, los productos se calculan con los encabezados reales. La tercera columna de la selección 2, 4, 8 sigue siendo la del 8.
+Descartado por ahora: tapar toda la tabla y que el adulto elija qué casillas tapar. *(Pendiente, tras las pruebas: sumar con el total tapado, combinando Tapar y Suma.)*
 
-**Caso de prueba pedagógico.** Conservá las columnas 2, 4 y 8. Tapá los resultados del 8. En la fila 7 se verá lo siguiente.
+### 3.4 Grupos: el rectángulo *(próxima en Entender)*
 
-| × | 2 | 4 | 8 |
-|---|---:|---:|---:|
-| 6 | 12 | 24 | ? |
-| 7 | 14 | 28 | ? |
-| 8 | 16 | 32 | ? |
+Muestra 4 × 6 como **cuatro filas de seis**: un rectángulo de 24 unidades que se pueden contar. Es la representación de área y la de «grupos de», a la vez.
 
-Preguntá «Si ya sabés que siete grupos de cuatro dan 28, ¿cómo podés averiguar cuánto dan siete grupos de ocho?». El niño toca el signo de interrogación y elige «Revelar» para comprobar su predicción.
+Dos formas posibles *(pendiente, decidir al planificar la entrega)*:
 
-*Acordado (entrega 0.5): modalidad Tapar.* Es una modalidad del menú («Tapar: pensar el resultado antes de verlo»), independiente de Comparar. Solo se tapa **el cruce de las guías**: la casilla muestra «?», la franja «7 × 8 = ?» y el lector de pantalla «7 grupos de 8: tapado». Todas las demás casillas siguen visibles como pistas (7 × 7 = 49, entonces 7 × 8 es 7 más). Debajo de la tabla aparece «Revelar»; al revelar se lee «Mover una guía para otra pregunta». Mover una guía plantea una pregunta nueva, otra vez tapada. No se recuerda qué casillas se revelaron. *Ajuste tras probar la 0.5:* el panel no tiene «Cerrar»; resultaba extraño junto a «Revelar». Se sale de la modalidad desde el menú. Por coherencia, la tarjeta de la suma tampoco lo tiene: ninguna modalidad se cierra desde su panel. El reflejo (8 × 7) queda visible: descubrir que el intercambio da la respuesta es aprender la conmutatividad. Se descartaron, por ahora, tapar toda la tabla y que el adulto elija qué casillas tapar. La combinación con Suma (sumar con el total tapado) se decidirá después de las pruebas.
+- **A. Sobre la propia tabla (escuadra).** Se resalta el rectángulo que va de la esquina 1 × 1 al cruce 4 × 6: tiene exactamente 4 × 6 casillas. Conecta con el método del niño, que **cuenta casillas** (sección 1.1), y no quita espacio a la tabla. Riesgo: dentro del rectángulo cada casilla muestra un producto, no una unidad, y eso puede confundir. Variante: dentro del rectángulo las casillas muestran un punto en lugar del número.
+- **B. Un panel con puntos debajo de la tabla**, como la tarjeta de la suma: cuatro filas de seis puntos. Es más claro como «grupos», pero ocupa espacio y con 10 × 10 los puntos son pequeños.
 
-**Regla de ocultación.** Hasta revelar la casilla, el producto permanece oculto en la cabecera, las etiquetas accesibles y las explicaciones. Se suspenden los patrones que podrían revelar la respuesta mediante el color. La tabla permite consultar otras casillas como pistas.
+*Recomendación:* A con puntos dentro del rectángulo, porque usa la tabla como material y no compite con ella por el espacio.
 
-### 3.4 Modo de visualización de patrones
+Se puede contar uno a uno (tocar los puntos o recorrerlos con «+», como en Suma). Al intercambiar factores el rectángulo gira; eso pertenece a la curiosidad Intercambiar. Con movimiento reducido se cambia sin animación.
 
-Un patrón aplica una regla a las casillas visibles. La leyenda describe la regla y permite quitarla con un toque. Se puede alternar entre números con marcas y solo marcas. Cada color tiene una forma o trama equivalente.
+### 3.5 Más adelante en Entender
 
-| Patrón inicial | Regla | Pregunta para explorar |
-|---|---|---|
-| Espejo | Marca (a, b) y (b, a) | ¿Qué cambia cuando intercambiás los factores? |
-| Pares e impares | Distingue productos divisibles entre 2 y productos impares | ¿En qué filas aparecen números impares? |
-| Mismo resultado | Marca todos los productos iguales al elegido | ¿De cuántas maneras aparece el 24? |
-| Múltiplos | Marca los productos divisibles entre un número elegido del 2 al 10 | ¿Por qué aparece el 12 en una fila y una columna que no son del 6? |
+- **Saltos.** Cuatro saltos de seis sobre una recta desde el cero, avanzando con «+». Es la suma vista como desplazamiento.
+- **División.** Partir de 24 y preguntar cuántos grupos de seis se forman. Es la pregunta inversa; entra cuando la multiplicación esté afianzada.
 
-*Propuesta 0.3:* «Pares e impares» es redundante con «Múltiplos de 2», porque los impares son exactamente las casillas sin marcar. Se propone quitarlo como patrón propio y usar su pregunta como sugerencia dentro de Múltiplos.
+## 4. Curiosidades
 
-En una tabla completa del 1 al 10, el 24 aparece en cuatro casillas y representa dos parejas de factores si se ignora el orden. En una vista contraída se informa de las coincidencias visibles. Si el reflejo queda fuera de la vista, se ofrece «Mostrar ambos».
+> Propiedades y regularidades de la tabla. No responden «¿cómo se obtiene?», pero invitan a preguntar «¿por qué pasa esto?».
 
-La primera versión permite un patrón a la vez. El usuario puede elegir una tabla neutra, filas alternadas o columnas alternadas. Al activar un patrón se pausa el color decorativo y se recupera al salir.
+Se agregan de una en una y solo si despiertan preguntas en la prueba real. Cada una marca casillas con una forma o trama además del color (nada depende solo del color). Sin leyenda que se quite con un toque ni interruptor «solo marcas»: la modalidad se cambia desde el menú.
 
-## 4. Instrumentos para incorporar después de la primera prueba
+### 4.1 Intercambiar *(primera curiosidad; sale de la tarjeta de Suma)*
 
-Cada instrumento incluye una ayuda opcional con una breve demostración y una pregunta. Las adaptaciones se inspiran en materiales físicos sin exigir que el niño conozca su funcionamiento previo.
+Muestra que 4 × 6 y 6 × 4 dan lo mismo (conmutatividad). Recoge lo acordado en la 0.3, tras probar la suma:
 
-| Instrumento | Interacción propuesta | Qué conviene observar |
-|---|---|---|
-| Fichas inspiradas en Montessori | Retirar productos y reconstruir la tabla | Si reconoce posiciones equivalentes |
-| Escuadra | Delimitar un rectángulo de puntos desde la esquina superior izquierda | Si relaciona 4 × 6 con 24 unidades de área |
-| Seguimiento con dos dedos | Recorrer ambos ejes hasta reunir los dedos | Si aporta algo frente a las guías independientes |
-| Ventanas reversibles | Tocar una tapa para descubrir el producto y volver a cerrarla | Si aporta algo frente a «Tapar resultados» |
-| Lápices de colores | Marcar libremente series o casillas y borrar marcas | Si el niño inventa y explica sus propios patrones |
+- Con la operación 4 × 6 se ven **las dos sumas completas**, una sobre la otra: `6 + 6 + 6 + 6 = 24` y `4 + 4 + 4 + 4 + 4 + 4 = 24`.
+- En la tabla se marcan los dos recorridos: la columna del 6 (cuatro grupos de seis) y la fila del 4 (seis grupos de cuatro), con marcas distintas por forma, y el cruce y su reflejo (6 × 4).
+- *Por qué:* intercambiar no plantea una pregunta nueva, sino «¿por qué da lo mismo?». Para responderla hay que comparar las dos sumas a la vez.
+- Con factores iguales (5 × 5) se indica que el reflejo es la misma casilla.
 
-### Fichas extraíbles
+*(Pendiente, al planificar la entrega: si basta con las dos sumas y los dos recorridos, o si además conviene un control «Intercambiar» que alterne cuál se destaca.)*
 
-El adulto elige qué casillas vaciar. Cada producto retirado genera una ficha en la bandeja. El niño arrastra una ficha o la toca y después toca su destino. Puede devolverla a la bandeja y deshacer el último movimiento.
+### 4.2 Mismo resultado
 
-Una ficha de 24 sirve en cualquier hueco cuyo producto sea 24. Si hay cuatro huecos de ese valor, habrá cuatro fichas intercambiables. La validación se hace por valor. Se ofrecen comprobación voluntaria, corrección inmediata y colocación libre. La primera prueba usará entre tres y diez huecos para evaluar el espacio disponible en teléfono.
+Marca todas las casillas con el producto elegido: «El 24 aparece 4 veces: 3 × 8 y 8 × 3 · 4 × 6 y 6 × 4». *Acordado (borrador 0.5):* **Espejo se descarta**, porque el reflejo siempre tiene el mismo producto y Mismo resultado ya lo incluye.
 
-### Ampliaciones del laboratorio
+### 4.3 Múltiplos
 
-- **Grupos de puntos.** Mostrar cuatro filas de seis puntos y girar el conjunto al intercambiar factores. Con movimiento reducido se cambia de disposición sin animación.
-- **Recta numérica.** Mostrar cuatro saltos de seis desde el cero. Añadir reproducción y pausa al recorrido manual.
+Marca los productos divisibles por un número del 2 al 10. Pregunta: «¿Por qué aparece el 12 en una fila y una columna que no son del 6?». *(Propuesta: «Pares e impares» no es un patrón propio; es Múltiplos de 2, y los impares son las casillas sin marcar.)* Con Múltiplos de 2 se marcan 75 de las 100 casillas: el diseño de la marca es delicado.
+
+### 4.4 Comparar filas y columnas
+
+Se conservan algunas series y se atenúan las demás para ver relaciones entre tablas. *(Propuesta: empezar solo con Atenuar; Contraer cambia la geometría y complica las guías.)*
+
+**Caso de prueba.** Conservar las columnas 2, 4 y 8. En la fila 7 se lee 14, 28 y 56: cada columna es el doble de la anterior. Preguntá «Si ya sabés que siete grupos de cuatro dan 28, ¿cómo podés averiguar cuánto dan siete grupos de ocho?».
+
+### 4.5 Otras curiosidades posibles
+
 - **Diagonal y cuadrados perfectos.** Separar «factores iguales» de «producto cuadrado perfecto». El 16 de 2 × 8 es cuadrado perfecto y está fuera de la diagonal.
-- **Última cifra, frecuencia y magnitud.** Añadirlos de uno en uno si ayudan a plantear preguntas comprensibles para niños.
-- **División exacta.** Partir de 24 elementos y preguntar cuántos grupos de seis se pueden formar.
+- **Última cifra, frecuencia y magnitud.** Solo si ayudan a plantear preguntas comprensibles para niños.
 
-## 5. Actividades breves para hacer juntos
+## 5. Taller: pintar e imprimir
 
-| Preparación | Pregunta | Idea que se busca descubrir |
-|---|---|---|
-| Dejar 2, 4 y 8 | ¿Cómo obtenés cada columna a partir de la anterior? | Dobles sucesivos |
-| Dejar 2, 5 y 7 | ¿Qué pasa si sumás los dos primeros resultados de cada fila? | Descomposición del 7 |
-| Dejar 1, 9 y 10 | ¿Qué le quitarías a la tabla del 10 para obtener la del 9? | Compensación |
-| Seleccionar 3 × 8 y activar Espejo | ¿Cuál de los dos recorridos requiere menos sumas? | Conmutatividad |
-| Buscar múltiplos de 6 | ¿Por qué se marca 2 × 3? | Un producto puede ser múltiplo de 6 aunque ninguno de sus factores lo sea |
+> El niño hace suya la tabla: la decora a su gusto y se la lleva en papel.
 
-En una ampliación, «Preparar actividad» aplicará cada configuración con un toque. La pregunta quedará disponible para el adulto y la explicación se mostrará solo bajo petición.
+Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño. La tabla base, fuera del Taller, sigue siendo neutra.
 
-## 6. Implementación incremental sugerida
+### 5.1 Pintar
+
+- Una paleta corta de colores (alrededor de ocho) en un panel debajo de la tabla, más una goma y «Borrar todo».
+- Tocar una casilla la pinta con el color elegido. Tocar un encabezado pinta toda la fila o columna. Arrastrar pinta varias casillas seguidas.
+- En el Taller las guías se ocultan, porque tocar significa pintar.
+- Los números siguen legibles sobre cualquier color de la paleta, en los dos temas y en papel. El dibujo no depende de que se distingan los colores: es un juego, no una explicación.
+- Así pueden surgir patrones propios: pintar la tabla del 5, o todos los 12. Si el niño inventa y explica sus patrones, eso sustituye a muchas curiosidades.
+
+### 5.2 Imprimir
+
+- Un botón «Imprimir» en el panel abre el diálogo de impresión del sistema (`window.print()`). Funciona sin conexión y no necesita ninguna librería.
+- Una hoja de impresión propia (`@media print`): solo la tabla, grande y centrada, siempre con fondo claro, con los colores pintados y sin botones.
+- *(Propuesta: ofrecer también «Imprimir en blanco», la tabla con los encabezados y sin productos, para completarla a mano.)*
+
+### 5.3 Decisiones abiertas del Taller
+
+- *(Pendiente)* ¿Se guarda el dibujo en el dispositivo? La regla actual es que la exploración no se guarda, pero un dibujo es una obra del niño, y perderla al cerrar puede frustrar. Propuesta: guardar **un** dibujo en `localStorage`, solo en el dispositivo, con «Borrar todo» para empezar otro.
+- *(Pendiente)* Colores: paleta fija o también un selector libre de color. Propuesta: empezar con la paleta fija.
+- *(Pendiente)* ¿Un título o el nombre del niño en la hoja impresa? Si se agrega, nunca sale del dispositivo.
+
+## 6. Ideas para después de la primera prueba
+
+| Idea | Interacción propuesta | Sección probable | Qué conviene observar |
+|---|---|---|---|
+| Fichas inspiradas en Montessori | Retirar productos y reconstruir la tabla | Por decidir | Si reconoce posiciones equivalentes |
+| Contar de n en n | Mostrar, como opción, los valores intermedios del recorrido | Entender | Si sirve de puente entre contar casillas y sumar |
+| Preparar actividad | Aplicar con un toque la configuración de una actividad de la sección 6.1 | Por decidir | Si el adulto la usa |
+
+Descartadas: **Seguimiento con dos dedos** (redundante con las guías), **Ventanas reversibles** (redundante con Tapar) y **Lápices de colores** como instrumento aparte (es el Taller).
+
+**Fichas extraíbles.** El adulto elige qué casillas vaciar. Cada producto retirado genera una ficha en la bandeja. El niño arrastra una ficha o la toca y después toca su destino. Una ficha de 24 sirve en cualquier hueco cuyo producto sea 24. La validación se hace por valor.
+
+### 6.1 Actividades breves para hacer juntos
+
+| Sección | Preparación | Pregunta | Idea que se busca descubrir |
+|---|---|---|---|
+| Entender | Tapar 7 × 8 | ¿Qué casillas vecinas te ayudan a saberlo? | Usar productos conocidos |
+| Entender | Suma con 3 × 8 | ¿Cuántas sumas hacen falta para llegar? | Multiplicar es sumar grupos iguales |
+| Curiosidades | Intercambiar con 3 × 8 | ¿Cuál de los dos recorridos requiere menos sumas? | Conmutatividad |
+| Curiosidades | Comparar 2, 4 y 8 | ¿Cómo obtenés cada columna a partir de la anterior? | Dobles sucesivos |
+| Curiosidades | Comparar 2, 5 y 7 | ¿Qué pasa si sumás los dos primeros resultados de cada fila? | Descomposición del 7 |
+| Curiosidades | Comparar 1, 9 y 10 | ¿Qué le quitarías a la tabla del 10 para obtener la del 9? | Compensación |
+| Curiosidades | Múltiplos de 6 | ¿Por qué se marca 2 × 3? | Un producto puede ser múltiplo de 6 aunque ninguno de sus factores lo sea |
+| Taller | Pintar la tabla del 5 | ¿Qué dibujo forma? ¿Y la del 9? | Regularidades vistas por uno mismo |
+
+## 7. Implementación incremental
 
 Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre y controles HTML para las acciones equivalentes mediante toque o teclado. SVG para representaciones geométricas posteriores.
 
-Plan reordenado en el borrador 0.3 para validar primero el mayor riesgo: el tamaño de las casillas y el uso de las guías con el dedo en un teléfono real.
+| Entrega | Resultado que se puede probar | Estado |
+|---|---|---|
+| 0.1 | Tabla 1–10 con regla horizontal, guía vertical, cruce enmarcado, franja de resultado y teclado | Entregada |
+| 0.2 | PWA: instalable, funciona sin conexión, aviso «Disponible sin conexión», preferencias locales | Entregada |
+| 0.3 | Ver como suma: paso a paso, añadir y quitar grupo, intercambiar | Entregada |
+| 0.4 | Menú (Tabla y Suma como modalidades) y ajustes con engranaje (idioma) | Entregada |
+| 0.5 | Tapar y revelar, como modalidad; ninguna modalidad tiene «Cerrar» | Entregada |
+| 0.6 | **Reorganización.** Menú en tres secciones. «Intercambiar» sale de la tarjeta de Suma y pasa a Curiosidades como modalidad propia (sección 4.1) | Propuesta |
+| 0.7 | **Entender: Grupos** (el rectángulo, sección 3.4) | Propuesta |
+| 0.8 | **Taller: Pintar e Imprimir** (sección 5) | Propuesta |
+| 0.9 | Prueba en familia con las actividades de la sección 6.1 y ajustes según lo observado | Propuesta |
+| Después | Saltos, Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
-| Entrega | Resultado que se puede probar |
-|---|---|
-| 0.1 | Tabla 1–10 con regla horizontal, guía vertical, cruce enmarcado, franja de resultado y teclado. Se prueba en el dispositivo real a través de la red local |
-| 0.2 | PWA: instalable, funciona sin conexión, aviso «Disponible sin conexión», preferencias locales |
-| 0.3 | Ver como suma: paso a paso, añadir y quitar grupo, intercambiar, la serie se ilumina en cada paso |
-| 0.4 | Menú (Tabla y Suma como modalidades) y ajustes con engranaje (idioma). «Ver como suma» sale de la pantalla principal |
-| 0.5 | Tapar y revelar, como modalidad |
-| 0.6 | Patrones, como modalidades: Espejo, Mismo resultado, Múltiplos |
-| 0.7 | Prueba en familia con las actividades de la sección 5 y ajustes según lo observado |
-| Después | Comparar (Atenuar y, si hace falta, Contraer), fichas, grupos de puntos, recta numérica, según lo que se observe |
-
-*Reordenado en el borrador 0.4:* el menú se adelanta para que cada función nueva entre como modalidad y no sature la pantalla principal (sección 2.2). Comparar se separa de Tapar: necesita un panel propio para elegir series y no aporta lo suficiente para entrar antes.
-
-Las entregas 0.1 a 0.7 forman la primera versión del laboratorio. Las siguientes se decidirán tras observar su uso.
+*Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
 
 ### Arquitectura
 
 TypeScript sin framework, con pocas capas:
 
-- **Matemática:** funciones puras (`product`, `factorPairs`, `isMultiple`, `sumSteps`), sin DOM.
-- **Estado:** un único objeto plano con acciones y suscriptores, sin librería.
-- **Selector `cellView(state, r, c)`:** la única fuente de lo que muestra cada casilla (número o «?», marcas, atenuada, seleccionada). La tabla, la franja, las etiquetas ARIA y las explicaciones leen el producto **solo** a través de él. Así la regla de ocultación se garantiza en un único lugar.
+- **Matemática:** funciones puras (`product`, `sumSteps` y, cuando hagan falta, `factorPairs`, `isMultiple`), sin DOM.
+- **Estado:** un único objeto plano con acciones y suscriptores, sin librería. La modalidad (`mode`) vive aquí; el estado de exploración no se guarda.
+- **Selector `cellView(state, r, c)`:** la única fuente de lo que muestra cada casilla (número o «?», marcas, recorrido, seleccionada). La tabla, la franja, las etiquetas ARIA y las explicaciones leen el producto **solo** a través de él. Así la regla de ocultación se garantiza en un único lugar.
 - **Presentación:** las celdas se crean una sola vez y después solo se actualizan sus atributos `data-*`. El aspecto lo resuelve el CSS.
 - **Instrumentos:** traducen Pointer Events y teclado en acciones.
-- **Preferencias:** separadas de la exploración, en `localStorage` con número de versión. La exploración no se guarda.
+- **Preferencias:** separadas de la exploración, en `localStorage` con número de versión. *(Pendiente: el dibujo del Taller, sección 5.3.)*
 
-No se crean abstracciones (registros de instrumentos, plugins) hasta que haya tres casos reales.
+No se crean abstracciones (registros de modalidades, plugins) hasta que haya tres casos reales. Con las tres secciones, la lista del menú pasa a ser datos (sección y modalidades); sigue sin hacer falta un registro.
 
 ### Reglas técnicas
 
 - Separar los factores reales, la selección, la visibilidad de las casillas y la presentación. Calcular cada producto a partir de sus dos factores.
-- Incluir manifiesto, iconos y un service worker que guarde todos los recursos esenciales. Evitar fuentes, bibliotecas y servicios externos en tiempo de ejecución. Se usan fuentes del sistema. El service worker lo genera `vite-plugin-pwa` al compilar, porque conoce los nombres con hash de Vite y actualiza la caché de forma atómica. El registro está escrito a mano (`src/pwa.ts`), así que la app no carga ninguna librería del plugin.
+- Incluir manifiesto, iconos y un service worker que guarde todos los recursos esenciales. Evitar fuentes, bibliotecas y servicios externos en tiempo de ejecución. Se usan fuentes del sistema. El service worker lo genera `vite-plugin-pwa` al compilar. El registro está escrito a mano (`src/pwa.ts`).
 - Textos de la interfaz en `src/i18n/es.ts` y `src/i18n/en.ts`, con tipos que avisan si falta una clave. No hay textos visibles en el código y no se usa librería de traducción.
-- Colores como variables CSS con `light-dark()` y `color-scheme: light dark`. Cada elemento visual se comprueba en los dos temas.
+- Colores como variables CSS con `light-dark()` y `color-scheme: light dark`. Cada elemento visual se comprueba en los dos temas. La hoja de impresión usa siempre colores claros.
 - Las guías usan `touch-action: none` solo en las zonas que se arrastran, además de captura del puntero y ajuste a cada casilla.
 - La primera carga requiere conexión. Mostrar «Disponible sin conexión» solo después de verificar la caché completa. Una actualización incompleta debe conservar la versión funcional anterior.
-- **Política de actualización:** la versión nueva se descarga en segundo plano y espera. Se aplica solo cuando la app pasa a segundo plano, así que nunca se recarga mientras se usa. Al volver, se abre la versión nueva con la tabla limpia; la exploración no se guarda.
-- Guardar únicamente preferencias locales. Abrir una sesión nueva con la tabla completa. «Restaurar» limpia la exploración y conserva las preferencias de accesibilidad.
-- Toda acción de arrastre tendrá alternativa por toque. Evitar depender de gestos simultáneos, color, sonido o vibración.
+- **Política de actualización:** la versión nueva se descarga en segundo plano y se aplica solo cuando la app pasa a segundo plano, así que nunca se recarga mientras se usa.
+- Toda acción de arrastre tiene alternativa por toque y por teclado. Evitar depender de gestos simultáneos, color, sonido o vibración.
 
-## 7. Cómo decidir si funciona
+## 8. Cómo decidir si funciona
 
 Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. Dejar que el niño intente cada tarea sin indicarle dónde tocar. Anotar en papel qué le resulta confuso, sin incorporar analítica a la aplicación.
 
 - ¿Puede fijar la fila del 7 y desplazar la guía hasta el 8 sin perder la fila ni que el dedo le tape la respuesta?
 - ¿Descubre por sí solo que puede arrastrar la guía desde el cruce y no solo desde el encabezado?
-- ¿Puede explicar por qué 4 × 6 y 6 × 4 dan 24 usando los dos recorridos?
-- ¿Puede el adulto preparar las columnas 2, 4 y 8, tapar el 8 y recuperar la vista completa?
-- ¿Puede el niño predecir un producto oculto y decir cómo lo dedujo?
-- ¿Puede distinguir las marcas del patrón sin depender del color?
+- ¿Puede explicar cómo se obtiene 4 × 6 con la suma o con el rectángulo?
+- ¿Puede predecir un producto tapado y decir cómo lo dedujo?
+- ¿Encuentra cada modalidad en su sección sin ayuda?
+- ¿Pinta y consigue imprimir su tabla (con ayuda del adulto para la impresora)?
 
 ### Comprobaciones antes de entregar
 
 1. Verificar los 100 productos y el intercambio de factores, incluida la diagonal.
 2. Comprobar los recorridos de 1 × 1, 4 × 6 y 10 × 10, también al retroceder.
-3. Confirmar que el filtro 2, 4, 8 conserva 7 × 8 = 56 y que taparlo oculta el resultado en toda la interfaz.
-4. Verificar las cuatro posiciones del 24 y una sola posición para el reflejo de 5 × 5.
-5. Cerrar la aplicación, activar modo avión y abrirla de nuevo. Probar todas las herramientas entregadas.
-6. Probar en vertical y horizontal, con teclado y con un solo dedo.
-7. Cambiar entre las modalidades con 4 × 6. Comprobar que hay una sola modalidad activa y que la selección sigue en 4 × 6.
-8. Elegir Suma, consultar otro producto y reabrir la aplicación sin conexión. Confirmar que empieza en Tabla, sin modalidad activa, y que conserva el idioma elegido.
+3. En Tapar, confirmar que el producto no aparece en la casilla, la franja, ARIA ni las regiones en vivo.
+4. Cerrar la aplicación, activar modo avión y abrirla de nuevo. Probar todas las herramientas entregadas.
+5. Probar en vertical y horizontal, con teclado y con un solo dedo, en español e inglés, con tema claro y oscuro.
+6. Cambiar entre las modalidades con 4 × 6. Comprobar que hay una sola modalidad activa y que la selección sigue en 4 × 6.
+7. Elegir una modalidad, consultar otro producto y reabrir la aplicación sin conexión. Confirmar que empieza en Tabla y que conserva el idioma elegido.
+8. Desde el Taller: vista previa de impresión en claro y en oscuro; la hoja muestra solo la tabla.
 
-**Criterio para ampliar el proyecto.** Si el niño encuentra el resultado pero no logra explicar el recorrido, revisar primero la representación de la suma. Si dos instrumentos producen la misma experiencia, conservar el más sencillo.
+**Criterio para ampliar el proyecto.** Si el niño encuentra el resultado pero no logra explicar cómo se obtiene, revisar primero Entender antes de agregar curiosidades. Si dos modalidades producen la misma experiencia, conservar la más sencilla.
 
-## 8. Registro de decisiones
+## 9. Registro de decisiones
 
 ### Acordadas
 
@@ -338,51 +339,59 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Repositorio git, con un commit por cada iteración aprobada | 14/12/2026 |
 | Repositorio público en GitHub con licencia MIT, y publicación en GitHub Pages con GitHub Actions al hacer push a `main` (solo si pasan las pruebas) | 14/12/2026 |
 | `vite-plugin-pwa` como dependencia de desarrollo; registro del service worker escrito a mano | 0.2 |
-| Ver como suma: tarjeta que empieza en cero, con «+», «−», «Intercambiar» y «Cerrar»; sin carrusel; botón y tarjeta debajo de la tabla | 0.3 |
-| «Intercambiar» muestra las dos sumas completas (la anterior como referencia) en lugar de volver a cero | 0.3, tras probarla |
-| La tabla manda en tamaño: casillas más grandes, y suma y resultado a unas 1.4 veces los números de la tabla | 0.3, tras probarla |
-| Tarjeta de la suma compacta: título bajo la franja de resultado, «Intercambiar» y «Cerrar» en una fila, mismos tamaños táctiles | 0.3, tras probarla |
-| La pantalla principal es solo la tabla con las guías; toda función para explorar es una modalidad opcional del menú | Borrador 0.4 |
-| La 0.4 es el menú: Tabla y Suma como modalidades, una a la vez; «Ver como suma» sale de la pantalla principal | Borrador 0.4 |
-| La app siempre empieza en Tabla, sin recordar la última modalidad | Borrador 0.4 |
-| Ajustes con un engranaje, aparte del menú; en la 0.4 solo el idioma (Español, English, Según el dispositivo), aplicado al instante sin recargar; se quita `?lang=` | Borrador 0.4 |
-| Tapar (0.5): modalidad del menú que tapa solo el cruce de las guías, con «Revelar»; mover una guía es otra pregunta; el reflejo queda como pista; sin combinarla con Suma por ahora | 0.5 |
-| Ninguna modalidad tiene «Cerrar» en su panel (ni Tapar ni Suma): se cambia de modalidad solo desde el menú. Reemplaza a «En la modalidad Suma, «Cerrar» vuelve a Tabla» | 0.5, tras probarla |
-| Plan: 0.5 Tapar y revelar, 0.6 Patrones, 0.7 prueba en familia; Comparar después | Borrador 0.4 |
-| Dirección de la suma: convención «fila = grupos» (baja por la columna); «Intercambiar» muestra el recorrido por la fila | 0.3 |
+| Suma: tarjeta que empieza en cero, con «+» y «−»; sin carrusel | 0.3 |
+| La tabla manda en tamaño: casillas más grandes, y suma y resultado a unas 1.4 veces los números de la tabla; tarjeta de la suma compacta | 0.3, tras probarla |
+| Dirección de la suma: convención «fila = grupos» (baja por la columna) | 0.3 |
+| La pantalla principal es solo la tabla con las guías; toda función es una modalidad opcional del menú | Borrador 0.4 |
+| Menú: una modalidad a la vez; la app siempre empieza en Tabla, sin recordar la última modalidad | Borrador 0.4 |
+| Ajustes con un engranaje, aparte del menú; por ahora solo el idioma (Español, English, Según el dispositivo), aplicado al instante sin recargar | Borrador 0.4 |
+| Tapar: modalidad que tapa solo el cruce de las guías, con «Revelar»; mover una guía es otra pregunta; el reflejo queda como pista | 0.5 |
+| Ninguna modalidad tiene «Cerrar» en su panel: se cambia de modalidad solo desde el menú | 0.5, tras probarla |
+| **Tres secciones:** Entender el resultado, Curiosidades y Taller (pintar e imprimir). El menú se agrupa así | Borrador 0.5 |
+| Prioridad: Entender primero; Curiosidades de una en una y según la prueba real | Borrador 0.5 |
+| «Intercambiar» sale de la tarjeta de Suma y pasa a Curiosidades, conservando la comparación de las dos sumas | Borrador 0.5 |
+| Se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) prevista para la 0.6 | Borrador 0.5 |
+| Espejo se descarta: queda incluido en Mismo resultado | Borrador 0.5 |
+| Taller: el niño pinta la tabla con colores y puede imprimirla | Borrador 0.5 |
 | En horizontal, la tabla va a la izquierda y el resultado y la tarjeta a la derecha | 0.3 |
 | Actualizaciones: se descargan en segundo plano y se aplican solo cuando la app pasa a segundo plano | 0.2 |
 | Todo el código en inglés (identificadores, comentarios, archivos, commits) | 14/12/2026 |
 | Interfaz en español e inglés desde la primera versión; idioma inicial según el dispositivo | 14/12/2026 |
-| La app sigue el tema claro u oscuro del dispositivo, sin selector manual en la primera versión | 14/12/2026 |
+| La app sigue el tema claro u oscuro del dispositivo, sin selector manual | 14/12/2026 |
 | Registro de la interfaz en español: infinitivo impersonal («Tocar una casilla») | 14/12/2026 |
 | Orientación principal: vertical | 14/12/2026 |
 | Guías siempre visibles: las asas descansan en el margen hasta que se usan | 14/12/2026 |
-| Idioma en la 0.1: `?lang=es`, `?lang=en` y `?lang=auto` en la dirección, recordado como preferencia. *Reemplazado en la 0.4 por los ajustes.* | 14/12/2026 |
 | `vitest` como dependencia de desarrollo | 14/12/2026 |
 
 ### Propuestas (a la espera de confirmación)
 
 | Propuesta | Sección |
 |---|---|
-| Fusionar Clásica y Reglas en «Tabla con guías» y descartar Dedos | 2.2 |
+| Plan: 0.6 reorganización (secciones e Intercambiar), 0.7 Grupos, 0.8 Taller, 0.9 prueba en familia | 7 |
+| Tapar pertenece a Entender, no a Curiosidades | 3.3 |
+| Grupos sobre la propia tabla (rectángulo desde 1 × 1 con puntos), no en un panel aparte | 3.4 |
+| Taller: paleta fija de unos ocho colores; guardar un dibujo en el dispositivo; «Imprimir en blanco» | 5 |
+| Fuera del Taller, la tabla no lleva color decorativo | 5 |
 | Tabla siempre completa en pantalla, sin zoom, en la primera versión | 2.1 |
-| Atenuar primero; Contraer después, si hace falta | 3.3 |
-| Quitar «Pares e impares» y dejarlo como sugerencia dentro de Múltiplos de 2 | 3.4 |
-| Sin color decorativo | 2.2 |
+| Comparar: Atenuar primero; Contraer después, si hace falta | 4.4 |
+| Quitar «Pares e impares» y dejarlo dentro de Múltiplos de 2 | 4.3 |
 
 ### Pendientes
 
 | Pregunta | Afecta a |
 |---|---|
 | Lectura escolar de «7 × 6»: confirmar con el niño la convención de la suma | 2, 3.2 |
-| Posición vertical del tablero en pantallas altas (arriba, centrado o abajo, al alcance del pulgar) | 0.1, según la prueba real |
+| Posición vertical del tablero en pantallas altas (arriba, centrado o abajo, al alcance del pulgar) | 2.1 |
+| Intercambiar: ¿basta con mostrar las dos sumas y los dos recorridos, o hace falta un control que alterne? | 4.1 |
+| ¿Se guarda el dibujo del Taller? ¿Selector libre de color? ¿Título en la hoja impresa? | 5.3 |
+| Sumar con el total tapado (Tapar y Suma combinados) | 3.3 |
 
 ### Historial
 
-- **0.5 (entrega 0.5 del código):** modalidad Tapar.
+- **Borrador 0.5:** la inquietud original como criterio; tres secciones (Entender, Curiosidades, Taller); Intercambiar pasa a Curiosidades; se detiene Patrones; Espejo descartado; Taller con pintar e imprimir; plan reordenado; documento reorganizado por secciones.
+- **0.5 (entrega 0.5 del código):** modalidad Tapar; ninguna modalidad tiene «Cerrar».
 - **0.4 (entrega 0.4 del código):** menú con Tabla y Suma, ajustes con idioma.
-- **0.4:** principio «la pantalla principal es solo la tabla»; menú adelantado a la 0.4; ajustes con engranaje; plan reordenado.
+- **0.4:** principio «la pantalla principal es solo la tabla»; menú adelantado; ajustes con engranaje; plan reordenado.
 - **0.3 (entrega 0.3 del código):** «Ver como suma» y su dirección.
 - **0.3 (entrega 0.2 del código):** PWA sin conexión, política de actualización y publicación en GitHub Pages.
 - **0.3:** observaciones de uso real; regla y guía como instrumento base; propuestas de simplificación; plan reordenado; arquitectura; registro de decisiones; código en inglés, interfaz bilingüe y tema claro/oscuro.
