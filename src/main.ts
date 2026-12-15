@@ -1,5 +1,6 @@
 import './styles.css';
 import { createBoard } from './board';
+import { createCoverPanel } from './cover';
 import { attachGuides } from './guides';
 import { resolveLanguage, strings, type LangChoice, type Strings } from './i18n';
 import { createMenu } from './menu';
@@ -30,8 +31,16 @@ const resultEl = $('#result');
 const board = createBoard($('#board'));
 const store = createStore();
 const sum = createSumCard($('#sum'), $('#sum-title'), $('#sum-empty'), store, () => menuButton.focus());
+const cover = createCoverPanel(
+  $('#cover'),
+  store,
+  () => board.focusCell(store.get().row, store.get().col),
+  () => menuButton.focus(),
+);
 const menu = createMenu(menuButton, $<HTMLDialogElement>('#menu'), store, (mode) => {
-  if (mode === 'sum' && store.get().sum !== null) sum.focus();
+  const { row, col, sum: added } = store.get();
+  if (mode === 'sum' && added !== null) sum.focus();
+  if (mode === 'cover' && row && col) cover.focus();
 });
 const settings = createSettings($<HTMLButtonElement>('#settings-open'), $<HTMLDialogElement>('#settings'), (choice) => {
   langChoice = choice;
@@ -45,6 +54,7 @@ function render(): void {
   board.update(state, t);
   renderResult(resultEl, state, t);
   sum.render(state, t);
+  cover.render(state, t);
   menu.render(state, t);
   settings.render(t, langChoice);
 }

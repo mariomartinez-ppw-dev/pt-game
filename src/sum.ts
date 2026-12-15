@@ -1,7 +1,7 @@
 import type { Strings } from './i18n';
 import {
   addGroup,
-  closeSum,
+  backToTable,
   removeGroup,
   sumView,
   swapFactors,
@@ -67,7 +67,7 @@ export function createSumCard(
   add.textContent = '+';
 
   close.addEventListener('click', () => {
-    store.set(closeSum());
+    store.set(backToTable());
     onClose();
   });
   add.addEventListener('click', () => store.set(addGroup(store.get())));

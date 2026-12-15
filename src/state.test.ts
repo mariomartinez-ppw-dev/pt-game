@@ -1,14 +1,16 @@
 import { describe, expect, it, vi } from 'vitest';
 import { strings } from './i18n';
 import { resultText } from './result';
+import { product } from './math';
 import {
   addGroup,
   cellView,
   clampIndex,
-  closeSum,
+  backToTable,
   createStore,
   initialState,
   removeGroup,
+  reveal,
   setMode,
   summarize,
   sumView,
@@ -23,7 +25,7 @@ const at = (
   sum: number | null = null,
   compare = false,
   mode: State['mode'] = sum === null ? 'table' : 'sum',
-): State => ({ mode, row, col, sum, compare });
+): State => ({ mode, row, col, sum, compare, revealed: false });
 
 describe('store', () => {
   it('starts in the plain table: guides parked, sum closed', () => {
@@ -256,7 +258,7 @@ describe('sum card', () => {
     expect(sumView(store.get())!.reference).toBeNull();
 
     store.set(swapFactors(store.get()));
-    store.set(closeSum());
+    store.set(backToTable());
     expect(store.get()).toEqual(at(4, 3));
     store.set(setMode('sum'));
     expect(sumView(store.get())!.reference).toBeNull();
@@ -276,8 +278,83 @@ describe('sum card', () => {
   it('"Close" returns to the table mode without losing the selection', () => {
     const store = sumOn(4, 6);
     add(store);
-    store.set(closeSum());
+    store.set(backToTable());
     expect(store.get()).toEqual(at(4, 6, null, false, 'table'));
     expect(sumView(store.get())).toBeNull();
+  });
+});
+
+describe('cover mode', () => {
+  /** Chooses the cover mode on row × col and returns the store. */
+  function coverOn(row: number, col: number) {
+    const store = createStore();
+    store.set({ row, col });
+    store.set(setMode('cover'));
+    return store;
+  }
+
+  it('hides only the crossing, for every one of the 100 cells', () => {
+    for (let row = 1; row <= 10; row++) {
+      for (let col = 1; col <= 10; col++) {
+        const state = coverOn(row, col).get();
+        for (let r = 1; r <= 10; r++) {
+          for (let c = 1; c <= 10; c++) {
+            const view = cellView(state, r, c);
+            const isCrossing = r === row && c === col;
+            expect(view.hidden).toBe(isCrossing);
+            expect(view.text).toBe(isCrossing ? '?' : String(product(r, c)));
+          }
+        }
+      }
+    }
+  });
+
+  it('keeps the product out of the result strip in both languages', () => {
+    const state = coverOn(7, 8).get();
+    expect(summarize(state)).toEqual({ kind: 'product', row: 7, col: 8, text: '?' });
+    expect(resultText(state, strings.es)).toBe('7 × 8 = ?');
+    expect(resultText(state, strings.en)).toBe('7 × 8 = ?');
+    expect(strings.es.cellHidden(7, 8)).not.toContain('56');
+    expect(strings.en.cellHidden(7, 8)).not.toContain('56');
+  });
+
+  it('reveals the crossing, and moving a guide asks a new, covered question', () => {
+    const store = coverOn(7, 8);
+    store.set(reveal());
+    expect(cellView(store.get(), 7, 8)).toMatchObject({ text: '56', hidden: false });
+    store.set({ col: 9 });
+    expect(cellView(store.get(), 7, 9)).toMatchObject({ text: '?', hidden: true });
+    expect(cellView(store.get(), 7, 8)).toMatchObject({ text: '56', hidden: false });
+  });
+
+  it('waits for both guides: with one guide there is nothing to cover', () => {
+    const store = createStore();
+    store.set(setMode('cover'));
+    store.set({ row: 7 });
+    for (let c = 1; c <= 10; c++) expect(cellView(store.get(), 7, c).hidden).toBe(false);
+    store.set(reveal());
+    expect(store.get().revealed).toBe(false);
+    store.set({ col: 8 });
+    expect(cellView(store.get(), 7, 8).hidden).toBe(true);
+  });
+
+  it('never hides or reveals outside the cover mode', () => {
+    const store = createStore();
+    store.set({ row: 7, col: 8 });
+    store.set(reveal());
+    expect(store.get().revealed).toBe(false);
+    expect(cellView(store.get(), 7, 8)).toMatchObject({ text: '56', hidden: false });
+    store.set(setMode('sum'));
+    expect(cellView(store.get(), 7, 8).hidden).toBe(false);
+  });
+
+  it('choosing the mode again covers the crossing again; leaving shows the table', () => {
+    const store = coverOn(7, 8);
+    store.set(reveal());
+    store.set(setMode('cover'));
+    expect(cellView(store.get(), 7, 8).hidden).toBe(true);
+    store.set(backToTable());
+    expect(store.get()).toEqual(at(7, 8));
+    expect(cellView(store.get(), 7, 8).text).toBe('56');
   });
 });

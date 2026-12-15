@@ -111,9 +111,10 @@ export function createBoard(el: HTMLElement): Board {
         const view = cellView(state, row, col);
         const cell = cells[row][col];
         if (cell.textContent !== view.text) cell.textContent = view.text;
-        const label = t.cellLabel(row, col, view.text);
+        const label = view.hidden ? t.cellHidden(row, col) : t.cellLabel(row, col, view.text);
         if (cell.getAttribute('aria-label') !== label) cell.setAttribute('aria-label', label);
         cell.toggleAttribute('data-selected', view.selected);
+        cell.toggleAttribute('data-hidden', view.hidden);
         cell.toggleAttribute('data-visited', view.visited);
         cell.toggleAttribute('data-current', view.current);
         cell.setAttribute('aria-selected', String(view.selected));

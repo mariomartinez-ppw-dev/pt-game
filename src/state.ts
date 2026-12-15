@@ -4,9 +4,9 @@ import { TABLE_SIZE, product, repeatedSum } from './math';
  * Modes chosen in the menu, one at a time. The app always starts in 'table':
  * the board with its guides and nothing else.
  */
-export type Mode = 'table' | 'sum';
+export type Mode = 'table' | 'sum' | 'cover';
 
-export const MODES: readonly Mode[] = ['table', 'sum'];
+export const MODES: readonly Mode[] = ['table', 'sum', 'cover'];
 
 /**
  * Exploration state of the board.
@@ -20,6 +20,8 @@ export const MODES: readonly Mode[] = ['table', 'sum'];
  * groups have been added so far (0..row).
  * `compare` is true after "swap": the card also shows the sum of the
  * swapped operation (col × row) as a reference.
+ * `revealed` is for 'cover' mode, where the crossing's product stays hidden
+ * until revealed. Moving a guide asks a new question, hidden again.
  */
 export interface State {
   mode: Mode;
@@ -27,9 +29,17 @@ export interface State {
   col: number;
   sum: number | null;
   compare: boolean;
+  revealed: boolean;
 }
 
-export const initialState: State = { mode: 'table', row: 0, col: 0, sum: null, compare: false };
+export const initialState: State = {
+  mode: 'table',
+  row: 0,
+  col: 0,
+  sum: null,
+  compare: false,
+  revealed: false,
+};
 
 type Listener = (state: State) => void;
 
@@ -51,7 +61,8 @@ export function clampIndex(value: number): number {
  *   and the comparison is dropped (swap sets both explicitly);
  * - the sum only exists in 'sum' mode with both guides placed, within
  *   0..row groups, and it opens at zero as soon as both guides are placed;
- * - there is nothing to compare while the card is closed.
+ * - there is nothing to compare while the card is closed;
+ * - a product is only revealed in 'cover' mode, for the current crossing.
  */
 export function applyPatch(state: State, patch: Partial<State>): State {
   const mode = patch.mode ?? state.mode;
@@ -68,7 +79,10 @@ export function applyPatch(state: State, patch: Partial<State>): State {
   if (mode !== 'sum') sum = null;
   else if (sum === null && row && col) sum = 0;
   if (sum === null) compare = false;
-  return { mode, row, col, sum, compare };
+  let revealed = patch.revealed ?? state.revealed;
+  if (guidesMoved && patch.revealed === undefined) revealed = false;
+  if (mode !== 'cover' || !row || !col) revealed = false;
+  return { mode, row, col, sum, compare, revealed };
 }
 
 export function createStore(initial: State = initialState): Store {
@@ -83,7 +97,8 @@ export function createStore(initial: State = initialState): Store {
         next.row === state.row &&
         next.col === state.col &&
         next.sum === state.sum &&
-        next.compare === state.compare
+        next.compare === state.compare &&
+        next.revealed === state.revealed
       ) return;
       state = next;
       listeners.forEach((listener) => listener(state));
@@ -97,9 +112,16 @@ export function createStore(initial: State = initialState): Store {
 // --- Actions (patches for store.set) ---
 
 /** Choosing a mode starts it fresh: the sum opens at zero, with no comparison. */
-export const setMode = (mode: Mode): Partial<State> => ({ mode, sum: null, compare: false });
-/** "Close" on the sum card leaves the mode and returns to the plain table. */
-export const closeSum = (): Partial<State> => ({ mode: 'table' });
+export const setMode = (mode: Mode): Partial<State> => ({
+  mode,
+  sum: null,
+  compare: false,
+  revealed: false,
+});
+/** 'cover' mode: shows the hidden product of the crossing. */
+export const reveal = (): Partial<State> => ({ revealed: true });
+/** "Close" on a mode's panel leaves the mode and returns to the plain table. */
+export const backToTable = (): Partial<State> => ({ mode: 'table' });
 export const addGroup = (state: State): Partial<State> => ({ sum: (state.sum ?? 0) + 1 });
 export const removeGroup = (state: State): Partial<State> => ({ sum: (state.sum ?? 0) - 1 });
 /**
@@ -114,8 +136,10 @@ export const swapFactors = (state: State): Partial<State> => ({
 });
 
 export interface CellView {
-  /** Text shown in the cell. Later this is where hidden answers become "?". */
+  /** Text shown in the cell: the product, or "?" while it is hidden. */
   text: string;
+  /** The product is covered: no layer may show or announce it. */
+  hidden: boolean;
   inRow: boolean;
   inCol: boolean;
   selected: boolean;
@@ -125,6 +149,9 @@ export interface CellView {
   current: boolean;
 }
 
+/** What a covered product shows, everywhere. */
+export const HIDDEN_TEXT = '?';
+
 /**
  * Single source of truth for what a cell shows. Every layer (board, result
  * strip, ARIA, explanations) must read products through this selector.
@@ -133,11 +160,14 @@ export function cellView(state: State, row: number, col: number): CellView {
   const inRow = state.row === row;
   const inCol = state.col === col;
   const visited = state.sum !== null && inCol && row >= 1 && row <= state.sum;
+  const selected = inRow && inCol;
+  const hidden = state.mode === 'cover' && selected && !state.revealed;
   return {
-    text: String(product(row, col)),
+    text: hidden ? HIDDEN_TEXT : String(product(row, col)),
+    hidden,
     inRow,
     inCol,
-    selected: inRow && inCol,
+    selected,
     visited,
     current: visited && row === state.sum,
   };

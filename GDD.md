@@ -194,6 +194,8 @@ Debe quedar al menos una fila y una columna. Si desaparece el factor seleccionad
 
 Preguntá «Si ya sabés que siete grupos de cuatro dan 28, ¿cómo podés averiguar cuánto dan siete grupos de ocho?». El niño toca el signo de interrogación y elige «Revelar» para comprobar su predicción.
 
+*Acordado (entrega 0.5): modalidad Tapar.* Es una modalidad del menú («Tapar: pensar el resultado antes de verlo»), independiente de Comparar. Solo se tapa **el cruce de las guías**: la casilla muestra «?», la franja «7 × 8 = ?» y el lector de pantalla «7 grupos de 8: tapado». Todas las demás casillas siguen visibles como pistas (7 × 7 = 49, entonces 7 × 8 es 7 más). Debajo de la tabla aparece «Revelar»; al revelar se lee «Mover una guía para otra pregunta». Mover una guía plantea una pregunta nueva, otra vez tapada. No se recuerda qué casillas se revelaron. «Cerrar» vuelve a Tabla. El reflejo (8 × 7) queda visible: descubrir que el intercambio da la respuesta es aprender la conmutatividad. Se descartaron, por ahora, tapar toda la tabla y que el adulto elija qué casillas tapar. La combinación con Suma (sumar con el total tapado) se decidirá después de las pruebas.
+
 **Regla de ocultación.** Hasta revelar la casilla, el producto permanece oculto en la cabecera, las etiquetas accesibles y las explicaciones. Se suspenden los patrones que podrían revelar la respuesta mediante el color. La tabla permite consultar otras casillas como pistas.
 
 ### 3.4 Modo de visualización de patrones
@@ -345,6 +347,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | La app siempre empieza en Tabla, sin recordar la última modalidad | Borrador 0.4 |
 | Ajustes con un engranaje, aparte del menú; en la 0.4 solo el idioma (Español, English, Según el dispositivo), aplicado al instante sin recargar; se quita `?lang=` | Borrador 0.4 |
 | En la modalidad Suma, «Cerrar» vuelve a Tabla | Borrador 0.4 |
+| Tapar (0.5): modalidad del menú que tapa solo el cruce de las guías, con «Revelar»; mover una guía es otra pregunta; el reflejo queda como pista; sin combinarla con Suma por ahora | 0.5 |
 | Plan: 0.5 Tapar y revelar, 0.6 Patrones, 0.7 prueba en familia; Comparar después | Borrador 0.4 |
 | Dirección de la suma: convención «fila = grupos» (baja por la columna); «Intercambiar» muestra el recorrido por la fila | 0.3 |
 | En horizontal, la tabla va a la izquierda y el resultado y la tarjeta a la derecha | 0.3 |
@@ -364,7 +367,6 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 |---|---|
 | Fusionar Clásica y Reglas en «Tabla con guías» y descartar Dedos | 2.2 |
 | Tabla siempre completa en pantalla, sin zoom, en la primera versión | 2.1 |
-| Tapar y revelar como modalidad independiente de Comparar | 3.3 |
 | Atenuar primero; Contraer después, si hace falta | 3.3 |
 | Quitar «Pares e impares» y dejarlo como sugerencia dentro de Múltiplos de 2 | 3.4 |
 | Sin color decorativo | 2.2 |
@@ -378,6 +380,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.5 (entrega 0.5 del código):** modalidad Tapar.
 - **0.4 (entrega 0.4 del código):** menú con Tabla y Suma, ajustes con idioma.
 - **0.4:** principio «la pantalla principal es solo la tabla»; menú adelantado a la 0.4; ajustes con engranaje; plan reordenado.
 - **0.3 (entrega 0.3 del código):** «Ver como suma» y su dirección.

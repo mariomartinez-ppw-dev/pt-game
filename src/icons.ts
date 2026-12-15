@@ -15,4 +15,9 @@ export const icons = {
   ),
   table: svg('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/>'),
   sum: svg('<path d="M12 6v12M6 12h12"/>'),
+  // A covered cell: a tile with a question mark.
+  cover: svg(
+    '<rect x="4" y="4" width="16" height="16" rx="2"/>' +
+      '<path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3"/><path d="M12 16.5h.01"/>',
+  ),
 };

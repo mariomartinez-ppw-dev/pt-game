@@ -63,7 +63,7 @@ Las capas están separadas:
 - **Matemática** (`src/math.ts`): funciones puras, sin DOM. Cada producto se calcula a partir de sus dos factores reales, nunca de una posición visual.
 - **Estado** (`src/state.ts`): un objeto plano, acciones y suscriptores. Sin librería.
 - **`cellView(state, r, c)`**: la única fuente de lo que se muestra en cada casilla. La tabla, la franja de resultado, las etiquetas ARIA y las explicaciones leen el producto **solo** a través de este selector, así un resultado tapado no se filtra nunca por otra vía.
-- **Modalidades** (`mode` en el estado, `src/menu.ts`): una a la vez; `initialState` siempre empieza en `'table'` y la modalidad no se guarda. En `'sum'` la tarjeta se abre sola al haber dos guías. Los ajustes (`src/settings.ts`) solo guardan preferencias.
+- **Modalidades** (`mode` en el estado, `src/menu.ts`; paneles en `src/sum.ts` y `src/cover.ts`): una a la vez; `initialState` siempre empieza en `'table'` y la modalidad no se guarda. En `'sum'` la tarjeta se abre sola al haber dos guías. Los ajustes (`src/settings.ts`) solo guardan preferencias.
 - **Presentación** (`src/board.ts` y otros): el DOM se crea una sola vez y después se actualizan atributos `data-*`. El aspecto lo resuelve el CSS. Sin DOM virtual ni re-renderizado completo.
 - **Instrumentos** (`src/guides.ts` y otros): convierten Pointer Events y teclado en acciones.
 - **Preferencias**: se guardan aparte, en `localStorage` con versión. El estado de exploración no se guarda.
@@ -75,6 +75,7 @@ Evita la sobreingeniería. No crees abstracciones (registros, plugins, jerarquí
 - Factores del 1 al 10 (`SIZE` es una constante).
 - **Primer factor = fila, segundo factor = columna.** La fila indica cuántos grupos hay y la columna cuántos elementos tiene cada grupo. Se respeta en explicaciones, recorridos y ARIA. (Falta confirmar la lectura que usa la escuela; ver GDD §1.1.)
 - Ver como suma (GDD §3.2): es la modalidad `'sum'` del menú; «Cerrar» vuelve a `'table'`. La suma baja por la columna (fila = grupos) y empieza en cero. Mover una guía la reinicia a cero, porque es una pregunta nueva. «Intercambiar» no la reinicia: muestra la suma intercambiada completa y deja la anterior como referencia (`compare` en el estado). Las casillas recorridas las marca `cellView` (`visited` y `current`). El total se lee de la tabla a través de `cellView`, no se calcula aparte.
+- Tapar (GDD §3.3): modalidad `'cover'`. Solo se tapa el cruce de las guías hasta «Revelar» (`revealed` en el estado); mover una guía vuelve a taparlo. `cellView` devuelve `hidden` y el texto «?», así que la tabla, la franja y ARIA nunca ven el producto. «Cerrar» vuelve a `'table'` (`backToTable`).
 - Instrumento base (GDD §3.1): una regla horizontal fija sobre una fila y una guía vertical que avanza casilla por casilla y se puede arrastrar desde cualquier punto de su banda. Tocar una casilla coloca las dos a la vez. Con una sola guía nunca se inventa el segundo factor.
 
 ## Comandos

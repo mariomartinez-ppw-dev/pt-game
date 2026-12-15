@@ -6,14 +6,14 @@ export interface Menu {
   render(state: State, t: Strings): void;
 }
 
-const MODE_ICONS: Record<Mode, string> = { table: icons.table, sum: icons.sum };
+const MODE_ICONS: Record<Mode, string> = { table: icons.table, sum: icons.sum, cover: icons.cover };
 
 function modeName(mode: Mode, t: Strings): string {
-  return mode === 'table' ? t.modeTable : t.modeSum;
+  return { table: t.modeTable, sum: t.modeSum, cover: t.modeCover }[mode];
 }
 
 function modeHint(mode: Mode, t: Strings): string {
-  return mode === 'table' ? t.modeTableHint : t.modeSumHint;
+  return { table: t.modeTableHint, sum: t.modeSumHint, cover: t.modeCoverHint }[mode];
 }
 
 /**
