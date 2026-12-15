@@ -36,6 +36,7 @@ const store = createStore();
 const renderSum = createSumCard(
   document.querySelector<HTMLButtonElement>('#sum-open')!,
   document.querySelector<HTMLElement>('#sum')!,
+  document.querySelector<HTMLElement>('#sum-title')!,
   store,
   t,
 );

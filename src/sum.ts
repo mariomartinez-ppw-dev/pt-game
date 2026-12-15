@@ -27,20 +27,24 @@ function make<K extends keyof HTMLElementTagNameMap>(
  * "View as a sum" card: builds 4 × 6 as 6 + 6 + 6 + 6, one group at a time,
  * starting from zero. Guides stay on the chosen operation; the board marks
  * the cells of the column reached so far.
+ *
+ * The card is kept short so the board keeps its size: its title ("4 groups
+ * of 6") lives under the result strip, and swap and close share one row.
  */
 export function createSumCard(
   openButton: HTMLButtonElement,
   card: HTMLElement,
+  title: HTMLElement,
   store: Store,
   t: Strings,
 ): (state: State) => void {
   openButton.textContent = t.viewAsSum;
-
-  const head = make('div', 'sum-head', card);
-  const title = make('h2', 'sum-title', head);
-  title.id = 'sum-title';
   card.setAttribute('aria-labelledby', title.id);
-  const close = make('button', 'sum-close', head);
+
+  const actions = make('div', 'sum-actions', card);
+  const swap = make('button', 'sum-swap', actions);
+  swap.type = 'button';
+  const close = make('button', 'sum-close', actions);
   close.type = 'button';
   close.textContent = t.close;
 
@@ -60,9 +64,6 @@ export function createSumCard(
   add.type = 'button';
   add.textContent = '+';
   add.setAttribute('aria-label', t.addGroup);
-
-  const swap = make('button', 'sum-swap', card);
-  swap.type = 'button';
 
   openButton.addEventListener('click', () => {
     store.set(openSum());
@@ -91,6 +92,7 @@ export function createSumCard(
     const view = sumView(state);
     openButton.hidden = view !== null || summarize(state).kind !== 'product';
     card.hidden = view === null;
+    title.hidden = view === null;
     if (!view) {
       lastKey = '';
       return;

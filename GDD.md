@@ -135,6 +135,8 @@ Al seleccionar 4 × 6, el tablero muestra 24 inmediatamente. «Ver como suma» a
 
 *Acordado (entrega 0.3):* los controles se reducen a **«+», «−», «Intercambiar» y «Cerrar»**. Empezar en cero cumple la función de «Paso a paso», y bajar con «−» hasta cero cumple la de «Reiniciar».
 
+*Ajuste tras probar la 0.3:* la tarjeta es compacta para que la tabla no pierda protagonismo. Su título («4 grupos de 6») aparece bajo la franja de resultado, «Intercambiar» y «Cerrar» comparten una fila, y debajo van la suma y los botones «−» y «+». Los botones conservan su tamaño táctil (52 px «−» y «+», al menos 44 px los demás). En un teléfono de 360 × 686 px (navegador con barra de dirección) la tabla mantiene su ancho completo con sumas cortas y baja a unos 320 px con las más largas tras intercambiar.
+
 | Paso | Suma construida | Total | Casilla |
 |---|---|---:|---|
 | 0 | Ningún grupo | 0 | Ninguna |
@@ -321,6 +323,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Ver como suma: tarjeta que empieza en cero, con «+», «−», «Intercambiar» y «Cerrar»; sin carrusel; botón y tarjeta debajo de la tabla | 0.3 |
 | «Intercambiar» muestra las dos sumas completas (la anterior como referencia) en lugar de volver a cero | 0.3, tras probarla |
 | La tabla manda en tamaño: casillas más grandes, y suma y resultado a unas 1.4 veces los números de la tabla | 0.3, tras probarla |
+| Tarjeta de la suma compacta: título bajo la franja de resultado, «Intercambiar» y «Cerrar» en una fila, mismos tamaños táctiles | 0.3, tras probarla |
 | Dirección de la suma: convención «fila = grupos» (baja por la columna); «Intercambiar» muestra el recorrido por la fila | 0.3 |
 | En horizontal, la tabla va a la izquierda y el resultado y la tarjeta a la derecha | 0.3 |
 | Actualizaciones: se descargan en segundo plano y se aplican solo cuando la app pasa a segundo plano | 0.2 |
