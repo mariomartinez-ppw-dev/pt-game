@@ -1,0 +1,93 @@
+# CLAUDE.md
+
+Guía para trabajar en este repositorio. La visión del producto, las decisiones y el plan de entregas están en **GDD.md**. Léelo antes de proponer o implementar cualquier cosa. La sección 8 (registro de decisiones) indica qué está acordado, qué está propuesto y qué sigue pendiente.
+
+## Qué es
+
+Una PWA educativa basada en la tabla pitagórica de multiplicación: un laboratorio para que niños de primaria exploren la multiplicación sobre un único tablero manipulable. Los padres y docentes la usan para acompañarlos. El ciclo central es: elegir → anticipar → comprobar → explicar.
+
+## Principios innegociables
+
+- Sin anuncios, rastreadores, cuentas, analítica, notificaciones ni recopilación de datos.
+- Funciona sin conexión después de la primera carga. Sin fuentes, CDN ni servicios externos en tiempo de ejecución (se usan fuentes del sistema).
+- Sin gamificación: ni puntos, ni rachas, ni cronómetros, ni música, ni tutoriales obligatorios.
+- La app abre directamente en la tabla. Divulgación progresiva: la interfaz no se satura y las herramientas se descubren de forma natural.
+- Toda acción de arrastre tiene una alternativa por toque y por teclado. Nada depende solo del color, el sonido, la vibración o los gestos con varios dedos.
+- **La evidencia de uso real (GDD §1.1) tiene prioridad sobre las suposiciones del diseño.**
+
+## Forma de trabajo
+
+- Iteraciones pequeñas que se puedan ejecutar. En cada una:
+  1. Explicar el alcance.
+  2. Señalar las decisiones técnicas.
+  3. Implementar **solo** lo acordado.
+  4. Verificar.
+  5. Explicar cómo probarlo localmente.
+  6. Resumir los cambios.
+  7. **Detenerse y esperar la aprobación** antes de seguir.
+- No adelantar funciones de entregas futuras del GDD.
+- Mantener una actitud crítica: si algo del GDD parece redundante, pedagógicamente dudoso o perjudicial para la experiencia, decirlo y argumentarlo. El GDD es un documento vivo. Al cerrar decisiones, actualizar su sección 8.
+- La comunicación con el usuario y la documentación del proyecto (GDD.md, CLAUDE.md) van en **español**.
+
+## Idioma del código
+
+**Todo lo que forma parte del código va en inglés:** identificadores, nombres de archivos y carpetas, comentarios, nombres de las pruebas, mensajes de commit, claves de traducción y atributos `data-*`. Los únicos textos en español del código son las traducciones de `src/i18n/es.ts`.
+
+## Interfaz bilingüe (español e inglés)
+
+- No hay ningún texto visible escrito directamente en el código: tampoco en las etiquetas ARIA, `title` ni `alt`. Todos se toman de `src/i18n/`.
+- `src/i18n/es.ts` es la referencia. `src/i18n/en.ts` se tipa contra ella para que TypeScript avise si falta una clave.
+- Los textos que llevan valores son funciones: ``(a, b, p) => `${a} × ${b} = ${p}` ``. Sin librería de i18n.
+- El idioma inicial es el del dispositivo (`navigator.language` que empieza por `es` → español; cualquier otro → inglés). Se actualiza `<html lang>`. Mientras no exista el menú, se puede forzar con `?lang=es`, `?lang=en` o `?lang=auto`, y la elección se guarda como preferencia.
+- La convención «fila = grupos» se mantiene en los dos idiomas («4 grupos de 6», «4 groups of 6»).
+- Registro del español: **infinitivo impersonal** («Tocar una casilla»), sin tú ni vos.
+
+## Tema claro y oscuro
+
+- La app sigue el tema del dispositivo (`prefers-color-scheme`). En la primera versión no hay selector manual.
+- Los colores se definen una sola vez como variables CSS en `:root` con `light-dark()`, y se declara `color-scheme: light dark`. El resto del CSS solo usa esas variables; ningún color va escrito directamente.
+- `<meta name="theme-color">` lleva una variante para cada tema.
+- Cada elemento visual (guías translúcidas, marco de selección, patrones, casillas atenuadas) se comprueba con buen contraste **en los dos temas**. El color nunca es la única forma de distinguir algo.
+
+## Stack
+
+Vite, TypeScript (strict), HTML semántico, CSS Grid, SVG cuando haga falta, Pointer Events, PWA y `localStorage`. **Sin framework.** Cada dependencia nueva se justifica y se acuerda primero. Las previstas son `vitest`, y `vite-plugin-pwa` a partir de la entrega 0.2; ambas solo de desarrollo.
+
+Diseño mobile-first para teléfono, tableta y escritorio. En la primera versión la tabla siempre cabe entera en la pantalla, sin zoom.
+
+## Arquitectura
+
+Las capas están separadas:
+
+- **Matemática** (`src/math.ts`): funciones puras, sin DOM. Cada producto se calcula a partir de sus dos factores reales, nunca de una posición visual.
+- **Estado** (`src/state.ts`): un objeto plano, acciones y suscriptores. Sin librería.
+- **`cellView(state, r, c)`**: la única fuente de lo que se muestra en cada casilla. La tabla, la franja de resultado, las etiquetas ARIA y las explicaciones leen el producto **solo** a través de este selector, así un resultado tapado no se filtra nunca por otra vía.
+- **Presentación** (`src/board.ts` y otros): el DOM se crea una sola vez y después se actualizan atributos `data-*`. El aspecto lo resuelve el CSS. Sin DOM virtual ni re-renderizado completo.
+- **Instrumentos** (`src/guides.ts` y otros): convierten Pointer Events y teclado en acciones.
+- **Preferencias**: se guardan aparte, en `localStorage` con versión. El estado de exploración no se guarda.
+
+Evita la sobreingeniería. No crees abstracciones (registros, plugins, jerarquías) hasta que haya tres casos reales. Empieza con archivos planos en `src/` y crea carpetas cuando haya varios archivos del mismo tipo.
+
+## Convenciones del dominio
+
+- Factores del 1 al 10 (`SIZE` es una constante).
+- **Primer factor = fila, segundo factor = columna.** La fila indica cuántos grupos hay y la columna cuántos elementos tiene cada grupo. Se respeta en explicaciones, recorridos y ARIA. (Falta confirmar la lectura que usa la escuela; ver GDD §1.1.)
+- Instrumento base (GDD §3.1): una regla horizontal fija sobre una fila y una guía vertical que avanza casilla por casilla y se puede arrastrar desde cualquier punto de su banda. Tocar una casilla coloca las dos a la vez. Con una sola guía nunca se inventa el segundo factor.
+
+## Comandos
+
+- `npm install`: con npm 10.9 falla un error interno de npm al resolver los peers opcionales de Vitest 5. Si ocurre, usar `npx -y npm@11 install`.
+- `npm run dev -- --host`: servidor de desarrollo, accesible desde el teléfono en la red local.
+- `npm test`: Vitest (funciones puras: matemática, estado, textos).
+- `npm run typecheck`: TypeScript 7 (`tsc --noEmit`).
+- `npm run build` y `npm run preview`: compilación de producción, con comprobación de tipos. Necesaria para probar la PWA sin conexión desde la entrega 0.2.
+
+## Verificación
+
+Antes de dar por terminada una entrega, recorre las comprobaciones de GDD §7 que le correspondan. Como mínimo:
+
+- Pruebas de las funciones matemáticas y de `cellView` (los 100 productos y el intercambio de factores).
+- Revisar la interfaz en español y en inglés, con tema claro y con tema oscuro.
+- Probar con un dedo y con teclado.
+- Probar en vertical y en horizontal.
+- Desde la entrega 0.2, probar en modo avión.

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Keep in sync with --bg in src/styles.css -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16181c" />
+    <title>Tabla pitagórica</title>
+  </head>
+  <body>
+    <main class="app">
+      <output id="result" class="result" aria-live="polite"></output>
+      <div class="board-wrap">
+        <div id="board" class="board"></div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

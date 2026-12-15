@@ -1,0 +1,20 @@
+import type { Strings } from './i18n';
+import { summarize, type State } from './state';
+
+/** Text for the result strip, derived only from the state summary. */
+export function resultText(state: State, t: Strings): string {
+  const summary = summarize(state);
+  switch (summary.kind) {
+    case 'none': return t.hint;
+    case 'row': return t.rowOnly(summary.row);
+    case 'col': return t.colOnly(summary.col);
+    case 'product': return t.operation(summary.row, summary.col, summary.text);
+  }
+}
+
+export function renderResult(el: HTMLElement, state: State, t: Strings): void {
+  const text = resultText(state, t);
+  el.dataset.state = summarize(state).kind;
+  // Only touch the live region when the message really changes.
+  if (el.textContent !== text) el.textContent = text;
+}

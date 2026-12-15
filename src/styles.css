@@ -1,0 +1,183 @@
+/* All colors live here and follow the device theme. Use only these variables. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fbfaf7, #16181c);
+  --fg: light-dark(#1f2328, #e8e6e1);
+  --muted: light-dark(#5f6670, #a1a6ad);
+  --line: light-dark(#dcd8cf, #32363d);
+  --header-bg: light-dark(#ece8df, #252930);
+  --accent: light-dark(#1d4ed8, #8ab4ff);
+  --accent-fg: light-dark(#ffffff, #0f1420);
+  --band: light-dark(rgb(29 78 216 / 0.13), rgb(138 180 255 / 0.17));
+  --parked: light-dark(#a8a397, #5b6069);
+
+  /* Board width in cells: 0.6 margin track + 1 header + 10 data cells.
+     Keep in sync with the 0.6fr tracks in .board. */
+  --board-units: 11.6;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.app {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.75rem;
+  padding:
+    max(0.75rem, env(safe-area-inset-top))
+    max(0.75rem, env(safe-area-inset-right))
+    max(0.75rem, env(safe-area-inset-bottom))
+    max(0.75rem, env(safe-area-inset-left));
+}
+
+/* Result strip: at the top in portrait, away from the finger. */
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  text-align: center;
+  font-size: clamp(1.5rem, 7vw, 2.4rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.result[data-state='none'] {
+  font-size: clamp(1rem, 4.4vw, 1.3rem);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.result[data-state='row'],
+.result[data-state='col'] {
+  font-size: clamp(1.2rem, 5.5vw, 1.8rem);
+}
+
+.board-wrap {
+  container-type: size;
+  min-height: 0;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+}
+
+.board {
+  --side: min(100cqw, 100cqh);
+  width: var(--side);
+  height: var(--side);
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) repeat(11, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 0.6fr) repeat(11, minmax(0, 1fr));
+  font-size: calc(var(--side) / var(--board-units) * 0.42);
+  font-variant-numeric: tabular-nums;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.grid-row {
+  display: contents;
+}
+
+.cell,
+.header,
+.corner {
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Cells are transparent so the guide bands show through behind the numbers. */
+.cell {
+  box-shadow: inset -1px -1px 0 var(--line);
+}
+.cell[data-row='1'] {
+  box-shadow: inset -1px -1px 0 var(--line), inset 0 1px 0 var(--line);
+}
+.cell[data-col='1'] {
+  box-shadow: inset -1px -1px 0 var(--line), inset 1px 0 0 var(--line);
+}
+.cell[data-row='1'][data-col='1'] {
+  box-shadow: inset -1px -1px 0 var(--line), inset 1px 1px 0 var(--line);
+}
+
+/* Headers differ by shape (rounded tile), weight and contrast. */
+.header {
+  margin: 7%;
+  border-radius: 0.4em;
+  background: var(--header-bg);
+  font-weight: 750;
+}
+
+.header[data-active] {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.corner {
+  color: var(--muted);
+}
+
+/* Selection frame: visible without color thanks to its thickness. */
+.cell[data-selected] {
+  z-index: 2;
+  font-weight: 800;
+  font-size: 1.15em;
+  box-shadow: inset 0 0 0 0.16em var(--accent);
+  border-radius: 0.12em;
+}
+
+.cell:focus-visible {
+  outline: 0.1em dashed var(--fg);
+  outline-offset: -0.32em;
+}
+
+.band {
+  z-index: 0;
+  pointer-events: none;
+  background: var(--band);
+}
+
+/* Handles: a tab at the end of each guide. Parked ones rest in the margin. */
+.handle {
+  z-index: 3;
+  pointer-events: none;
+  place-self: center;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.handle-row {
+  width: 72%;
+  height: 46%;
+}
+.handle-col {
+  width: 46%;
+  height: 72%;
+}
+.handle[data-parked] {
+  background: var(--parked);
+}
