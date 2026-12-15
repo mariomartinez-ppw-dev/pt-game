@@ -120,8 +120,6 @@ export const setMode = (mode: Mode): Partial<State> => ({
 });
 /** 'cover' mode: shows the hidden product of the crossing. */
 export const reveal = (): Partial<State> => ({ revealed: true });
-/** "Close" on a mode's panel leaves the mode and returns to the plain table. */
-export const backToTable = (): Partial<State> => ({ mode: 'table' });
 export const addGroup = (state: State): Partial<State> => ({ sum: (state.sum ?? 0) + 1 });
 export const removeGroup = (state: State): Partial<State> => ({ sum: (state.sum ?? 0) - 1 });
 /**

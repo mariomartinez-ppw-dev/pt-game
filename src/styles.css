@@ -333,21 +333,6 @@ button:focus-visible {
   color: var(--muted);
 }
 
-/* Swap and close share one row; both keep a 44 px touch target. */
-.sum-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.sum-close {
-  min-height: 2.75rem;
-  padding: 0 0.5rem;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-}
 
 /* Long sums wrap between terms, never inside one, and never shrink. */
 .sum-expression {
@@ -414,6 +399,7 @@ button:focus-visible {
 }
 
 .sum-swap {
+  justify-self: center;
   min-height: 2.75rem;
   padding: 0 0.5rem;
   border: 0;
@@ -433,11 +419,11 @@ button:focus-visible {
 
 .cover {
   width: min(100%, 30rem);
+  min-height: 4rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
   border-radius: 1rem;
   background: var(--header-bg);
 }
@@ -456,6 +442,7 @@ button:focus-visible {
 .cover-text {
   margin: 0;
   color: var(--muted);
+  text-align: center;
 }
 
 /* Cells reached by the sum: stronger fill, bold, and a dot (not color alone). */

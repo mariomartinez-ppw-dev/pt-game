@@ -1,5 +1,5 @@
 import type { Strings } from './i18n';
-import { backToTable, reveal, summarize, type State, type Store } from './state';
+import { reveal, summarize, type State, type Store } from './state';
 
 export interface CoverPanel {
   render(state: State, t: Strings): void;
@@ -9,32 +9,20 @@ export interface CoverPanel {
 
 /**
  * The 'cover' mode panel, under the board: "Reveal" while the crossing is
- * covered, otherwise a one-line hint. "Close" returns to the table, as in
- * the sum card. The product itself is hidden by cellView, not here.
+ * covered, otherwise a one-line hint. There is no "Close": the mode is left
+ * from the menu. The product itself is hidden by cellView, not here.
  */
-export function createCoverPanel(
-  panel: HTMLElement,
-  store: Store,
-  onReveal: () => void,
-  onClose: () => void,
-): CoverPanel {
+export function createCoverPanel(panel: HTMLElement, store: Store, onReveal: () => void): CoverPanel {
   const revealButton = document.createElement('button');
   revealButton.type = 'button';
   revealButton.className = 'cover-reveal';
   const text = document.createElement('p');
   text.className = 'cover-text';
-  const close = document.createElement('button');
-  close.type = 'button';
-  close.className = 'sum-close';
-  panel.append(revealButton, text, close);
+  panel.append(revealButton, text);
 
   revealButton.addEventListener('click', () => {
     store.set(reveal());
     onReveal();
-  });
-  close.addEventListener('click', () => {
-    store.set(backToTable());
-    onClose();
   });
 
   return {
@@ -46,7 +34,6 @@ export function createCoverPanel(
       revealButton.textContent = t.reveal;
       text.hidden = !revealButton.hidden;
       text.textContent = question ? t.coverNext : t.coverEmpty;
-      close.textContent = t.close;
     },
     focus: () => revealButton.focus(),
   };

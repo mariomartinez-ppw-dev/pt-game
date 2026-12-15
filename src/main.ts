@@ -30,12 +30,9 @@ const menuButton = $<HTMLButtonElement>('#menu-open');
 const resultEl = $('#result');
 const board = createBoard($('#board'));
 const store = createStore();
-const sum = createSumCard($('#sum'), $('#sum-title'), $('#sum-empty'), store, () => menuButton.focus());
-const cover = createCoverPanel(
-  $('#cover'),
-  store,
-  () => board.focusCell(store.get().row, store.get().col),
-  () => menuButton.focus(),
+const sum = createSumCard($('#sum'), $('#sum-title'), $('#sum-empty'), store);
+const cover = createCoverPanel($('#cover'), store, () =>
+  board.focusCell(store.get().row, store.get().col),
 );
 const menu = createMenu(menuButton, $<HTMLDialogElement>('#menu'), store, (mode) => {
   const { row, col, sum: added } = store.get();

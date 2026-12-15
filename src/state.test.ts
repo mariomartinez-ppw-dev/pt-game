@@ -6,7 +6,6 @@ import {
   addGroup,
   cellView,
   clampIndex,
-  backToTable,
   createStore,
   initialState,
   removeGroup,
@@ -250,7 +249,7 @@ describe('sum card', () => {
     expect(sumView(store.get())).toMatchObject({ added: 4, total: '16', reference: { total: '24' } });
   });
 
-  it('drops the comparison when a guide moves or the card closes', () => {
+  it('drops the comparison when a guide moves or the mode is left', () => {
     const store = sumOn(4, 6);
     store.set(swapFactors(store.get()));
     store.set({ row: 3 });
@@ -258,7 +257,7 @@ describe('sum card', () => {
     expect(sumView(store.get())!.reference).toBeNull();
 
     store.set(swapFactors(store.get()));
-    store.set(backToTable());
+    store.set(setMode('table'));
     expect(store.get()).toEqual(at(4, 3));
     store.set(setMode('sum'));
     expect(sumView(store.get())!.reference).toBeNull();
@@ -273,14 +272,6 @@ describe('sum card', () => {
 
   it('cannot swap equal factors', () => {
     expect(sumView(sumOn(5, 5).get())!.canSwap).toBe(false);
-  });
-
-  it('"Close" returns to the table mode without losing the selection', () => {
-    const store = sumOn(4, 6);
-    add(store);
-    store.set(backToTable());
-    expect(store.get()).toEqual(at(4, 6, null, false, 'table'));
-    expect(sumView(store.get())).toBeNull();
   });
 });
 
@@ -353,7 +344,7 @@ describe('cover mode', () => {
     store.set(reveal());
     store.set(setMode('cover'));
     expect(cellView(store.get(), 7, 8).hidden).toBe(true);
-    store.set(backToTable());
+    store.set(setMode('table'));
     expect(store.get()).toEqual(at(7, 8));
     expect(cellView(store.get(), 7, 8).text).toBe('56');
   });

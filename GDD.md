@@ -105,7 +105,7 @@ La modalidad determina cómo se manipula el tablero. La representación determin
 
 *Acordado (entrega 0.3):* mientras solo existan Operación y Suma, no hay carrusel. Debajo de la tabla aparece un botón directo «Ver como suma», en el mismo lugar donde se abre la tarjeta, al alcance del pulgar y sin mover la tabla. Se pasará al carrusel cuando haya tres representaciones o más. La preferencia de «última vista» se aplazará hasta que exista más de una.
 
-*Acordado (borrador 0.4):* «Ver como suma» deja la pantalla principal y pasa a ser una modalidad del menú (Suma). Al elegirla, la tarjeta se abre debajo de la tabla con la operación seleccionada. Sin casilla seleccionada, en su lugar se lee «Tocar una casilla para verla como suma». Tocar otra casilla reinicia la suma sin salir de la modalidad. «Cerrar» vuelve a Tabla. El párrafo siguiente (recordar la última vista entre sesiones) queda descartado: la app siempre empieza en Tabla.
+*Acordado (borrador 0.4):* «Ver como suma» deja la pantalla principal y pasa a ser una modalidad del menú (Suma). Al elegirla, la tarjeta se abre debajo de la tabla con la operación seleccionada. Sin casilla seleccionada, en su lugar se lee «Tocar una casilla para verla como suma». Tocar otra casilla reinicia la suma sin salir de la modalidad. Se sale de ella desde el menú (desde la 0.5 la tarjeta no tiene «Cerrar»). El párrafo siguiente (recordar la última vista entre sesiones) queda descartado: la app siempre empieza en Tabla.
 
 La tarjeta recuerda la última vista elegida en el dispositivo. Si queda abierta en Suma y el niño selecciona 5 × 6, verá cinco grupos de seis sin volver al menú. Si la pliega, permanece plegada hasta que decida abrirla. Al iniciar otra sesión comienza plegada y recupera la preferencia al abrirse.
 
@@ -148,7 +148,7 @@ Al seleccionar 4 × 6, el tablero muestra 24 inmediatamente. «Ver como suma» a
 
 *Acordado (entrega 0.3):* los controles se reducen a **«+», «−», «Intercambiar» y «Cerrar»**. Empezar en cero cumple la función de «Paso a paso», y bajar con «−» hasta cero cumple la de «Reiniciar».
 
-*Ajuste tras probar la 0.3:* la tarjeta es compacta para que la tabla no pierda protagonismo. Su título («4 grupos de 6») aparece bajo la franja de resultado, «Intercambiar» y «Cerrar» comparten una fila, y debajo van la suma y los botones «−» y «+». Los botones conservan su tamaño táctil (52 px «−» y «+», al menos 44 px los demás). En un teléfono de 360 × 686 px (navegador con barra de dirección) la tabla mantiene su ancho completo con sumas cortas y baja a unos 320 px con las más largas tras intercambiar.
+*Ajuste tras probar la 0.3:* la tarjeta es compacta para que la tabla no pierda protagonismo. Su título («4 grupos de 6») aparece bajo la franja de resultado, «Intercambiar» y «Cerrar» comparten una fila (desde la 0.5, solo «Intercambiar»), y debajo van la suma y los botones «−» y «+». Los botones conservan su tamaño táctil (52 px «−» y «+», al menos 44 px los demás). En un teléfono de 360 × 686 px (navegador con barra de dirección) la tabla mantiene su ancho completo con sumas cortas y baja a unos 320 px con las más largas tras intercambiar.
 
 | Paso | Suma construida | Total | Casilla |
 |---|---|---:|---|
@@ -194,7 +194,7 @@ Debe quedar al menos una fila y una columna. Si desaparece el factor seleccionad
 
 Preguntá «Si ya sabés que siete grupos de cuatro dan 28, ¿cómo podés averiguar cuánto dan siete grupos de ocho?». El niño toca el signo de interrogación y elige «Revelar» para comprobar su predicción.
 
-*Acordado (entrega 0.5): modalidad Tapar.* Es una modalidad del menú («Tapar: pensar el resultado antes de verlo»), independiente de Comparar. Solo se tapa **el cruce de las guías**: la casilla muestra «?», la franja «7 × 8 = ?» y el lector de pantalla «7 grupos de 8: tapado». Todas las demás casillas siguen visibles como pistas (7 × 7 = 49, entonces 7 × 8 es 7 más). Debajo de la tabla aparece «Revelar»; al revelar se lee «Mover una guía para otra pregunta». Mover una guía plantea una pregunta nueva, otra vez tapada. No se recuerda qué casillas se revelaron. «Cerrar» vuelve a Tabla. El reflejo (8 × 7) queda visible: descubrir que el intercambio da la respuesta es aprender la conmutatividad. Se descartaron, por ahora, tapar toda la tabla y que el adulto elija qué casillas tapar. La combinación con Suma (sumar con el total tapado) se decidirá después de las pruebas.
+*Acordado (entrega 0.5): modalidad Tapar.* Es una modalidad del menú («Tapar: pensar el resultado antes de verlo»), independiente de Comparar. Solo se tapa **el cruce de las guías**: la casilla muestra «?», la franja «7 × 8 = ?» y el lector de pantalla «7 grupos de 8: tapado». Todas las demás casillas siguen visibles como pistas (7 × 7 = 49, entonces 7 × 8 es 7 más). Debajo de la tabla aparece «Revelar»; al revelar se lee «Mover una guía para otra pregunta». Mover una guía plantea una pregunta nueva, otra vez tapada. No se recuerda qué casillas se revelaron. *Ajuste tras probar la 0.5:* el panel no tiene «Cerrar»; resultaba extraño junto a «Revelar». Se sale de la modalidad desde el menú. Por coherencia, la tarjeta de la suma tampoco lo tiene: ninguna modalidad se cierra desde su panel. El reflejo (8 × 7) queda visible: descubrir que el intercambio da la respuesta es aprender la conmutatividad. Se descartaron, por ahora, tapar toda la tabla y que el adulto elija qué casillas tapar. La combinación con Suma (sumar con el total tapado) se decidirá después de las pruebas.
 
 **Regla de ocultación.** Hasta revelar la casilla, el producto permanece oculto en la cabecera, las etiquetas accesibles y las explicaciones. Se suspenden los patrones que podrían revelar la respuesta mediante el color. La tabla permite consultar otras casillas como pistas.
 
@@ -346,8 +346,8 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | La 0.4 es el menú: Tabla y Suma como modalidades, una a la vez; «Ver como suma» sale de la pantalla principal | Borrador 0.4 |
 | La app siempre empieza en Tabla, sin recordar la última modalidad | Borrador 0.4 |
 | Ajustes con un engranaje, aparte del menú; en la 0.4 solo el idioma (Español, English, Según el dispositivo), aplicado al instante sin recargar; se quita `?lang=` | Borrador 0.4 |
-| En la modalidad Suma, «Cerrar» vuelve a Tabla | Borrador 0.4 |
 | Tapar (0.5): modalidad del menú que tapa solo el cruce de las guías, con «Revelar»; mover una guía es otra pregunta; el reflejo queda como pista; sin combinarla con Suma por ahora | 0.5 |
+| Ninguna modalidad tiene «Cerrar» en su panel (ni Tapar ni Suma): se cambia de modalidad solo desde el menú. Reemplaza a «En la modalidad Suma, «Cerrar» vuelve a Tabla» | 0.5, tras probarla |
 | Plan: 0.5 Tapar y revelar, 0.6 Patrones, 0.7 prueba en familia; Comparar después | Borrador 0.4 |
 | Dirección de la suma: convención «fila = grupos» (baja por la columna); «Intercambiar» muestra el recorrido por la fila | 0.3 |
 | En horizontal, la tabla va a la izquierda y el resultado y la tarjeta a la derecha | 0.3 |

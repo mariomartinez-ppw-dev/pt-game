@@ -1,7 +1,6 @@
 import type { Strings } from './i18n';
 import {
   addGroup,
-  backToTable,
   removeGroup,
   sumView,
   swapFactors,
@@ -33,7 +32,8 @@ export interface SumCard {
  * the cells of the column reached so far.
  *
  * The card is kept short so the board keeps its size: its title ("4 groups
- * of 6") lives under the result strip, and swap and close share one row.
+ * of 6") lives under the result strip. There is no "Close": modes are
+ * left from the menu.
  * Without a selected cell, a one-line hint takes its place.
  */
 export function createSumCard(
@@ -41,15 +41,11 @@ export function createSumCard(
   title: HTMLElement,
   empty: HTMLElement,
   store: Store,
-  onClose: () => void,
 ): SumCard {
   card.setAttribute('aria-labelledby', title.id);
 
-  const actions = make('div', 'sum-actions', card);
-  const swap = make('button', 'sum-swap', actions);
+  const swap = make('button', 'sum-swap', card);
   swap.type = 'button';
-  const close = make('button', 'sum-close', actions);
-  close.type = 'button';
 
   // After a swap, the previous operation's complete sum stays above as a reference.
   const reference = make('p', 'sum-expression sum-reference', card);
@@ -66,10 +62,6 @@ export function createSumCard(
   add.type = 'button';
   add.textContent = '+';
 
-  close.addEventListener('click', () => {
-    store.set(backToTable());
-    onClose();
-  });
   add.addEventListener('click', () => store.set(addGroup(store.get())));
   remove.addEventListener('click', () => store.set(removeGroup(store.get())));
   swap.addEventListener('click', () => store.set(swapFactors(store.get())));
@@ -97,7 +89,6 @@ export function createSumCard(
     }
 
     title.textContent = t.groupsOf(view.groups, view.size);
-    close.textContent = t.close;
     add.setAttribute('aria-label', t.addGroup);
     remove.setAttribute('aria-label', t.removeGroup);
     progress.textContent = t.sumProgress(view.added, view.groups);
@@ -109,7 +100,7 @@ export function createSumCard(
     const ref = view.reference;
     // The language (via one of its texts) is part of the key, so a language
     // change rewrites the accessible texts too.
-    const key = JSON.stringify([view.terms, view.total, ref, t.close]);
+    const key = JSON.stringify([view.terms, view.total, ref, t.addGroup]);
     if (key === lastKey) return;
     lastKey = key;
 
