@@ -300,10 +300,22 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.1rem 0.45rem;
+  /* In em so the reference line (smaller) keeps the same proportions. */
+  gap: 0.05em 0.3em;
   font-size: 1.6rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+/* The swapped operation's sum, kept above as a reference: smaller and muted. */
+.sum-reference {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.sum-reference .sum-total {
+  font-weight: 650;
 }
 
 .sum-term,

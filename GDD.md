@@ -144,7 +144,8 @@ Al seleccionar 4 × 6, el tablero muestra 24 inmediatamente. «Ver como suma» a
 | 4 | 6 + 6 + 6 + 6 | 24 | 4 × 6 |
 
 - «−» retira un grupo, hasta llegar a cero.
-- «Intercambiar: 6 × 4» selecciona 6 × 4 y vuelve a empezar desde cero, ahora con seis grupos de cuatro. El producto final sigue visible. Con factores iguales (5 × 5) el botón está desactivado.
+- «Intercambiar: 6 × 4» selecciona 6 × 4 y muestra **las dos sumas completas**, una sobre la otra: la anterior (`6 + 6 + 6 + 6 = 24`) más tenue, como referencia, y la actual (`4 + 4 + 4 + 4 + 4 + 4 = 24`) destacada. En la tabla se marca el recorrido de la operación actual. Volver a intercambiar regresa a la original, también completa. «−» sigue funcionando sobre la suma actual. Con factores iguales (5 × 5) el botón está desactivado.
+- *Por qué (ajuste tras probar la 0.3):* intercambiar no plantea una pregunta nueva, sino «¿por qué da lo mismo?». Para responderla hay que comparar las dos sumas a la vez. En la primera versión, intercambiar volvía a cero y borraba la suma anterior. Mover una guía sí es una pregunta nueva: la suma vuelve a cero y la comparación desaparece.
 - Si cambia un factor, se reinicia la explicación para la nueva operación. Cerrar el panel conserva la selección.
 - Para 1 × 6 se muestra un solo grupo de seis. Las expresiones largas se distribuyen en varias líneas sin reducir la letra.
 - Si la comparación quitó filas necesarias para el recorrido, la explicación muestra los pasos en una lista independiente. Nunca se presenta un salto de dos filas como una sola suma.
@@ -318,6 +319,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Repositorio público en GitHub con licencia MIT, y publicación en GitHub Pages con GitHub Actions al hacer push a `main` (solo si pasan las pruebas) | 14/12/2026 |
 | `vite-plugin-pwa` como dependencia de desarrollo; registro del service worker escrito a mano | 0.2 |
 | Ver como suma: tarjeta que empieza en cero, con «+», «−», «Intercambiar» y «Cerrar»; sin carrusel; botón y tarjeta debajo de la tabla | 0.3 |
+| «Intercambiar» muestra las dos sumas completas (la anterior como referencia) en lugar de volver a cero | 0.3, tras probarla |
 | Dirección de la suma: convención «fila = grupos» (baja por la columna); «Intercambiar» muestra el recorrido por la fila | 0.3 |
 | En horizontal, la tabla va a la izquierda y el resultado y la tarjeta a la derecha | 0.3 |
 | Actualizaciones: se descargan en segundo plano y se aplican solo cuando la app pasa a segundo plano | 0.2 |

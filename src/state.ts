@@ -8,14 +8,17 @@ import { TABLE_SIZE, product, repeatedSum } from './math';
  * 0 means the guide is parked in the margin and marks no factor.
  * `sum` is the "view as sum" card: null when closed, otherwise how many
  * groups have been added so far (0..row).
+ * `compare` is true after "swap": the card also shows the sum of the
+ * swapped operation (col × row) as a reference.
  */
 export interface State {
   row: number;
   col: number;
   sum: number | null;
+  compare: boolean;
 }
 
-export const initialState: State = { row: 0, col: 0, sum: null };
+export const initialState: State = { row: 0, col: 0, sum: null, compare: false };
 
 type Listener = (state: State) => void;
 
@@ -33,19 +36,24 @@ export function clampIndex(value: number): number {
 
 /**
  * Applies a patch and enforces the invariants:
- * - moving a guide restarts an open sum at zero groups;
- * - the sum only exists with both guides placed, within 0..row groups.
+ * - moving a guide is a new question: an open sum restarts at zero groups
+ *   and the comparison is dropped (swap sets both explicitly);
+ * - the sum only exists with both guides placed, within 0..row groups;
+ * - there is nothing to compare while the card is closed.
  */
 export function applyPatch(state: State, patch: Partial<State>): State {
   const row = patch.row === undefined ? state.row : clampIndex(patch.row);
   const col = patch.col === undefined ? state.col : clampIndex(patch.col);
   let sum = patch.sum === undefined ? state.sum : patch.sum;
   const guidesMoved = row !== state.row || col !== state.col;
+  let compare = patch.compare === undefined ? state.compare : patch.compare;
   if (guidesMoved && patch.sum === undefined && sum !== null) sum = 0;
+  if (guidesMoved && patch.compare === undefined) compare = false;
   if (sum !== null) {
     sum = row && col ? Math.min(row, Math.max(0, Math.trunc(sum) || 0)) : null;
   }
-  return { row, col, sum };
+  if (sum === null) compare = false;
+  return { row, col, sum, compare };
 }
 
 export function createStore(initial: State = initialState): Store {
@@ -55,7 +63,12 @@ export function createStore(initial: State = initialState): Store {
     get: () => state,
     set(patch) {
       const next = applyPatch(state, patch);
-      if (next.row === state.row && next.col === state.col && next.sum === state.sum) return;
+      if (
+        next.row === state.row &&
+        next.col === state.col &&
+        next.sum === state.sum &&
+        next.compare === state.compare
+      ) return;
       state = next;
       listeners.forEach((listener) => listener(state));
     },
@@ -67,15 +80,19 @@ export function createStore(initial: State = initialState): Store {
 
 // --- Sum card actions (patches for store.set) ---
 
-export const openSum = (): Partial<State> => ({ sum: 0 });
+export const openSum = (): Partial<State> => ({ sum: 0, compare: false });
 export const closeSum = (): Partial<State> => ({ sum: null });
 export const addGroup = (state: State): Partial<State> => ({ sum: (state.sum ?? 0) + 1 });
 export const removeGroup = (state: State): Partial<State> => ({ sum: (state.sum ?? 0) - 1 });
-/** 4 × 6 becomes 6 × 4, and the sum starts again from zero groups. */
+/**
+ * 4 × 6 becomes 6 × 4. Swapping asks "why is it the same?", so the new sum
+ * appears complete, next to the previous one as a reference.
+ */
 export const swapFactors = (state: State): Partial<State> => ({
   row: state.col,
   col: state.row,
-  sum: state.sum === null ? null : 0,
+  sum: state.sum === null ? null : state.col,
+  compare: state.sum !== null,
 });
 
 export interface CellView {
@@ -123,6 +140,14 @@ export function summarize(state: State): Summary {
   return { kind: 'none' };
 }
 
+export interface SumLine {
+  groups: number;
+  size: number;
+  terms: number[];
+  /** Read from the table through cellView ("0" before any group). */
+  total: string;
+}
+
 export interface SumView {
   /** Groups added so far, out of `groups`. */
   added: number;
@@ -134,6 +159,8 @@ export interface SumView {
   canAdd: boolean;
   canRemove: boolean;
   canSwap: boolean;
+  /** After a swap: the complete sum of the swapped operation (col × row). */
+  reference: SumLine | null;
 }
 
 /** What the sum card shows, or null when it is closed. */
@@ -149,5 +176,13 @@ export function sumView(state: State): SumView | null {
     canAdd: added < state.row,
     canRemove: added > 0,
     canSwap: state.row !== state.col,
+    reference: state.compare
+      ? {
+          groups: state.col,
+          size: state.row,
+          terms: repeatedSum(state.col, state.row).terms,
+          total: cellView(state, state.col, state.row).text,
+        }
+      : null,
   };
 }

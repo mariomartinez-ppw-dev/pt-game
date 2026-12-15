@@ -72,7 +72,7 @@ Evita la sobreingeniería. No crees abstracciones (registros, plugins, jerarquí
 
 - Factores del 1 al 10 (`SIZE` es una constante).
 - **Primer factor = fila, segundo factor = columna.** La fila indica cuántos grupos hay y la columna cuántos elementos tiene cada grupo. Se respeta en explicaciones, recorridos y ARIA. (Falta confirmar la lectura que usa la escuela; ver GDD §1.1.)
-- Ver como suma (GDD §3.2): la suma baja por la columna (fila = grupos) y empieza en cero. Mover una guía la reinicia; «Intercambiar» cambia los factores y también la reinicia. Las casillas recorridas las marca `cellView` (`visited` y `current`). El total se lee de la tabla a través de `cellView`, no se calcula aparte.
+- Ver como suma (GDD §3.2): la suma baja por la columna (fila = grupos) y empieza en cero. Mover una guía la reinicia a cero, porque es una pregunta nueva. «Intercambiar» no la reinicia: muestra la suma intercambiada completa y deja la anterior como referencia (`compare` en el estado). Las casillas recorridas las marca `cellView` (`visited` y `current`). El total se lee de la tabla a través de `cellView`, no se calcula aparte.
 - Instrumento base (GDD §3.1): una regla horizontal fija sobre una fila y una guía vertical que avanza casilla por casilla y se puede arrastrar desde cualquier punto de su banda. Tocar una casilla coloca las dos a la vez. Con una sola guía nunca se inventa el segundo factor.
 
 ## Comandos

@@ -9,6 +9,7 @@ import {
   swapFactors,
   type State,
   type Store,
+  type SumLine,
 } from './state';
 
 function make<K extends keyof HTMLElementTagNameMap>(
@@ -43,6 +44,8 @@ export function createSumCard(
   close.type = 'button';
   close.textContent = t.close;
 
+  // After a swap, the previous operation's complete sum stays above as a reference.
+  const reference = make('p', 'sum-expression sum-reference', card);
   const expression = make('p', 'sum-expression', card);
   const live = make('p', 'visually-hidden', card);
   live.setAttribute('aria-live', 'polite');
@@ -73,14 +76,23 @@ export function createSumCard(
   remove.addEventListener('click', () => store.set(removeGroup(store.get())));
   swap.addEventListener('click', () => store.set(swapFactors(store.get())));
 
-  let lastExpression = '';
+  /** Each "+ 6" is its own box so long sums wrap between terms, never inside one. */
+  function renderLine(el: HTMLElement, line: SumLine): void {
+    el.replaceChildren();
+    line.terms.forEach((term, i) => {
+      make('span', 'sum-term', el).textContent = i === 0 ? String(term) : `+ ${term}`;
+    });
+    make('span', 'sum-total', el).textContent = line.terms.length ? `= ${line.total}` : line.total;
+  }
+
+  let lastKey = '';
 
   return function render(state: State): void {
     const view = sumView(state);
     openButton.hidden = view !== null || summarize(state).kind !== 'product';
     card.hidden = view === null;
     if (!view) {
-      lastExpression = '';
+      lastKey = '';
       return;
     }
 
@@ -91,15 +103,18 @@ export function createSumCard(
     swap.textContent = t.swap(view.groups, view.size);
     swap.disabled = !view.canSwap;
 
-    // Each "+ 6" is its own box so long sums wrap between terms, never inside one.
-    const key = `${view.terms.join(',')}=${view.total}`;
-    if (key === lastExpression) return;
-    lastExpression = key;
-    expression.replaceChildren();
-    view.terms.forEach((term, i) => {
-      make('span', 'sum-term', expression).textContent = i === 0 ? String(term) : `+ ${term}`;
-    });
-    make('span', 'sum-total', expression).textContent = view.added ? `= ${view.total}` : view.total;
-    live.textContent = t.cellLabel(view.added, view.size, view.total);
+    const ref = view.reference;
+    const key = JSON.stringify([view.terms, view.total, ref]);
+    if (key === lastKey) return;
+    lastKey = key;
+
+    reference.hidden = ref === null;
+    if (ref) {
+      renderLine(reference, ref);
+      reference.setAttribute('aria-label', t.cellLabel(ref.groups, ref.size, ref.total));
+    }
+    renderLine(expression, view);
+    const current = t.cellLabel(view.added, view.size, view.total);
+    live.textContent = ref ? `${t.cellLabel(ref.groups, ref.size, ref.total)}. ${current}` : current;
   };
 }

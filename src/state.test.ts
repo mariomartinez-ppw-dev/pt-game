@@ -16,7 +16,12 @@ import {
   type State,
 } from './state';
 
-const at = (row: number, col: number, sum: number | null = null): State => ({ row, col, sum });
+const at = (row: number, col: number, sum: number | null = null, compare = false): State => ({
+  row,
+  col,
+  sum,
+  compare,
+});
 
 describe('store', () => {
   it('starts with both guides parked and the sum closed', () => {
@@ -163,13 +168,59 @@ describe('sum card', () => {
     expect(store.get()).toEqual(at(5, 7, 0));
   });
 
-  it('swaps 4 × 6 into 6 × 4 and starts again, reaching the same total', () => {
+  it('swaps 4 × 6 into a complete 6 × 4, keeping 4 × 6 as a reference', () => {
     const store = sumOn(4, 6);
     add(store);
     store.set(swapFactors(store.get()));
-    expect(store.get()).toEqual(at(6, 4, 0));
-    for (let i = 0; i < 6; i++) add(store);
-    expect(sumView(store.get())).toMatchObject({ terms: [4, 4, 4, 4, 4, 4], total: '24' });
+    expect(store.get()).toEqual(at(6, 4, 6, true));
+    expect(sumView(store.get())).toMatchObject({
+      added: 6,
+      terms: [4, 4, 4, 4, 4, 4],
+      total: '24',
+      canAdd: false,
+      reference: { groups: 4, size: 6, terms: [6, 6, 6, 6], total: '24' },
+    });
+  });
+
+  it('swapping back returns to the complete original, with the swapped sum as reference', () => {
+    const store = sumOn(4, 6);
+    store.set(swapFactors(store.get()));
+    store.set(swapFactors(store.get()));
+    expect(store.get()).toEqual(at(4, 6, 4, true));
+    expect(sumView(store.get())).toMatchObject({
+      terms: [6, 6, 6, 6],
+      total: '24',
+      reference: { terms: [4, 4, 4, 4, 4, 4], total: '24' },
+    });
+  });
+
+  it('keeps the reference while taking the current sum apart', () => {
+    const store = sumOn(4, 6);
+    store.set(swapFactors(store.get()));
+    remove(store);
+    remove(store);
+    expect(sumView(store.get())).toMatchObject({ added: 4, total: '16', reference: { total: '24' } });
+  });
+
+  it('drops the comparison when a guide moves or the card closes', () => {
+    const store = sumOn(4, 6);
+    store.set(swapFactors(store.get()));
+    store.set({ row: 3 });
+    expect(store.get()).toEqual(at(3, 4, 0));
+    expect(sumView(store.get())!.reference).toBeNull();
+
+    store.set(swapFactors(store.get()));
+    store.set(closeSum());
+    expect(store.get()).toEqual(at(4, 3));
+    store.set(openSum());
+    expect(sumView(store.get())!.reference).toBeNull();
+  });
+
+  it('does not open the card when swapping with it closed', () => {
+    const store = createStore();
+    store.set({ row: 4, col: 6 });
+    store.set(swapFactors(store.get()));
+    expect(store.get()).toEqual(at(6, 4));
   });
 
   it('cannot swap equal factors', () => {
