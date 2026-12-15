@@ -1,4 +1,7 @@
 // Reference locale. Spanish UI uses the impersonal infinitive register ("Tocar").
+const groupsOf = (groups: number, size: number) =>
+  `${groups} ${groups === 1 ? 'grupo' : 'grupos'} de ${size}`;
+
 export const es = {
   appTitle: 'Tabla pitagórica',
   boardLabel: 'Tabla de multiplicar del 1 al 10',
@@ -8,8 +11,14 @@ export const es = {
   rowOnly: (row: number) => `Fila del ${row}`,
   colOnly: (col: number) => `Columna del ${col}`,
   operation: (row: number, col: number, result: string) => `${row} × ${col} = ${result}`,
-  cellLabel: (row: number, col: number, result: string) =>
-    `${row} ${row === 1 ? 'grupo' : 'grupos'} de ${col}: ${result}`,
+  groupsOf,
+  cellLabel: (row: number, col: number, result: string) => `${groupsOf(row, col)}: ${result}`,
+  viewAsSum: 'Ver como suma',
+  addGroup: 'Agregar un grupo',
+  removeGroup: 'Quitar un grupo',
+  swap: (row: number, col: number) => `Intercambiar: ${col} × ${row}`,
+  close: 'Cerrar',
+  sumProgress: (added: number, groups: number) => `${added} de ${groups}`,
 };
 
 export type Strings = typeof es;

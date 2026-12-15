@@ -35,6 +35,7 @@ Pendiente de observar:
 - Con 6 × 7, ¿fija la fila 6 y cuenta 7? ¿Reconoce que da lo mismo que 7 × 6?
 - ¿Sabe que los encabezados de arriba también indican la columna? ¿Puede encontrar el resultado sin contar?
 - ¿Cómo lee «7 × 6» su escuela: «7 grupos de 6» o «6 repetido 7 veces»?
+- Tamaño de las casillas (unos 29 px en un teléfono de 360 px de ancho). En las pruebas del adulto se sienten «un poco pequeñas, pero usables». Falta la prueba con el niño. Si hace falta más espacio, se puede achicar el margen de las asas.
 
 ## 2. El tablero
 
@@ -91,7 +92,7 @@ La modalidad determina cómo se manipula el tablero. La representación determin
 | Saltos | Cuatro saltos de seis desde cero | Posterior |
 | División | 24 ÷ 6 = 4 grupos | Posterior |
 
-*Propuesta 0.3:* mientras solo existan Operación y Suma, el carrusel tiene una única opción real, porque la Operación ya aparece en la franja. Se usará un botón directo «Ver como suma» y se pasará al carrusel cuando haya tres representaciones o más.
+*Acordado (entrega 0.3):* mientras solo existan Operación y Suma, no hay carrusel. Debajo de la tabla aparece un botón directo «Ver como suma», en el mismo lugar donde se abre la tarjeta, al alcance del pulgar y sin mover la tabla. Se pasará al carrusel cuando haya tres representaciones o más. La preferencia de «última vista» se aplazará hasta que exista más de una.
 
 La tarjeta recuerda la última vista elegida en el dispositivo. Si queda abierta en Suma y el niño selecciona 5 × 6, verá cinco grupos de seis sin volver al menú. Si la pliega, permanece plegada hasta que decida abrirla. Al iniciar otra sesión comienza plegada y recupera la preferencia al abrirse.
 
@@ -130,7 +131,9 @@ El instrumento digitaliza el método real del niño: apoyar una regla sobre una 
 
 > Multiplicar nos ayuda a sumar más rápido cuando repetimos la misma cantidad.
 
-Al seleccionar 4 × 6, el tablero muestra 24 inmediatamente. En la vista Suma aparece la expresión completa. «Paso a paso» inicia el recorrido en cero. Cada toque en «Añadir grupo» añade un grupo y destaca la siguiente casilla de la columna 6.
+Al seleccionar 4 × 6, el tablero muestra 24 inmediatamente. «Ver como suma» abre una tarjeta que **empieza en cero grupos**, para que el niño construya la suma. Cada toque en **«+»** agrega un grupo y marca la siguiente casilla de la columna 6 (fondo más intenso, número en negrita y un punto; la última casilla agregada lleva además un borde discontinuo). Las guías no se mueven: la operación elegida sigue a la vista.
+
+*Acordado (entrega 0.3):* los controles se reducen a **«+», «−», «Intercambiar» y «Cerrar»**. Empezar en cero cumple la función de «Paso a paso», y bajar con «−» hasta cero cumple la de «Reiniciar».
 
 | Paso | Suma construida | Total | Casilla |
 |---|---|---:|---|
@@ -140,12 +143,12 @@ Al seleccionar 4 × 6, el tablero muestra 24 inmediatamente. En la vista Suma ap
 | 3 | 6 + 6 + 6 | 18 | 3 × 6 |
 | 4 | 6 + 6 + 6 + 6 | 24 | 4 × 6 |
 
-- «Quitar grupo» retira un grupo. «Reiniciar» vuelve al paso cero sin perder los factores.
-- «Intercambiar» selecciona 6 × 4 e inicia el recorrido de seis grupos de cuatro. El producto final sigue visible.
+- «−» retira un grupo, hasta llegar a cero.
+- «Intercambiar: 6 × 4» selecciona 6 × 4 y vuelve a empezar desde cero, ahora con seis grupos de cuatro. El producto final sigue visible. Con factores iguales (5 × 5) el botón está desactivado.
 - Si cambia un factor, se reinicia la explicación para la nueva operación. Cerrar el panel conserva la selección.
 - Para 1 × 6 se muestra un solo grupo de seis. Las expresiones largas se distribuyen en varias líneas sin reducir la letra.
 - Si la comparación quitó filas necesarias para el recorrido, la explicación muestra los pasos en una lista independiente. Nunca se presenta un salto de dos filas como una sola suma.
-- *Pendiente:* dirección del recorrido. Con la convención actual, 7 × 6 baja por la **columna** 6 (6, 12… 42). Pero el niño recorre la **fila** 7, de modo que su gesto corresponde a 7 + 7 + … (seis veces). Decidir si la suma sigue la convención o la dirección del último gesto. Depende de la lectura que use la escuela (sección 1.1).
+- *Acordado (entrega 0.3):* dirección del recorrido. La suma sigue la convención «fila = grupos»: 7 × 6 baja por la **columna** 6 (6, 12… 42). El recorrido del niño por la **fila** 7 corresponde a 6 × 7, y aparece con «Intercambiar». Así se ven los dos caminos y se comprueba que llegan al mismo número. Hay que confirmarlo al probarlo con el niño y con la lectura de su escuela.
 
 ### 3.3 Comparar filas y columnas
 
@@ -314,6 +317,9 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Repositorio git, con un commit por cada iteración aprobada | 14/12/2026 |
 | Repositorio público en GitHub con licencia MIT, y publicación en GitHub Pages con GitHub Actions al hacer push a `main` (solo si pasan las pruebas) | 14/12/2026 |
 | `vite-plugin-pwa` como dependencia de desarrollo; registro del service worker escrito a mano | 0.2 |
+| Ver como suma: tarjeta que empieza en cero, con «+», «−», «Intercambiar» y «Cerrar»; sin carrusel; botón y tarjeta debajo de la tabla | 0.3 |
+| Dirección de la suma: convención «fila = grupos» (baja por la columna); «Intercambiar» muestra el recorrido por la fila | 0.3 |
+| En horizontal, la tabla va a la izquierda y el resultado y la tarjeta a la derecha | 0.3 |
 | Actualizaciones: se descargan en segundo plano y se aplican solo cuando la app pasa a segundo plano | 0.2 |
 | Todo el código en inglés (identificadores, comentarios, archivos, commits) | 14/12/2026 |
 | Interfaz en español e inglés desde la primera versión; idioma inicial según el dispositivo | 14/12/2026 |
@@ -330,7 +336,6 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 |---|---|
 | Fusionar Clásica y Reglas en «Tabla con guías» y descartar Dedos | 2.2 |
 | Tabla siempre completa en pantalla, sin zoom, en la primera versión | 2.1 |
-| Botón «Ver como suma» en lugar del carrusel hasta tener tres representaciones | 2.3 |
 | Tapar y revelar como herramienta independiente | 3.3 |
 | Atenuar primero; Contraer después, si hace falta | 3.3 |
 | Quitar «Pares e impares» y dejarlo como sugerencia dentro de Múltiplos de 2 | 3.4 |
@@ -341,12 +346,13 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 | Pregunta | Afecta a |
 |---|---|
-| Lectura escolar de «7 × 6» y dirección del recorrido de la suma | 2, 3.2 |
+| Lectura escolar de «7 × 6»: confirmar con el niño la convención de la suma | 2, 3.2 |
 | Botón para cambiar de idioma antes del menú (en una iteración posterior a la 0.1) | Interfaz |
 | Posición vertical del tablero en pantallas altas (arriba, centrado o abajo, al alcance del pulgar) | 0.1, según la prueba real |
 
 ### Historial
 
+- **0.3 (entrega 0.3 del código):** «Ver como suma» y su dirección.
 - **0.3 (entrega 0.2 del código):** PWA sin conexión, política de actualización y publicación en GitHub Pages.
 - **0.3:** observaciones de uso real; regla y guía como instrumento base; propuestas de simplificación; plan reordenado; arquitectura; registro de decisiones; código en inglés, interfaz bilingüe y tema claro/oscuro.
 - **0.2:** borrador inicial.

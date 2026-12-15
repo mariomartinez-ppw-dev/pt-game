@@ -1,28 +1,43 @@
 import { describe, expect, it, vi } from 'vitest';
 import { strings } from './i18n';
 import { resultText } from './result';
-import { cellView, clampIndex, createStore, initialState, summarize } from './state';
+import {
+  addGroup,
+  cellView,
+  clampIndex,
+  closeSum,
+  createStore,
+  initialState,
+  openSum,
+  removeGroup,
+  summarize,
+  sumView,
+  swapFactors,
+  type State,
+} from './state';
+
+const at = (row: number, col: number, sum: number | null = null): State => ({ row, col, sum });
 
 describe('store', () => {
-  it('starts with both guides parked', () => {
+  it('starts with both guides parked and the sum closed', () => {
     expect(createStore().get()).toEqual(initialState);
-    expect(initialState).toEqual({ row: 0, col: 0 });
+    expect(initialState).toEqual(at(0, 0));
   });
 
   it('moves each guide independently', () => {
     const store = createStore();
     store.set({ row: 7 });
-    expect(store.get()).toEqual({ row: 7, col: 0 });
+    expect(store.get()).toEqual(at(7, 0));
     store.set({ col: 6 });
-    expect(store.get()).toEqual({ row: 7, col: 6 });
+    expect(store.get()).toEqual(at(7, 6));
     store.set({ col: 3 });
-    expect(store.get()).toEqual({ row: 7, col: 3 });
+    expect(store.get()).toEqual(at(7, 3));
   });
 
   it('clamps guide indexes to 0..10', () => {
     const store = createStore();
     store.set({ row: 42, col: -3 });
-    expect(store.get()).toEqual({ row: 10, col: 0 });
+    expect(store.get()).toEqual(at(10, 0));
     expect(clampIndex(Number.NaN)).toBe(0);
     expect(clampIndex(4.7)).toBe(4);
   });
@@ -39,15 +54,25 @@ describe('store', () => {
 
 describe('cellView', () => {
   it('marks the crossing as selected and the bands as in row/col', () => {
-    const state = { row: 7, col: 6 };
-    expect(cellView(state, 7, 6)).toEqual({ text: '42', inRow: true, inCol: true, selected: true });
+    const state = at(7, 6);
+    expect(cellView(state, 7, 6)).toMatchObject({ text: '42', inRow: true, inCol: true, selected: true });
     expect(cellView(state, 7, 2)).toMatchObject({ inRow: true, inCol: false, selected: false });
     expect(cellView(state, 3, 6)).toMatchObject({ inRow: false, inCol: true, selected: false });
   });
 
   it('selects nothing with a single guide', () => {
-    const state = { row: 7, col: 0 };
+    const state = at(7, 0);
     for (let col = 1; col <= 10; col++) expect(cellView(state, 7, col).selected).toBe(false);
+  });
+
+  it('marks the column cells reached by the sum, and the last one as current', () => {
+    const state = at(4, 6, 2);
+    expect(cellView(state, 1, 6)).toMatchObject({ visited: true, current: false });
+    expect(cellView(state, 2, 6)).toMatchObject({ visited: true, current: true });
+    expect(cellView(state, 3, 6)).toMatchObject({ visited: false, current: false });
+    expect(cellView(state, 2, 5).visited).toBe(false);
+    expect(cellView(at(4, 6, 0), 1, 6).visited).toBe(false);
+    expect(cellView(at(4, 6), 1, 6).visited).toBe(false);
   });
 });
 
@@ -56,16 +81,16 @@ describe('summarize and result text', () => {
   const en = strings.en;
 
   it('never invents the missing factor', () => {
-    expect(summarize({ row: 0, col: 0 })).toEqual({ kind: 'none' });
-    expect(summarize({ row: 7, col: 0 })).toEqual({ kind: 'row', row: 7 });
-    expect(summarize({ row: 0, col: 6 })).toEqual({ kind: 'col', col: 6 });
+    expect(summarize(at(0, 0))).toEqual({ kind: 'none' });
+    expect(summarize(at(7, 0))).toEqual({ kind: 'row', row: 7 });
+    expect(summarize(at(0, 6))).toEqual({ kind: 'col', col: 6 });
   });
 
   it('describes the crossing in both languages', () => {
-    expect(resultText({ row: 7, col: 6 }, es)).toBe('7 × 6 = 42');
-    expect(resultText({ row: 7, col: 6 }, en)).toBe('7 × 6 = 42');
-    expect(resultText({ row: 7, col: 0 }, es)).toBe('Fila del 7');
-    expect(resultText({ row: 0, col: 6 }, en)).toBe('Column 6');
+    expect(resultText(at(7, 6), es)).toBe('7 × 6 = 42');
+    expect(resultText(at(7, 6), en)).toBe('7 × 6 = 42');
+    expect(resultText(at(7, 0), es)).toBe('Fila del 7');
+    expect(resultText(at(0, 6), en)).toBe('Column 6');
     expect(resultText(initialState, es)).toBe('Tocar una casilla o deslizar una guía');
   });
 
@@ -74,5 +99,93 @@ describe('summarize and result text', () => {
     expect(es.cellLabel(1, 6, '6')).toBe('1 grupo de 6: 6');
     expect(en.cellLabel(4, 6, '24')).toBe('4 groups of 6: 24');
     expect(en.cellLabel(1, 6, '6')).toBe('1 group of 6: 6');
+  });
+});
+
+describe('sum card', () => {
+  /** Opens the sum on row × col and returns the store. */
+  function sumOn(row: number, col: number) {
+    const store = createStore();
+    store.set({ row, col });
+    store.set(openSum());
+    return store;
+  }
+  const add = (store: ReturnType<typeof createStore>) => store.set(addGroup(store.get()));
+  const remove = (store: ReturnType<typeof createStore>) => store.set(removeGroup(store.get()));
+
+  it('opens at zero groups', () => {
+    const view = sumView(sumOn(4, 6).get());
+    expect(view).toMatchObject({ added: 0, groups: 4, size: 6, terms: [], total: '0', canAdd: true, canRemove: false });
+  });
+
+  it('builds 4 × 6 as 6 + 6 + 6 + 6, one group at a time, then stops', () => {
+    const store = sumOn(4, 6);
+    const totals: string[] = [];
+    for (let i = 0; i < 6; i++) {
+      add(store);
+      totals.push(sumView(store.get())!.total);
+    }
+    expect(totals).toEqual(['6', '12', '18', '24', '24', '24']);
+    expect(sumView(store.get())).toMatchObject({ added: 4, terms: [6, 6, 6, 6], canAdd: false, canRemove: true });
+  });
+
+  it('walks back down to zero and no further', () => {
+    const store = sumOn(4, 6);
+    for (let i = 0; i < 4; i++) add(store);
+    const totals: string[] = [];
+    for (let i = 0; i < 5; i++) {
+      remove(store);
+      totals.push(sumView(store.get())!.total);
+    }
+    expect(totals).toEqual(['18', '12', '6', '0', '0']);
+  });
+
+  it('handles the edges: 1 × 1 and 10 × 10', () => {
+    const one = sumOn(1, 1);
+    add(one);
+    expect(sumView(one.get())).toMatchObject({ terms: [1], total: '1', canAdd: false });
+
+    const ten = sumOn(10, 10);
+    for (let i = 0; i < 10; i++) add(ten);
+    expect(sumView(ten.get())).toMatchObject({ terms: Array(10).fill(10), total: '100', canAdd: false });
+    for (let i = 0; i < 10; i++) remove(ten);
+    expect(sumView(ten.get())).toMatchObject({ added: 0, total: '0' });
+  });
+
+  it('restarts at zero when a guide moves, and keeps the card open', () => {
+    const store = sumOn(4, 6);
+    add(store);
+    add(store);
+    store.set({ row: 5 });
+    expect(store.get()).toEqual(at(5, 6, 0));
+    add(store);
+    store.set({ col: 7 });
+    expect(store.get()).toEqual(at(5, 7, 0));
+  });
+
+  it('swaps 4 × 6 into 6 × 4 and starts again, reaching the same total', () => {
+    const store = sumOn(4, 6);
+    add(store);
+    store.set(swapFactors(store.get()));
+    expect(store.get()).toEqual(at(6, 4, 0));
+    for (let i = 0; i < 6; i++) add(store);
+    expect(sumView(store.get())).toMatchObject({ terms: [4, 4, 4, 4, 4, 4], total: '24' });
+  });
+
+  it('cannot swap equal factors', () => {
+    expect(sumView(sumOn(5, 5).get())!.canSwap).toBe(false);
+  });
+
+  it('closes without losing the selection, and needs both guides to exist', () => {
+    const store = sumOn(4, 6);
+    add(store);
+    store.set(closeSum());
+    expect(store.get()).toEqual(at(4, 6));
+    expect(sumView(store.get())).toBeNull();
+
+    const single = createStore();
+    single.set({ row: 4 });
+    single.set(openSum());
+    expect(single.get().sum).toBeNull();
   });
 });

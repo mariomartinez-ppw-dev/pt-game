@@ -1,0 +1,105 @@
+import type { Strings } from './i18n';
+import {
+  addGroup,
+  closeSum,
+  openSum,
+  removeGroup,
+  summarize,
+  sumView,
+  swapFactors,
+  type State,
+  type Store,
+} from './state';
+
+function make<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  className: string,
+  parent: HTMLElement,
+): HTMLElementTagNameMap[K] {
+  const el = document.createElement(tag);
+  el.className = className;
+  parent.append(el);
+  return el;
+}
+
+/**
+ * "View as a sum" card: builds 4 × 6 as 6 + 6 + 6 + 6, one group at a time,
+ * starting from zero. Guides stay on the chosen operation; the board marks
+ * the cells of the column reached so far.
+ */
+export function createSumCard(
+  openButton: HTMLButtonElement,
+  card: HTMLElement,
+  store: Store,
+  t: Strings,
+): (state: State) => void {
+  openButton.textContent = t.viewAsSum;
+
+  const head = make('div', 'sum-head', card);
+  const title = make('h2', 'sum-title', head);
+  title.id = 'sum-title';
+  card.setAttribute('aria-labelledby', title.id);
+  const close = make('button', 'sum-close', head);
+  close.type = 'button';
+  close.textContent = t.close;
+
+  const expression = make('p', 'sum-expression', card);
+  const live = make('p', 'visually-hidden', card);
+  live.setAttribute('aria-live', 'polite');
+
+  const controls = make('div', 'sum-controls', card);
+  const remove = make('button', 'sum-step', controls);
+  remove.type = 'button';
+  remove.textContent = '−';
+  remove.setAttribute('aria-label', t.removeGroup);
+  const progress = make('span', 'sum-progress', controls);
+  const add = make('button', 'sum-step sum-add', controls);
+  add.type = 'button';
+  add.textContent = '+';
+  add.setAttribute('aria-label', t.addGroup);
+
+  const swap = make('button', 'sum-swap', card);
+  swap.type = 'button';
+
+  openButton.addEventListener('click', () => {
+    store.set(openSum());
+    add.focus();
+  });
+  close.addEventListener('click', () => {
+    store.set(closeSum());
+    openButton.focus();
+  });
+  add.addEventListener('click', () => store.set(addGroup(store.get())));
+  remove.addEventListener('click', () => store.set(removeGroup(store.get())));
+  swap.addEventListener('click', () => store.set(swapFactors(store.get())));
+
+  let lastExpression = '';
+
+  return function render(state: State): void {
+    const view = sumView(state);
+    openButton.hidden = view !== null || summarize(state).kind !== 'product';
+    card.hidden = view === null;
+    if (!view) {
+      lastExpression = '';
+      return;
+    }
+
+    title.textContent = t.groupsOf(view.groups, view.size);
+    progress.textContent = t.sumProgress(view.added, view.groups);
+    add.disabled = !view.canAdd;
+    remove.disabled = !view.canRemove;
+    swap.textContent = t.swap(view.groups, view.size);
+    swap.disabled = !view.canSwap;
+
+    // Each "+ 6" is its own box so long sums wrap between terms, never inside one.
+    const key = `${view.terms.join(',')}=${view.total}`;
+    if (key === lastExpression) return;
+    lastExpression = key;
+    expression.replaceChildren();
+    view.terms.forEach((term, i) => {
+      make('span', 'sum-term', expression).textContent = i === 0 ? String(term) : `+ ${term}`;
+    });
+    make('span', 'sum-total', expression).textContent = view.added ? `= ${view.total}` : view.total;
+    live.textContent = t.cellLabel(view.added, view.size, view.total);
+  };
+}

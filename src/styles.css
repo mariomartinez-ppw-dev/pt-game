@@ -10,6 +10,7 @@
   --accent-fg: light-dark(#ffffff, #0f1420);
   --band: light-dark(rgb(29 78 216 / 0.13), rgb(138 180 255 / 0.17));
   --parked: light-dark(#a8a397, #5b6069);
+  --step: light-dark(rgb(29 78 216 / 0.26), rgb(138 180 255 / 0.32));
 
   /* Board width in cells: 0.6 margin track + 1 header + 10 data cells.
      Keep in sync with the 0.6fr tracks in .board. */
@@ -31,6 +32,8 @@
 
 html,
 body {
+  /* No double-tap zoom: taps on buttons register at once. Pinch zoom still works. */
+  touch-action: manipulation;
   margin: 0;
   height: 100%;
   background: var(--bg);
@@ -40,7 +43,8 @@ body {
 .app {
   height: 100dvh;
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'result' 'board' 'explain';
   gap: 0.75rem;
   padding:
     max(0.75rem, env(safe-area-inset-top))
@@ -51,6 +55,7 @@ body {
 
 /* Result strip: at the top in portrait, away from the finger. */
 .result {
+  grid-area: result;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -73,6 +78,7 @@ body {
 }
 
 .board-wrap {
+  grid-area: board;
   container-type: size;
   min-height: 0;
   display: grid;
@@ -201,4 +207,175 @@ body {
   content: '✓ ';
   color: var(--accent);
   font-weight: 700;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.38;
+}
+
+button:focus-visible {
+  outline: 0.15rem solid var(--accent);
+  outline-offset: 0.15rem;
+}
+
+/* Landscape: board on the left, result and explanation on the right. */
+@media (orientation: landscape) {
+  .app {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 24rem);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: 'board result' 'board explain';
+  }
+}
+
+/* --- View as a sum --- */
+
+.explain {
+  grid-area: explain;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+.sum-open {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 0.1rem solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.sum {
+  width: min(100%, 30rem);
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem 1rem;
+  border-radius: 1rem;
+  background: var(--header-bg);
+}
+
+.sum-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sum-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sum-close {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+/* Long sums wrap between terms, never inside one, and never shrink. */
+.sum-expression {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1rem 0.45rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sum-term,
+.sum-total {
+  white-space: nowrap;
+}
+
+.sum-total {
+  font-weight: 800;
+}
+
+.sum-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.sum-step {
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 0.1rem solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.sum-add {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.sum-progress {
+  min-width: 4.5rem;
+  text-align: center;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sum-swap {
+  justify-self: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Cells reached by the sum: stronger fill, bold, and a dot (not color alone). */
+.cell[data-visited] {
+  background: var(--step);
+  font-weight: 750;
+}
+
+.cell[data-visited]::before {
+  content: '';
+  position: absolute;
+  top: 12%;
+  left: 12%;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* The group just added, unless it is already the framed crossing. */
+.cell[data-current]:not([data-selected]) {
+  outline: 0.1em dashed var(--accent);
+  outline-offset: -0.22em;
 }

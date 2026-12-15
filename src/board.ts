@@ -107,6 +107,8 @@ export function createBoard(el: HTMLElement, t: Strings): Board {
         if (cell.textContent !== view.text) cell.textContent = view.text;
         cell.setAttribute('aria-label', t.cellLabel(row, col, view.text));
         cell.toggleAttribute('data-selected', view.selected);
+        cell.toggleAttribute('data-visited', view.visited);
+        cell.toggleAttribute('data-current', view.current);
         cell.setAttribute('aria-selected', String(view.selected));
       }
       rowHeaders[row].toggleAttribute('data-active', state.row === row);

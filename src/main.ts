@@ -6,6 +6,7 @@ import { loadPrefs, savePrefs } from './prefs';
 import { registerServiceWorker } from './pwa';
 import { renderResult } from './result';
 import { createStore } from './state';
+import { createSumCard } from './sum';
 
 /**
  * Temporary language switch until the menu exists:
@@ -32,11 +33,18 @@ document.title = t.appTitle;
 const resultEl = document.querySelector<HTMLElement>('#result')!;
 const board = createBoard(document.querySelector<HTMLElement>('#board')!, t);
 const store = createStore();
+const renderSum = createSumCard(
+  document.querySelector<HTMLButtonElement>('#sum-open')!,
+  document.querySelector<HTMLElement>('#sum')!,
+  store,
+  t,
+);
 
 function render(): void {
   const state = store.get();
   board.update(state);
   renderResult(resultEl, state, t);
+  renderSum(state);
 }
 
 attachGuides(board, store);
