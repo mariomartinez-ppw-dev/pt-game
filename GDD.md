@@ -96,6 +96,18 @@ Descartado en el borrador 0.5: la galería de siete modalidades del borrador 0.2
 - Lo propio de cada modalidad (la suma construida, el «Revelar», la comparación) vuelve a empezar al elegirla de nuevo.
 - En el Taller, el dibujo es independiente de la selección. *(Pendiente: si se conserva al salir y volver, ver sección 5.)*
 
+### 2.4 Rutas y enlaces *(diseño acordado, aplazado)*
+
+Hoy no hay rutas: al refrescar se vuelve a Tabla y no se puede compartir un enlace a una modalidad u operación. El diseño quedó acordado, pero **no se implementa todavía**. Al niño no le aporta nada, porque usa la app instalada, que abre en Tabla. Compartir enlaces entre padres o docentes es por ahora una suposición sin evidencia de uso real, y lo pendiente en Entender responde mejor a la inquietud original. Se retoma cuando la prueba en familia (0.9) o un caso real de compartir lo pida.
+
+1. **Ruta con almohadilla (`#`)**, sin librería: funciona en GitHub Pages y sin conexión, porque lo que va después de `#` nunca llega al servidor. Así no hay errores 404 y el service worker no cambia.
+2. **Formato:** `#<modalidad>/<fila>x<columna>`, por ejemplo `#sum/7x6`. Con una sola guía colocada: `#sum/7x` (fila 7) o `#sum/x6` (columna 6). Solo la modalidad también vale: `#cover`. Los nombres van en inglés (`table`, `sum`, `cover`, `swap`) para que el mismo enlace sirva en los dos idiomas. El idioma no viaja en la ruta.
+3. **Una ruta inválida o fuera de rango se ignora:** la app abre en Tabla, sin mensaje de error.
+4. **Historial:** cambiar de modalidad crea una entrada, así que «atrás» vuelve a la modalidad anterior. Mover las guías solo actualiza la dirección, sin crear entradas.
+5. **Lo que no va en la ruta:** el avance de la suma (un enlace a Suma empieza en cero) y el «Revelar» (un enlace a Tapar siempre abre tapado).
+6. **La app instalada sigue abriendo en Tabla,** porque su dirección de inicio no lleva ruta. Al implementarlo, la regla «la app siempre empieza en Tabla y no recuerda la última modalidad» (sección 2.2) pasa a ser «la app instalada abre en Tabla; un enlace puede abrir una modalidad y una operación». La modalidad sigue sin guardarse en `localStorage`.
+7. **Arquitectura prevista:** funciones puras con pruebas en `src/route.ts` para leer la ruta (texto a estado) y escribirla (estado a texto); la conexión con `location` e `history`, en una capa delgada.
+
 ## 3. Entender el resultado
 
 > Responder «¿cuánto es y cómo se obtiene?» para una operación concreta.
@@ -371,6 +383,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Orientación principal: vertical | 14/12/2026 |
 | Guías siempre visibles: las asas descansan en el margen hasta que se usan | 14/12/2026 |
 | `vitest` como dependencia de desarrollo | 14/12/2026 |
+| Rutas con almohadilla (`#sum/7x6`): modalidad y operación en la dirección; «atrás» vuelve a la modalidad anterior; mover las guías no crea entradas en el historial. **Diseño acordado e implementación aplazada** hasta que la prueba en familia o un caso real de compartir lo pida | 0.6, tras probarla (sección 2.4) |
 
 ### Propuestas (a la espera de confirmación)
 
@@ -391,9 +404,11 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Posición vertical del tablero en pantallas altas (arriba, centrado o abajo, al alcance del pulgar) | 2.1 |
 | ¿Se guarda el dibujo del Taller? ¿Selector libre de color? ¿Título en la hoja impresa? | 5.3 |
 | Sumar con el total tapado (Tapar y Suma combinados) | 3.3 |
+| Cuándo implementar las rutas (diseño ya acordado) | 2.4 |
 
 ### Historial
 
+- **0.6, rutas:** diseño de rutas con almohadilla acordado y aplazado (sección 2.4).
 - **0.6, ajustes tras probarla:** un solo botón (menú, a la derecha) y el nombre de la modalidad a la izquierda; ajustes dentro del menú con engranaje; diálogos con «×» y esquinas de 8 px; el menú sin título visible; sin ✓ en la modalidad actual.
 - **0.6 (entrega 0.6 del código):** menú en tres secciones, con el Taller visible como «Próximamente»; Intercambiar como curiosidad (dos columnas, dos sumas); la tarjeta de Suma queda sin intercambio; Tapar confirmado en Entender.
 - **Borrador 0.5:** la inquietud original como criterio; tres secciones (Entender, Curiosidades, Taller); Intercambiar pasa a Curiosidades; se detiene Patrones; Espejo descartado; Taller con pintar e imprimir; plan reordenado; documento reorganizado por secciones.
