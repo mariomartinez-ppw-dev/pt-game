@@ -9,6 +9,7 @@ import {
   createWorkshop,
   deserialize,
   emptyCells,
+  mirrorTargets,
   paintCells,
   rowTargets,
   serialize,
@@ -63,6 +64,20 @@ describe('cells', () => {
     ]);
     expect(cellsBetween({ row: 1, col: 1 }, { row: 4, col: 4 })).toHaveLength(4);
     expect(cellsBetween({ row: 7, col: 3 }, { row: 7, col: 3 })).toEqual([{ row: 7, col: 3 }]);
+  });
+});
+
+describe('mirror', () => {
+  it('pairs each column with its reflection across the middle', () => {
+    expect(mirrorTargets([cellIndex(3, 2)]).sort((a, b) => a - b)).toEqual([cellIndex(3, 2), cellIndex(3, 9)]);
+    expect(mirrorTargets([cellIndex(1, 5)]).sort((a, b) => a - b)).toEqual([cellIndex(1, 5), cellIndex(1, 6)]);
+    expect(mirrorTargets([cellIndex(10, 10)]).sort((a, b) => a - b)).toEqual([cellIndex(10, 1), cellIndex(10, 10)]);
+  });
+
+  it('reflects both ways, without repeating cells', () => {
+    expect(mirrorTargets([cellIndex(4, 8)])).toContain(cellIndex(4, 3));
+    expect(mirrorTargets([cellIndex(4, 3), cellIndex(4, 8)])).toHaveLength(2);
+    expect(mirrorTargets(rowTargets(6))).toHaveLength(10);
   });
 });
 
@@ -153,6 +168,39 @@ describe('workshop', () => {
     workshop.undo();
     expect(cells()).toEqual(emptyCells());
     expect(workshop.view().canUndo).toBe(false);
+  });
+
+  it('in mirror mode paints, drags, erases and undoes with the reflection', () => {
+    const workshop = createWorkshop(memory(), clock());
+    expect(workshop.view().mirror).toBe(false);
+    workshop.setMirror(true);
+    const cells = () => workshop.view().current.cells;
+    workshop.paint([cellIndex(2, 2)]);
+    expect(cells()[cellIndex(2, 9)]).toBe(1);
+    workshop.paint(colTargets(3));
+    expect(cells()[cellIndex(7, 8)]).toBe(1);
+    workshop.beginStroke();
+    workshop.strokeTo([cellIndex(5, 4)]);
+    workshop.strokeTo([cellIndex(6, 4)]);
+    workshop.endStroke();
+    expect([cells()[cellIndex(5, 7)], cells()[cellIndex(6, 7)]]).toEqual([1, 1]);
+    workshop.undo();
+    expect([cells()[cellIndex(5, 7)], cells()[cellIndex(6, 7)]]).toEqual([0, 0]);
+    workshop.setTool(ERASER);
+    workshop.paint([cellIndex(2, 9)]);
+    expect([cells()[cellIndex(2, 2)], cells()[cellIndex(2, 9)]]).toEqual([0, 0]);
+    workshop.setMirror(false);
+    workshop.setTool(1);
+    workshop.paint([cellIndex(9, 1)]);
+    expect(cells()[cellIndex(9, 10)]).toBe(0);
+  });
+
+  it('starts with the mirror off, even after reopening', () => {
+    const storage = memory();
+    const workshop = createWorkshop(storage, clock());
+    workshop.setMirror(true);
+    workshop.paint([0]);
+    expect(createWorkshop(storage, clock(9000)).view().mirror).toBe(false);
   });
 
   it('remembers nothing to undo when an action changes nothing', () => {

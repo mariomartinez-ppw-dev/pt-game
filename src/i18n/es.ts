@@ -64,6 +64,7 @@ export const es = {
   colors: 'Colores',
   colorName: (color: number) => COLORS[color - 1] ?? COLORS[0],
   eraser: 'Goma',
+  mirror: 'Espejo',
   paintedCell: (label: string, color: string) => `${label}, ${color}`,
   paintAll: 'Pintar toda la tabla',
   eraseAll: 'Borrar toda la tabla',

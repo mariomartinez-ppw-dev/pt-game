@@ -25,6 +25,8 @@ export interface DataArea {
 export interface Paint {
   cells: Cells;
   tool: Tool;
+  /** Mirror mode: the axis between columns 5 and 6 is shown. */
+  mirror: boolean;
 }
 
 export interface Board {
@@ -72,6 +74,11 @@ export function createBoard(el: HTMLElement): Board {
   }
   place(rowBand, LINE_OFFSET, '1 / -1');
   place(colBand, '1 / -1', LINE_OFFSET);
+  // Paint's mirror axis: a dashed line down the middle of the data cells,
+  // on the left edge of the column right after the middle.
+  const mirrorAxis = make('div', 'mirror-axis', el);
+  mirrorAxis.setAttribute('aria-hidden', 'true');
+  place(mirrorAxis, `${1 + LINE_OFFSET} / span ${TABLE_SIZE}`, TABLE_SIZE / 2 + 1 + LINE_OFFSET);
 
   // Rows use display: contents so the cells lay out on the board grid.
   const headerRow = make('div', 'grid-row', el);
@@ -209,6 +216,7 @@ export function createBoard(el: HTMLElement): Board {
     colBand.hidden = state.col === 0 || paint !== null;
     rowHandle.hidden = paint !== null;
     colHandle.hidden = paint !== null;
+    mirrorAxis.hidden = !paint?.mirror;
     rowBand.style.gridRow = String(state.row + LINE_OFFSET);
     colBand.style.gridColumn = String(state.col + LINE_OFFSET);
     place(rowHandle, state.row + LINE_OFFSET, 1);

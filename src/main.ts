@@ -84,7 +84,7 @@ const menu = createMenu(
 function render(): void {
   const state = store.get();
   const drawing = state.mode === 'paint' ? workshop.view() : null;
-  board.update(state, t, drawing && { cells: drawing.current.cells, tool: drawing.tool });
+  board.update(state, t, drawing && { cells: drawing.current.cells, tool: drawing.tool, mirror: drawing.mirror });
   // Paint has no operation to show: the strip stays empty (the swatch shows the tool).
   renderResult(resultEl, state, t, drawing ? '' : undefined);
   sum.render(state, t);

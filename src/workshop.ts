@@ -45,6 +45,21 @@ export const colTargets = (col: number): number[] =>
 /** The whole table: what tapping the corner paints. */
 export const allTargets = (): number[] => Array.from({ length: CELL_COUNT }, (_, i) => i);
 
+/**
+ * Mirror mode (GDD §5.1): every target plus its reflection across the
+ * vertical axis between columns 5 and 6 (column c pairs with 11 − c).
+ * It reflects both ways, so the child can start on either side.
+ */
+export function mirrorTargets(targets: readonly number[]): number[] {
+  const all = new Set(targets);
+  for (const index of targets) {
+    const row = Math.floor(index / TABLE_SIZE);
+    const col = index % TABLE_SIZE;
+    all.add(row * TABLE_SIZE + (TABLE_SIZE - 1 - col));
+  }
+  return [...all];
+}
+
 /** The cells with `targets` painted with `tool` (the eraser clears them). */
 export function paintCells(cells: Cells, targets: readonly number[], tool: Tool): Cells {
   const next = [...cells];
@@ -137,6 +152,8 @@ export interface WorkshopView {
   /** Saved drawings, newest first. A blank drawing is never among them. */
   gallery: Drawing[];
   tool: Tool;
+  /** Mirror mode: what is painted is reflected across the middle. Not saved. */
+  mirror: boolean;
   canUndo: boolean;
 }
 
@@ -144,6 +161,7 @@ export interface Workshop {
   view(): WorkshopView;
   subscribe(listener: () => void): void;
   setTool(tool: Tool): void;
+  setMirror(on: boolean): void;
   /** One complete action at once: a tap, a header or the corner. */
   paint(targets: readonly number[]): void;
   /** A drag paints as it goes and is undone as a whole. */
@@ -177,12 +195,14 @@ export function createWorkshop(storage: Storage, now: () => number = Date.now): 
     byNewest(drawings)[0] ??
     { id: newId(now()), cells: emptyCells(), updated: now() };
   let tool: Tool = 1;
+  let mirror = false;
   let history: Cells[] = [];
   /** Cells before the drag in progress, or null when no drag is going on. */
   let strokeBase: Cells | null = null;
   const listeners = new Set<() => void>();
 
   const notify = () => listeners.forEach((listener) => listener());
+  const reach = (targets: readonly number[]) => (mirror ? mirrorTargets(targets) : targets);
 
   function persist(): void {
     storage.save(serialize({ current: current.id, drawings }));
@@ -209,15 +229,20 @@ export function createWorkshop(storage: Storage, now: () => number = Date.now): 
   }
 
   return {
-    view: () => ({ current, gallery: byNewest(drawings), tool, canUndo: history.length > 0 }),
+    view: () => ({ current, gallery: byNewest(drawings), tool, mirror, canUndo: history.length > 0 }),
     subscribe: (listener) => void listeners.add(listener),
     setTool(next) {
       if (next === tool || next < 0 || next > PAINT_COLORS.length) return;
       tool = next;
       notify();
     },
+    setMirror(on) {
+      if (on === mirror) return;
+      mirror = on;
+      notify();
+    },
     paint(targets) {
-      const cells = paintCells(current.cells, targets, tool);
+      const cells = paintCells(current.cells, reach(targets), tool);
       if (sameCells(cells, current.cells)) return;
       remember(current.cells);
       store(cells);
@@ -228,7 +253,7 @@ export function createWorkshop(storage: Storage, now: () => number = Date.now): 
     },
     strokeTo(targets) {
       if (!strokeBase) return;
-      const cells = paintCells(current.cells, targets, tool);
+      const cells = paintCells(current.cells, reach(targets), tool);
       if (sameCells(cells, current.cells)) return;
       // Shown at once; saved and remembered for undo when the finger lifts.
       current = { ...current, cells };

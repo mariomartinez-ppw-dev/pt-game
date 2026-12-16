@@ -43,6 +43,10 @@ export const icons = {
     '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/>' +
       '<rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   ),
+  // Flip horizontal: two triangles facing each other across a dashed axis.
+  mirror: svg(
+    '<path d="M12 3v18" stroke-dasharray="2 2.6"/><path d="M8.5 7L3 17h5.5z"/><path d="M15.5 7L21 17h-5.5z"/>',
+  ),
   plus: svg('<path d="M12 5v14M5 12h14"/>'),
   // Two overlapping sheets: copy.
   copy: svg(

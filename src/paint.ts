@@ -10,7 +10,9 @@ export interface PaintPanel {
 
 /**
  * The 'paint' mode panel, under the board: the palette (eight colors in two
- * rows of four, the eraser beside them), then "Undo" and "My tables". The
+ * rows of four; the eraser ends the first row and the mirror toggle the
+ * second), then "Undo" and "My tables". The mirror is not a tool but a
+ * switch that works with any of them: on, it is filled (not ringed). The
  * chosen swatch has a thick ring and a check mark, so it does not rely on
  * color alone; it is the only place that shows the tool (the result strip
  * stays empty). No "Close": modes are left from the menu.
@@ -36,6 +38,14 @@ export function createPaintPanel(panel: HTMLElement, workshop: Workshop, onGalle
     palette.append(swatch);
     return { tool, swatch };
   });
+
+  const mirror = document.createElement('button');
+  mirror.type = 'button';
+  mirror.className = 'swatch';
+  mirror.dataset.mirror = '';
+  mirror.innerHTML = icons.mirror;
+  mirror.addEventListener('click', () => workshop.setMirror(!workshop.view().mirror));
+  palette.append(mirror);
 
   const action = (icon: string) => {
     const button = document.createElement('button');
@@ -66,6 +76,8 @@ export function createPaintPanel(panel: HTMLElement, workshop: Workshop, onGalle
         swatch.setAttribute('aria-label', tool === ERASER ? t.eraser : t.colorName(tool));
         swatch.setAttribute('aria-pressed', String(tool === view.tool));
       }
+      mirror.setAttribute('aria-label', t.mirror);
+      mirror.setAttribute('aria-pressed', String(view.mirror));
       undo.text.textContent = t.undo;
       undo.button.disabled = !view.canUndo;
       gallery.text.textContent = t.myTables;

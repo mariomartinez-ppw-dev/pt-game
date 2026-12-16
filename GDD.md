@@ -273,7 +273,7 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
 │  1  │ 1  2  3  …                    │
 │  …  │      (la tabla)               │
 │          ●  ●  ●  ●  ⌫              │  ← la goma cierra la primera fila
-│          ● [✓] ●  ●                 │  ← 8 colores en 2 filas de 4
+│          ● [✓] ●  ●  ⇋              │  ← 8 colores en 2 filas de 4; ⇋ espejo
 │  ↶ Deshacer      ▦ Mis tablas       │  (+ Imprimir desde la 0.8.1)
 └─────────────────────────────────────┘
 ```
@@ -295,6 +295,7 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
 | Pintar toda la tabla (el fondo) | Tocar la esquina, con el icono del bote de pintura |
 | Borrar | Elegir la goma y usar cualquiera de las acciones anteriores |
 | Revertir un error | «Deshacer» |
+| Dibujar simétrico | Activar «Espejo»: lo pintado se refleja al otro lado |
 
 - Pintar sobre una casilla pintada reemplaza su color.
 - **«Deshacer»** revierte la última acción completa: un toque, un arrastre entero, una fila o la tabla entera. Varios toques deshacen varios pasos. Se ve apagado cuando no hay nada que deshacer. El historial no se guarda. Con teclado, también Ctrl+Z.
@@ -303,9 +304,14 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
 - Teclado: las flechas recorren casillas, encabezados y esquina; Enter o Espacio pinta.
 - El lienzo es la tabla: 10 × 10 casillas. Da para dibujos sencillos (un corazón, una cara, una casa).
 - Así pueden surgir patrones propios: pintar la tabla del 5, o todos los 12. Si el niño inventa y explica sus patrones, eso sustituye a muchas curiosidades.
+- **Espejo** *(acordado, ajuste de la 0.8)*. Un interruptor en el hueco debajo de la goma. Activo, todo lo pintado se refleja al otro lado del eje vertical entre las columnas 5 y 6 (la columna 1 con la 10, la 2 con la 9…). Como la tabla tiene 10 columnas, no hay columna central y cada casilla tiene su pareja: sirve para corazones y formas redondas. Refleja **en los dos sentidos**, así que se puede empezar de cualquier lado. Funciona con el toque, el arrastre, la goma y el encabezado de columna (la fila y la esquina ya son simétricas). «Deshacer» revierte el trazo con su reflejo como una sola acción.
+  - **Cómo se ve que está activo:** el botón pasa de contorno (como la goma) a **lleno con el color de acento** e icono claro; no lleva anillo ni ✓, porque no es un color sino un interruptor que se combina con cualquiera. Además, en la tabla aparece el **eje como una línea discontinua** entre las columnas 5 y 6. El lector de pantalla anuncia «Espejo» presionado o no. Ni el eje ni el estado salen en las miniaturas ni en la impresión.
+  - Empieza apagado al abrir la app; se conserva mientras se usa, pero no se guarda.
+  - Icono: el convencional de «voltear horizontal» (dos triángulos enfrentados a los lados de una línea discontinua).
+  - *Por ahora no:* espejo vertical (arriba y abajo) ni de cuatro cuadrantes. Se agregan si la prueba lo pide.
 - *Más adelante, si se observa que hace falta:* un bote que rellene solo una zona del mismo color (para cambiar el fondo después de dibujar). Si llega, la esquina cambiaría de icono.
 
-**Iconos.** Los convencionales para cada propósito, en el estilo de línea de la app: pincel (Pintar), bote de pintura (esquina), goma, flecha curva a la izquierda (Deshacer), cuadrícula de cuatro cuadrados (Mis tablas), impresora (Imprimir), más (Nueva tabla), dos hojas superpuestas (Duplicar) y bote de basura (Eliminar).
+**Iconos.** Los convencionales para cada propósito, en el estilo de línea de la app: pincel (Pintar), bote de pintura (esquina), goma, flecha curva a la izquierda (Deshacer), cuadrícula de cuatro cuadrados (Mis tablas), impresora (Imprimir), más (Nueva tabla), dos hojas superpuestas (Duplicar) y bote de basura (Eliminar) y voltear horizontal (Espejo).
 
 ### 5.2 Mis tablas *(acordado, entrega 0.8)*
 
@@ -490,6 +496,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | «Mis tablas»: diálogo con «Nueva tabla» y miniaturas sin nombre, de la más reciente a la más antigua; abrir, duplicar y eliminar (con confirmación); una tabla en blanco no entra en la galería | Borrador 0.8 (sección 5.2) |
 | Imprimir fabrica un recurso: diálogo con título «Tabla pitagórica de ___» (se recuerda un solo nombre), vista previa, siempre con productos, tamaño carta, 1 por hoja o 4 copias con líneas de corte. Se descarta «Imprimir en blanco» | Borrador 0.8 (sección 5.3) |
 | Iconos: los convencionales para cada propósito, en el estilo de línea de la app | Borrador 0.8 |
+| Pintar: interruptor «Espejo» (simetría izquierda-derecha entre las columnas 5 y 6, en los dos sentidos); activo, botón relleno y eje discontinuo en la tabla; apagado al abrir la app | 0.8 (sección 5.1) |
 | Plan del Taller: 0.8 Pintar y Mis tablas, 0.8.1 Imprimir 1 por hoja, 0.8.2 Imprimir 4 por hoja | Borrador 0.8 |
 | Rutas con almohadilla (`#sum/7x6`): modalidad y operación en la dirección; «atrás» vuelve a la modalidad anterior; mover las guías no crea entradas en el historial. **Diseño acordado e implementación aplazada** hasta que la prueba en familia o un caso real de compartir lo pida | 0.6, tras probarla (sección 2.4) |
 
@@ -515,6 +522,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.8, espejo:** interruptor «Espejo» debajo de la goma; refleja lo pintado entre las columnas 5 y 6, en los dos sentidos; activo, el botón se rellena y la tabla muestra el eje discontinuo; empieza apagado y no se guarda.
 - **0.8, ajustes tras probarla en el teléfono:** colores en dos filas de cuatro con la goma al lado (sin desplazamiento horizontal); paneles de todas las modalidades pegados al borde inferior; morado distinto del azul; la franja queda vacía en Pintar; la goma, redonda, cierra la primera fila de colores; Duplicar y Eliminar juntos arriba a la derecha, sin fondo; Eliminar confirma en el mismo lugar, sin segundo diálogo.
 - **Borrador 0.8, Taller:** una sola modalidad (Pintar) con «Mis tablas» e «Imprimir» en su panel; paleta de 8 colores y goma; la esquina pinta toda la tabla; «Deshacer»; encabezados neutros; sin «Borrar todo»; las obras se guardan en el dispositivo y se abre la última; galería con miniaturas, duplicar y eliminar; imprimir como recurso, con título, vista previa, tamaño carta y 1 o 4 por hoja; se descarta «Imprimir en blanco»; entregas 0.8, 0.8.1 y 0.8.2.
 - **0.7.2, Tapar:** «Otra al azar»: las asas se deslizan de forma irregular y frenan en una pregunta tapada; sin puntaje ni rondas; se puede dejar en cualquier momento.

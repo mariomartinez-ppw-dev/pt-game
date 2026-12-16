@@ -64,6 +64,7 @@ export const en: Strings = {
   colors: 'Colors',
   colorName: (color) => COLORS[color - 1] ?? COLORS[0],
   eraser: 'Eraser',
+  mirror: 'Mirror',
   paintedCell: (label, color) => `${label}, ${color}`,
   paintAll: 'Paint the whole table',
   eraseAll: 'Erase the whole table',

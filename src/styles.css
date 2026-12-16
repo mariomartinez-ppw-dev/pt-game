@@ -909,6 +909,14 @@ button:focus-visible {
   color: var(--paint-fg);
 }
 
+/* Mirror axis between columns 5 and 6: dashed, so it does not rely on color. */
+.mirror-axis {
+  z-index: 2;
+  pointer-events: none;
+  margin-left: -0.08em;
+  border-left: 0.16em dashed var(--accent);
+}
+
 /* Headers and corner paint a row, a column or everything: they are buttons here. */
 .board[data-mode='paint'] .header,
 .board[data-mode='paint'] .corner {
@@ -983,12 +991,27 @@ button:focus-visible {
 }
 
 /* The chosen tool: a thick ring and a check mark, not color alone. */
-.swatch[aria-pressed='true'] {
+.swatch:is([data-paint], [data-eraser])[aria-pressed='true'] {
   box-shadow: 0 0 0 0.12rem var(--header-bg), 0 0 0 0.3rem var(--fg);
 }
 
-.swatch[aria-pressed='true'] .icon {
+.swatch[data-paint][aria-pressed='true'] .icon {
   stroke-width: 3;
+}
+
+/* The mirror switch, under the eraser. Off: outlined like the eraser. On:
+   filled with the accent (a switch, so filled rather than ringed); the
+   dashed axis on the board says the same. */
+.swatch[data-mirror] {
+  grid-column: 5;
+  grid-row: 2;
+  color: var(--fg);
+}
+
+.swatch[data-mirror][aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
 }
 
 .swatch[data-eraser][aria-pressed='true'] .icon {
@@ -1029,6 +1052,12 @@ button:focus-visible {
 
   .swatch[data-eraser] {
     grid-column: auto;
+    grid-row: auto;
+  }
+
+  /* Under the eraser, as in portrait. */
+  .swatch[data-mirror] {
+    grid-column: 3;
     grid-row: auto;
   }
 }
