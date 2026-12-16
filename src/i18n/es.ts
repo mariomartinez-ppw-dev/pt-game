@@ -81,6 +81,7 @@ export const es = {
   cancel: 'Cancelar',
   print: 'Imprimir',
   printName: 'Nombre (opcional)',
+  printCopies: 'Copias por hoja',
   printTitle: (name: string) => (name ? `Tabla pitagórica de ${name}` : 'Tabla pitagórica'),
   printPreview: (title: string) => `Vista previa de la hoja: ${title}`,
   printTip: 'Si no salen los colores, activar «Gráficos de fondo» en las opciones de impresión.',

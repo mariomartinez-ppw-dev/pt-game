@@ -81,6 +81,7 @@ export const en: Strings = {
   cancel: 'Cancel',
   print: 'Print',
   printName: 'Name (optional)',
+  printCopies: 'Copies per sheet',
   printTitle: (name) => (name ? `${name}'s multiplication table` : 'Multiplication table'),
   printPreview: (title) => `Preview of the sheet: ${title}`,
   printTip: 'If the colors are missing, turn on "Background graphics" in the print options.',

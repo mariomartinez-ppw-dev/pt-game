@@ -11,7 +11,7 @@ export interface PaintPanel {
 /**
  * The 'paint' mode panel, under the board: the palette (eight colors in two
  * rows of four; the eraser ends the first row and the mirror toggle the
- * second), then "Undo", "My tables" and "Print". The mirror is not a tool but a
+ * second); under them, "Undo", "My tables" and "Print" as icons alone. The mirror is not a tool but a
  * switch that works with any of them: on, it is filled (not ringed). The
  * chosen swatch has a thick ring and a check mark, so it does not rely on
  * color alone; it is the only place that shows the tool (the result strip
@@ -52,30 +52,28 @@ export function createPaintPanel(
   mirror.addEventListener('click', () => workshop.setMirror(!workshop.view().mirror));
   palette.append(mirror);
 
+  // Under the palette, actions on the whole drawing: icons alone, centered,
+  // each named for assistive technology.
   const action = (icon: string) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'paint-action';
-    button.innerHTML = `${icon}<span></span>`;
-    return { button, text: button.querySelector('span')! };
+    button.innerHTML = icon;
+    return button;
   };
-  // "Undo" is the conventional arrow alone, so the three actions fit one row.
-  const undo = document.createElement('button');
-  undo.type = 'button';
-  undo.className = 'paint-action paint-undo';
-  undo.innerHTML = icons.undo;
+  const undo = action(icons.undo);
   // A finger may rest on "Undo" while looking at the table: a long press counts.
   onPress(undo, () => workshop.undo());
   const gallery = action(icons.gallery);
-  gallery.button.setAttribute('aria-haspopup', 'dialog');
-  gallery.button.addEventListener('click', onGallery);
+  gallery.setAttribute('aria-haspopup', 'dialog');
+  gallery.addEventListener('click', onGallery);
   const print = action(icons.print);
-  print.button.setAttribute('aria-haspopup', 'dialog');
-  print.button.addEventListener('click', onPrint);
+  print.setAttribute('aria-haspopup', 'dialog');
+  print.addEventListener('click', onPrint);
 
   const actions = document.createElement('div');
   actions.className = 'paint-actions';
-  actions.append(undo, gallery.button, print.button);
+  actions.append(undo, gallery, print);
   panel.append(palette, actions);
 
   return {
@@ -92,8 +90,8 @@ export function createPaintPanel(
       mirror.setAttribute('aria-pressed', String(view.mirror));
       undo.setAttribute('aria-label', t.undo);
       undo.disabled = !view.canUndo;
-      gallery.text.textContent = t.myTables;
-      print.text.textContent = t.print;
+      gallery.setAttribute('aria-label', t.myTables);
+      print.setAttribute('aria-label', t.print);
     },
   };
 }

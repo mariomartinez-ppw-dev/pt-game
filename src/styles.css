@@ -447,7 +447,6 @@ button:focus-visible {
 /* Sum tabs (Numbers | Squares): a segmented control, see below. */
 .sum-tabs {
   justify-self: center;
-  margin-top: 0.25rem;
 }
 
 /* --- Segmented control (pill) ---
@@ -749,7 +748,8 @@ button:focus-visible {
 
 .sheet {
   width: min(100% - 1rem, 24rem);
-  max-height: calc(100% - 2rem);
+  /* Below the top bar, with 1rem free at the bottom: never past the screen. */
+  max-height: calc(100% - max(3.5rem, env(safe-area-inset-top)) - 1rem);
   margin: max(3.5rem, env(safe-area-inset-top)) auto auto;
   padding: 0.25rem 0.75rem 0.75rem;
   border: 0;
@@ -944,7 +944,6 @@ button:focus-visible {
   width: min(100%, 30rem);
   display: grid;
   gap: 0.6rem;
-  padding: 0.6rem 0.5rem;
   border-radius: 1rem;
   background: var(--header-bg);
 }
@@ -1020,39 +1019,30 @@ button:focus-visible {
   stroke-width: 2.25;
 }
 
+/* Actions on the whole drawing (undo, my tables, print): icons alone, round
+   and outlined in the accent, so they read apart from the filled swatches.
+   A little more space above them sets them off as their own group. */
 .paint-actions {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 1.25rem;
+  margin-top: 0.35rem;
 }
 
 .paint-action {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  min-height: 2.75rem;
-  padding: 0 1rem;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
   border: 0.1rem solid var(--accent);
   border-radius: 999px;
   background: var(--bg);
   color: var(--accent);
-  font-weight: 650;
 }
 
 .paint-action .icon {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-/* "Undo" is the arrow alone: a round button, so three actions fit one row. */
-.paint-undo {
-  justify-content: center;
-  width: 2.75rem;
-  padding: 0;
-}
-
-.paint-undo .icon {
   width: 1.4rem;
   height: 1.4rem;
 }
@@ -1233,7 +1223,10 @@ button:focus-visible {
   width: 100%;
   border-radius: 1rem 1rem 0 0;
   padding-inline: max(0.75rem, calc((100% - 30rem) / 2));
-  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  /* The same space above and below the content; the gesture area comes on
+     top of it, so the content sits centered in the visible part. */
+  padding-top: 0.75rem;
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
 }
 
 @media (orientation: landscape) {
@@ -1254,6 +1247,8 @@ button:focus-visible {
 
 .print-sheet {
   width: min(100% - 1rem, 24rem);
+  /* The pinned footer brings the bottom space itself, up to the edge. */
+  padding-bottom: 0;
 }
 
 .print-field {
@@ -1280,21 +1275,41 @@ button:focus-visible {
   outline-offset: 0.1rem;
 }
 
-/* The sheet in small, with the proportions of a letter page. */
+/* The sheet in small, across the dialog's width, with a letter page's proportions. */
 .print-preview {
-  width: min(100%, 15rem);
+  width: 100%;
   aspect-ratio: 8.5 / 11;
-  margin: 0.9rem auto 0;
+  margin-top: 0.9rem;
   container-type: inline-size;
   color-scheme: light;
   background: var(--bg);
   box-shadow: 0 0.1rem 0.6rem rgb(0 0 0 / 0.3);
 }
 
+/* "Copies per sheet" is a pill (GDD §2.2, rule 11). */
+.print-copies {
+  justify-self: start;
+  min-width: 14rem;
+  background: var(--header-bg);
+}
+
+.print-field + .print-field {
+  margin-top: 0.75rem;
+}
+
+/* "Print" stays pinned to the dialog's foot while the preview scrolls. */
+.print-footer {
+  position: sticky;
+  bottom: 0;
+  margin: 0.75rem -0.75rem 0;
+  padding: 0.75rem;
+  background: var(--bg);
+}
+
 .print-tip {
-  margin: 0.75rem 0;
+  margin: 0.5rem 0 0;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   text-align: center;
 }
 
@@ -1310,36 +1325,60 @@ button:focus-visible {
   font-weight: 650;
 }
 
-/* Title and table centered on the page, like a poster. */
+/* The page: a quarter for each copy, filled left to right, top to bottom.
+   All sizes in cqw of the page's width (8.5 in = 100cqw), so the preview
+   and the paper match. 0.3 in of margin keeps clear of what printers clip. */
 .print-page {
   box-sizing: border-box;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  padding: 3.5cqw;
   color-scheme: light;
-  padding: 6cqw;
   color: var(--fg);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
 
+/* One copy, framed by dashed cut lines. Copies fill in order, so a shared
+   edge is drawn once: by the copy above or on the left. */
+.print-copy {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3cqw;
+  border: 0.15cqw dashed var(--print-line);
+}
+
+.print-copy:nth-child(2),
+.print-copy:nth-child(4) {
+  border-left: 0;
+}
+
+.print-copy:nth-child(3),
+.print-copy:nth-child(4) {
+  border-top: 0;
+}
+
 .print-title {
-  margin: 0 0 5cqw;
-  font-size: 5.5cqw;
+  margin: 0 0 2.2cqw;
+  font-size: 2.5cqw;
   font-weight: 750;
   line-height: 1.2;
   text-align: center;
   overflow-wrap: anywhere;
 }
 
-/* The table: 11 × 11 (headers and products), square, as wide as the page allows. */
+/* The table: 11 × 11 (headers and products), square, as wide as the copy. */
 .print-table {
   display: grid;
   grid-template-columns: repeat(11, 1fr);
   aspect-ratio: 1;
-  font-size: 3.4cqw;
+  font-size: 1.55cqw;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1362,16 +1401,16 @@ button:focus-visible {
 }
 
 .print-cell {
-  border-right: 0.2cqw solid var(--print-line);
-  border-bottom: 0.2cqw solid var(--print-line);
+  border-right: 0.12cqw solid var(--print-line);
+  border-bottom: 0.12cqw solid var(--print-line);
 }
 
 .print-cell[data-top] {
-  border-top: 0.2cqw solid var(--print-line);
+  border-top: 0.12cqw solid var(--print-line);
 }
 
 .print-cell[data-left] {
-  border-left: 0.2cqw solid var(--print-line);
+  border-left: 0.12cqw solid var(--print-line);
 }
 
 .print-cell[data-paint] {
@@ -1385,9 +1424,10 @@ button:focus-visible {
 }
 
 @media print {
+  /* No page margin: the sheet brings its own, the same as in the preview. */
   @page {
     size: letter;
-    margin: 0.5in;
+    margin: 0;
   }
 
   /* Paper is light, whatever the device theme. */
@@ -1407,10 +1447,11 @@ button:focus-visible {
     display: none !important;
   }
 
-  /* The letter page minus its margins: 7.5 × 10 in (a hair less, so it never spills onto a second page). */
+  /* The whole letter page, 8.5 × 11 in (a hair less, so it never spills onto a second page). */
   .print-root {
     display: block;
-    height: 9.95in;
+    width: 8.5in;
+    height: 10.95in;
     container-type: inline-size;
   }
 }

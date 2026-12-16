@@ -274,7 +274,7 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
 │  …  │      (la tabla)               │
 │          ●  ●  ●  ●  ⌫              │  ← la goma cierra la primera fila
 │          ● [✓] ●  ●  ⇋              │  ← 8 colores en 2 filas de 4; ⇋ espejo
-│  ↶ Deshacer      ▦ Mis tablas       │  (+ Imprimir desde la 0.8.1)
+│        ↶        ▦        🖨         │  (solo iconos desde la revisión de la 0.8.1)
 └─────────────────────────────────────┘
 ```
 
@@ -330,13 +330,13 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
 - Sin límite: cada tabla pesa menos de 1 KB.
 - Riesgo conocido: un navegador puede borrar lo guardado si el sitio se usa sin instalar y pasa mucho tiempo sin abrirse. Instalada, el riesgo casi desaparece. No se resuelve por ahora.
 
-### 5.3 Imprimir *(acordado, entregas 0.8.1 y 0.8.2)*
+### 5.3 Imprimir *(acordado, entrega 0.8.1; absorbe la 0.8.2)*
 
 *Acordado (borrador 0.8):* imprimir es **fabricar un recurso**, no imprimir la pantalla. Se imprime una hoja que la app arma solo para eso; nada más de la página sale en el papel.
 
 - «Imprimir», en el panel de Pintar, abre un **diálogo de preparación**, no la impresión directa:
   - **Título** sugerido en el idioma de la app: «Tabla pitagórica de ___». El niño o el adulto escribe el nombre si quiere; si queda vacío, sale «Tabla pitagórica». Se guarda **solo el nombre** (uno para todas las tablas, en el dispositivo), y aparece ya escrito la próxima vez; se puede cambiar. La frase sale de las traducciones, así que el título sigue al idioma.
-  - **Cuántas por hoja:** 1 (grande) o 4 copias del **mismo diseño** (para recortar), en la 0.8.2.
+  - **Copias por hoja:** de 1 a 4 del **mismo diseño**, cada una en un cuarto de la hoja (ver la revisión de la 0.8.1, abajo). *Primero se planteó 1 grande o 4 copias, en la 0.8.2.*
   - **Vista previa** dentro del diálogo, porque la del sistema cambia mucho entre dispositivos.
   - «Imprimir» abre el diálogo del sistema (`window.print()`); desde ahí también se puede guardar como PDF. Sin conexión y sin librerías.
 - La tabla se imprime **siempre con los productos y con su diseño**: tal como él la hizo, para usarla. *Descartado (borrador 0.8):* «Imprimir en blanco» (sin productos).
@@ -348,6 +348,14 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
   - El diálogo: el campo «Nombre (opcional)», la vista previa con las proporciones de una hoja carta, una nota breve («Si no salen los colores, activar «Gráficos de fondo» en las opciones de impresión») y el botón «Imprimir». Al abrirlo, el foco va al botón y no al campo, para que el teclado del teléfono no tape la vista previa. Enter en el campo también imprime.
   - La vista previa **es la misma hoja** que se imprime, a escala: sus medidas son fracciones del ancho de su contenedor. En papel, el título y la tabla van centrados en la página, como un póster, y la tabla mide unos 16.5 cm de ancho.
   - El nombre se guarda en las preferencias al imprimir (si se borra, se olvida). Los productos de la hoja se leen a través de `cellView`, como en la pantalla.
+- *Revisión de la 0.8.1, tras probarla (acordada):* la tabla grande ocupaba toda la hoja, y el uso real es otro: **tarjetas para plastificar.** Por ejemplo, dos copias para pegar espalda con espalda antes de plastificar, o cuatro, para tener una en la escuela y otra en casa por si se pierde.
+  - **Siempre tablas de un cuarto de hoja** (unos 10.8 × 14 cm; la tabla, de unos 9 cm, con casillas de unos 8 mm). **Copias por hoja: 1, 2, 3 o 4**, con la píldora de siempre; se acomodan de izquierda a derecha y de arriba abajo, cada una con su título.
+  - **Líneas de corte** discontinuas alrededor de cada copia (un borde compartido se dibuja una vez), con margen dentro de cada cuarto para que el plástico selle.
+  - **Se quita la tabla grande** en toda la hoja. Si alguien la pide, volvería como opción «Grande». La 0.8.2 desaparece del plan: queda absorbida aquí.
+  - La **vista previa ocupa todo el ancho** del diálogo, alineada con el campo y el botón. El botón «Imprimir» queda **fijo al pie** del diálogo, siempre visible aunque la vista previa se desplace, y la nota sobre «Gráficos de fondo» va debajo, más pequeña. La copia de la vista previa recuerda la elección mientras la app está abierta; no se guarda.
+  - **Panel de Pintar:** los colores, la goma y el espejo quedan arriba, igual que antes. Debajo van **tres iconos centrados, sin texto:** ↶ Deshacer, ▦ Mis tablas y 🖨 Imprimir. Son botones redondos con contorno, distintos de las muestras rellenas, y cada uno tiene su nombre para el lector de pantalla. Caben en cualquier ancho. *Riesgo aceptado:* el icono de «Mis tablas» es el menos obvio, pero solo abre un diálogo con ese título. *Espejo:* sigue en la paleta, porque cambia lo que hace el dedo, igual que el color y la goma. La fila de abajo actúa sobre el dibujo completo.
+  - **Paneles centrados en vertical:** el mismo espacio arriba y abajo del contenido, y el de la barra de gestos aparte. Se aplica a todos los paneles.
+  - **Diálogos:** su altura máxima ahora descuenta el margen superior. Antes, en pantallas bajas, el diálogo pasaba del borde inferior.
 
 ## 6. Ideas para después de la primera prueba
 
@@ -391,8 +399,7 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.7.1 | Tapar: al revelar, la operación con su resultado aparece donde estaba «Revelar»; pulsación larga en los botones (sección 3.3) | Entregada |
 | 0.7.2 | Tapar: «Otra al azar», con las asas deslizándose de forma irregular hasta una pregunta tapada (sección 3.3) | Entregada |
 | 0.8 | **Taller: Pintar y Mis tablas.** Paleta de 8 colores y goma, esquina que pinta todo, Deshacer, Espejo, galería con miniaturas, duplicar y eliminar; los dibujos se guardan en el dispositivo (secciones 5.1 y 5.2) | Entregada |
-| 0.8.1 | Imprimir: diálogo de preparación con título «Tabla pitagórica de ___» y vista previa, 1 por hoja carta (sección 5.3) | En prueba |
-| 0.8.2 | Imprimir 4 copias del mismo diseño por hoja carta, con líneas de corte (sección 5.3) | Acordada |
+| 0.8.1 | Imprimir: diálogo de preparación con título «Tabla pitagórica de ___», de 1 a 4 copias de un cuarto de hoja carta con líneas de corte, y vista previa (sección 5.3; absorbe la antigua 0.8.2) | En prueba |
 | 0.9 | Prueba en familia con las actividades de la sección 6.1 y ajustes según lo observado | Propuesta |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
@@ -499,10 +506,11 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Pintar: tocar, arrastrar en cualquier dirección, encabezado (fila o columna) y esquina (toda la tabla); «Deshacer» por acción completa; encabezados siempre neutros; sin «Borrar todo»; el bote por zonas, más adelante si se observa | Borrador 0.8 (sección 5.1) |
 | Las obras del Taller se guardan en el dispositivo (excepción a «la exploración no se guarda»); al entrar a Pintar se abre la última | Borrador 0.8 (sección 5.2) |
 | «Mis tablas»: diálogo con «Nueva tabla» y miniaturas sin nombre, de la más reciente a la más antigua; abrir, duplicar y eliminar (con confirmación); una tabla en blanco no entra en la galería | Borrador 0.8 (sección 5.2) |
-| Imprimir fabrica un recurso: diálogo con título «Tabla pitagórica de ___» (se recuerda un solo nombre), vista previa, siempre con productos, tamaño carta, 1 por hoja o 4 copias con líneas de corte. Se descarta «Imprimir en blanco» | Borrador 0.8 (sección 5.3) |
+| Imprimir fabrica un recurso: diálogo con título «Tabla pitagórica de ___» (se recuerda un solo nombre), vista previa, siempre con productos, tamaño carta, de 1 a 4 copias de un cuarto de hoja con líneas de corte (sin tabla grande). Se descarta «Imprimir en blanco» | Borrador 0.8; copias, revisión de la 0.8.1 (sección 5.3) |
 | Iconos: los convencionales para cada propósito, en el estilo de línea de la app | Borrador 0.8 |
 | Pintar: interruptor «Espejo» (simetría izquierda-derecha entre las columnas 5 y 6, en los dos sentidos); activo, botón relleno y eje discontinuo en la tabla; apagado al abrir la app | 0.8 (sección 5.1) |
-| Plan del Taller: 0.8 Pintar y Mis tablas, 0.8.1 Imprimir 1 por hoja, 0.8.2 Imprimir 4 por hoja | Borrador 0.8 |
+| Plan del Taller: 0.8 Pintar y Mis tablas, 0.8.1 Imprimir (de 1 a 4 copias por hoja; absorbe la antigua 0.8.2) | Borrador 0.8; revisión de la 0.8.1 |
+| Panel de Pintar: paleta, goma y espejo arriba; debajo, ↶ ▦ 🖨 solo con iconos, centrados | Revisión de la 0.8.1 (sección 5.3) |
 | Rutas con almohadilla (`#sum/7x6`): modalidad y operación en la dirección; «atrás» vuelve a la modalidad anterior; mover las guías no crea entradas en el historial. **Diseño acordado e implementación aplazada** hasta que la prueba en familia o un caso real de compartir lo pida | 0.6, tras probarla (sección 2.4) |
 
 ### Propuestas (a la espera de confirmación)
@@ -527,6 +535,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.8.1, revisión tras probarla:** de 1 a 4 copias de un cuarto de hoja con líneas de corte, y se quita la tabla grande (la 0.8.2 queda absorbida); vista previa a todo el ancho y «Imprimir» fijo al pie; panel de Pintar con tres iconos sin texto debajo de la paleta; paneles centrados en vertical; los diálogos ya no pasan del borde inferior en pantallas bajas.
 - **0.8.1, Imprimir:** botón en el panel de Pintar («Deshacer» pasa a ser solo la flecha); diálogo con nombre opcional, vista previa a escala de la hoja real y nota sobre «Gráficos de fondo»; hoja carta con el título y la tabla centrados, siempre en claro y con los colores forzados; el nombre se recuerda al imprimir.
 - **0.8, espejo:** interruptor «Espejo» debajo de la goma; refleja lo pintado entre las columnas 5 y 6, en los dos sentidos; activo, el botón se rellena y la tabla muestra el eje discontinuo; empieza apagado y no se guarda.
 - **0.8, ajustes tras probarla en el teléfono:** colores en dos filas de cuatro con la goma al lado (sin desplazamiento horizontal); paneles de todas las modalidades pegados al borde inferior; morado distinto del azul; la franja queda vacía en Pintar; la goma, redonda, cierra la primera fila de colores; Duplicar y Eliminar juntos arriba a la derecha, sin fondo; Eliminar confirma en el mismo lugar, sin segundo diálogo.
