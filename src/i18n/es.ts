@@ -30,6 +30,7 @@ export const es = {
   modeCover: 'Tapar',
   modeCoverHint: 'Pensar el resultado antes de verlo',
   reveal: 'Revelar',
+  randomQuestion: 'Otra al azar',
   coverEmpty: 'Tocar una casilla y pensar su resultado',
   coverNext: 'Mover una guía para otra pregunta',
   modeSwap: 'Intercambiar',

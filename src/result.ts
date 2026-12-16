@@ -15,6 +15,8 @@ export function resultText(state: State, t: Strings): string {
 export function renderResult(el: HTMLElement, state: State, t: Strings): void {
   const text = resultText(state, t);
   el.dataset.state = summarize(state).kind;
+  // While the guides jump to a random question, only the final one is announced.
+  el.setAttribute('aria-busy', String(state.rolling));
   // Only touch the live region when the message really changes.
   if (el.textContent !== text) el.textContent = text;
 }

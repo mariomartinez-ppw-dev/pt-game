@@ -27,6 +27,8 @@ export type SumShape = 'numbers' | 'squares';
  * not saved; switching tabs keeps the sum where it is.
  * `revealed` is for 'cover' mode, where the crossing's product stays hidden
  * until revealed. Moving a guide asks a new question, hidden again.
+ * `rolling` is for 'cover' mode while the guides jump to a random question.
+ * Any guide move that is not part of the roll stops it: the child takes over.
  */
 export interface State {
   mode: Mode;
@@ -35,6 +37,7 @@ export interface State {
   sum: number | null;
   sumShape: SumShape;
   revealed: boolean;
+  rolling: boolean;
 }
 
 export const initialState: State = {
@@ -44,6 +47,7 @@ export const initialState: State = {
   sum: null,
   sumShape: 'numbers',
   revealed: false,
+  rolling: false,
 };
 
 type Listener = (state: State) => void;
@@ -83,7 +87,12 @@ export function applyPatch(state: State, patch: Partial<State>): State {
   if (guidesMoved && patch.revealed === undefined) revealed = false;
   if (mode !== 'cover' || !row || !col) revealed = false;
   const sumShape = mode === 'sum' ? (patch.sumShape ?? state.sumShape) : 'numbers';
-  return { mode, row, col, sum, sumShape, revealed };
+  let rolling = patch.rolling ?? state.rolling;
+  const guidesTouched = patch.row !== undefined || patch.col !== undefined;
+  if (guidesTouched && patch.rolling === undefined) rolling = false;
+  if (mode !== 'cover' || !row || !col) rolling = false;
+  if (rolling) revealed = false;
+  return { mode, row, col, sum, sumShape, revealed, rolling };
 }
 
 export function createStore(initial: State = initialState): Store {
@@ -99,7 +108,8 @@ export function createStore(initial: State = initialState): Store {
         next.col === state.col &&
         next.sum === state.sum &&
         next.sumShape === state.sumShape &&
-        next.revealed === state.revealed
+        next.revealed === state.revealed &&
+        next.rolling === state.rolling
       ) return;
       state = next;
       listeners.forEach((listener) => listener(state));
@@ -118,6 +128,7 @@ export const setMode = (mode: Mode): Partial<State> => ({
   sum: null,
   sumShape: 'numbers',
   revealed: false,
+  rolling: false,
 });
 /** 'sum' mode: switches tab; the sum keeps its step. */
 export const setSumShape = (sumShape: SumShape): Partial<State> => ({ sumShape });

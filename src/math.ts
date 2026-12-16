@@ -21,6 +21,25 @@ export function repeatedSum(groups: number, size: number): { terms: number[]; to
   return { terms, totals };
 }
 
+export interface Cell {
+  row: number;
+  col: number;
+}
+
+/**
+ * A cell of the table picked at random, never one of `avoid`.
+ * `random` returns a number in [0, 1), like Math.random, so tests can fix it.
+ */
+export function randomCell(avoid: Cell[], random: () => number = Math.random): Cell {
+  const free: Cell[] = [];
+  for (const row of factors()) {
+    for (const col of factors()) {
+      if (!avoid.some((cell) => cell.row === row && cell.col === col)) free.push({ row, col });
+    }
+  }
+  return free[Math.min(free.length - 1, Math.floor(random() * free.length))];
+}
+
 /** Factors shown on each axis: 1..TABLE_SIZE. */
 export function factors(): number[] {
   return Array.from({ length: TABLE_SIZE }, (_, i) => i + 1);

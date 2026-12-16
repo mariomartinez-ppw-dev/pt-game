@@ -31,6 +31,7 @@ export const en: Strings = {
   modeCover: 'Cover',
   modeCoverHint: 'Think of the result before seeing it',
   reveal: 'Reveal',
+  randomQuestion: 'Another at random',
   coverEmpty: 'Tap a cell and think of its result',
   coverNext: 'Move a guide for another question',
   modeSwap: 'Swap',

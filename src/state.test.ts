@@ -24,7 +24,7 @@ const at = (
   col: number,
   sum: number | null = null,
   mode: State['mode'] = sum === null ? 'table' : 'sum',
-): State => ({ mode, row, col, sum, sumShape: 'numbers', revealed: false });
+): State => ({ mode, row, col, sum, sumShape: 'numbers', revealed: false, rolling: false });
 
 describe('store', () => {
   it('starts in the plain table: guides parked, sum closed', () => {
@@ -385,6 +385,29 @@ describe('cover mode', () => {
     expect(cellView(store.get(), 7, 8)).toMatchObject({ text: '56', hidden: false });
     store.set(setMode('sum'));
     expect(cellView(store.get(), 7, 8).hidden).toBe(false);
+  });
+
+  it('a roll keeps the crossing covered and stops when the child moves a guide', () => {
+    const store = coverOn(7, 8);
+    store.set(reveal());
+    store.set({ row: 3, col: 4, rolling: true });
+    expect(store.get()).toMatchObject({ rolling: true, revealed: false });
+    expect(cellView(store.get(), 3, 4).hidden).toBe(true);
+    store.set({ col: 5 });
+    expect(store.get().rolling).toBe(false);
+    expect(cellView(store.get(), 3, 5).hidden).toBe(true);
+  });
+
+  it('a roll stops when leaving or choosing the mode, and only exists in cover mode', () => {
+    const store = coverOn(7, 8);
+    store.set({ row: 3, col: 4, rolling: true });
+    store.set(setMode('cover'));
+    expect(store.get().rolling).toBe(false);
+    store.set({ row: 2, col: 2, rolling: true });
+    store.set(setMode('table'));
+    expect(store.get()).toEqual(at(2, 2));
+    store.set({ row: 5, col: 5, rolling: true });
+    expect(store.get().rolling).toBe(false);
   });
 
   it('choosing the mode again covers the crossing again; leaving shows the table', () => {

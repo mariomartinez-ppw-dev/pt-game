@@ -167,6 +167,16 @@ El instrumento digitaliza el método real del niño: apoyar una regla sobre una 
 
 Solo se tapa **el cruce de las guías**: la casilla muestra «?», la franja «7 × 8 = ?» y el lector de pantalla «7 grupos de 8: tapado». Todas las demás casillas siguen visibles como pistas (7 × 7 = 49, entonces 7 × 8 es 7 más). Debajo de la tabla aparece «Revelar». *(Ajuste 0.7.1, por la observación 3 de §1.1):* al revelar, en el lugar del botón aparece la operación con su resultado («7 × 8 = 56», del tamaño de la suma y con un fundido breve), y debajo, más pequeña, la indicación «Mover una guía para otra pregunta». Se descartó reemplazar la indicación: sin ella, el niño no sabe cómo seguir. *(También en 0.7.1):* a veces el niño deja el dedo apoyado sobre «Revelar» mientras piensa. En una pantalla táctil, eso es una pulsación larga: el navegador seleccionaba el texto y, al levantar el dedo, no revelaba. Ahora ningún botón selecciona su texto, y en «Revelar», «−» y «+» (Suma) una pulsación larga que termina sobre el botón también cuenta como toque. Mantener apretado «+» no repite la suma: un paso por cada vez que se levanta el dedo. Mover una guía plantea una pregunta nueva, otra vez tapada. No se recuerda qué casillas se revelaron. El panel no tiene «Cerrar». El reflejo (8 × 7) queda visible a propósito.
 
+**Otra al azar** *(acordado, 0.7.2)*. Junto a «Revelar» hay un segundo botón, «Otra al azar». Al tocarlo, las asas se deslizan de forma irregular por la tabla, cada vez más despacio, durante alrededor de un segundo y medio (seis movimientos), y se detienen en una pregunta nueva, tapada, que nunca es la anterior. Es la pregunta que el niño no eligió: obliga a recordar o deducir, con las vecinas como pista.
+
+- *Ajuste tras probarla (0.7.2):* los saltos bruscos se veían caóticos, así que cada movimiento es un deslizamiento breve (unos 140 ms) de casilla a casilla. Mientras se deslizan, el marco, el «?» y los encabezados activos esperan; aparecen con un fundido cuando las asas se detienen.
+- Cada movimiento es una posición real de las guías, así que el cruce siempre está tapado.
+- *Ajuste tras probarla (0.7.2):* «Revelar» se veía pequeño junto a «Otra al azar». Ahora «Revelar» (lleno) ocupa todo el ancho libre y «Otra al azar» (con borde) solo el de su texto: el tamaño marca qué toca hacer. El orden sigue el ciclo: primero revelar, después otra pregunta. Al revelar, «Otra al azar» queda sola y centrada. «Revelar» se ve, pero no se puede usar hasta que las asas se detienen. La franja solo anuncia la pregunta final.
+- **No hay partida:** sin puntaje, sin rondas, sin final. Tocarlo otra vez sortea otra pregunta. Si el niño toca una casilla o mueve una guía mientras saltan, los saltos se detienen y vale su elección. Cambiar de modalidad los cancela.
+- Responde solo a un toque, sin sonido ni vibración. Con movimiento reducido, las asas van directo a la pregunta.
+- *Descartado (0.7.2):* puntaje, número de rondas y escribir la respuesta. Chocan con «sin gamificación», convierten el error en algo malo y cambian el ciclo de anticipar y comprobar por uno de acertar. Se reconsidera solo si la prueba real lo pide.
+- *Descartado (0.7.2):* que con la regla fija en una fila solo salte la columna. Después de la primera pregunta las dos guías siempre están puestas, así que la fila quedaría fija para siempre.
+
 **Regla de ocultación.** Hasta revelar la casilla, el producto permanece oculto en la casilla, la franja, las etiquetas accesibles y las explicaciones. Se garantiza en un único lugar (`cellView`, sección 7).
 
 Descartado por ahora: tapar toda la tabla y que el adulto elija qué casillas tapar. *Descartado (0.7):* sumar con el total tapado, combinando Tapar y Suma. Suma muestra cómo se construye el resultado y Tapar pide anticiparlo: mezclarlas en una misma tarjeta confunde las dos preguntas.
@@ -305,6 +315,7 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.6 | **Reorganización.** Menú en tres secciones (el Taller, visible con «Próximamente»). «Intercambiar» sale de la tarjeta de Suma y pasa a Curiosidades como modalidad propia (sección 4.1) | Entregada |
 | 0.7 | **Suma con pestañas Números y Cuadrados** (el rectángulo sobre la tabla, sección 3.4) | Entregada |
 | 0.7.1 | Tapar: al revelar, la operación con su resultado aparece donde estaba «Revelar»; pulsación larga en los botones (sección 3.3) | Entregada |
+| 0.7.2 | Tapar: «Otra al azar», con las asas deslizándose de forma irregular hasta una pregunta tapada (sección 3.3) | Entregada |
 | 0.8 | **Taller: Pintar e Imprimir** (sección 5) | Propuesta |
 | 0.9 | Prueba en familia con las actividades de la sección 6.1 y ajustes según lo observado | Propuesta |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
@@ -429,9 +440,11 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Posición vertical del tablero en pantallas altas (arriba, centrado o abajo, al alcance del pulgar) | 2.1 |
 | ¿Se guarda el dibujo del Taller? ¿Selector libre de color? ¿Título en la hoja impresa? | 5.3 |
 | Cuándo implementar las rutas (diseño ya acordado) | 2.4 |
+| ¿«Otra al azar» se queda en Tapar o pasa a una sección propia de juegos? Se decide tras observarlo y si aparecen otros juegos | 3.3 |
 
 ### Historial
 
+- **0.7.2, Tapar:** «Otra al azar»: las asas se deslizan de forma irregular y frenan en una pregunta tapada; sin puntaje ni rondas; se puede dejar en cualquier momento.
 - **0.7.1, Tapar:** el resultado revelado aparece donde estaba «Revelar», con la indicación debajo (observación 3); una pulsación larga sobre «Revelar», «−» o «+» cuenta como toque, y los botones no seleccionan su texto.
 - **0.7, revisión de Suma:** Suma se queda con dos pestañas; Saltos se descarta (Cuadrados ya lo explica, y la recta no cabe en la tabla); «Contar de n en n» queda resuelta por la pestaña Números; se descarta sumar con el total tapado.
 - **0.7, píldora arrastrable:** convención para toda píldora: se desliza y se arrastra con el dedo hasta la opción más cercana, con toque y flechas como alternativas.

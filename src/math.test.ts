@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TABLE_SIZE, factors, product, repeatedSum } from './math';
+import { TABLE_SIZE, factors, product, randomCell, repeatedSum } from './math';
 
 describe('product', () => {
   it('matches the multiplication table for all 100 cells', () => {
@@ -49,5 +49,21 @@ describe('repeatedSum', () => {
   it('gives the running totals of the column', () => {
     expect(repeatedSum(4, 6).totals).toEqual([6, 12, 18, 24]);
     expect(repeatedSum(0, 6)).toEqual({ terms: [], totals: [] });
+  });
+});
+
+describe('randomCell', () => {
+  it('reaches the first and the last cell of the table', () => {
+    expect(randomCell([], () => 0)).toEqual({ row: 1, col: 1 });
+    expect(randomCell([], () => 0.999999)).toEqual({ row: TABLE_SIZE, col: TABLE_SIZE });
+  });
+
+  it('never picks a cell to avoid', () => {
+    const avoid = [{ row: 1, col: 1 }, { row: 7, col: 8 }];
+    for (let i = 0; i < 98; i++) {
+      const cell = randomCell(avoid, () => i / 98);
+      expect(avoid).not.toContainEqual(cell);
+    }
+    expect(randomCell(avoid, () => 0)).toEqual({ row: 1, col: 2 });
   });
 });

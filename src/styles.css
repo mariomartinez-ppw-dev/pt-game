@@ -226,6 +226,11 @@ body {
   border-radius: 0.12em;
 }
 
+/* While the guides glide to a random question, the "?" waits for them. */
+.board[data-rolling] .cell[data-hidden] {
+  color: transparent;
+}
+
 /* "100" is the only three-digit product: unscaled, it fits inside the frame. */
 .cell[data-row='10'][data-col='10'][data-selected] {
   font-size: 1em;
@@ -521,6 +526,43 @@ button:focus-visible {
   font-size: 1.3rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+}
+
+/*
+ * "Reveal" takes all the free width: it is the step the child is on.
+ * "Another at random" keeps its own width; alone, it sits in the middle.
+ * Reveal comes first, like the cycle: reveal, then another question.
+ */
+.cover-actions {
+  align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.cover-actions .cover-reveal {
+  flex: 1 1 8rem;
+}
+
+/*
+ * The large result line already brings its own space above the hint; the
+ * button does not, so it gets a little more: the hint sits in the middle.
+ */
+.cover-text:not([hidden]) + .cover-actions {
+  margin-top: 0.3rem;
+}
+
+/* Secondary to "Reveal": outlined, the same height. */
+.cover-random {
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 0.1rem solid var(--accent);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 650;
 }
 
 .cover-text {

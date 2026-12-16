@@ -1,7 +1,7 @@
 import type { Strings } from './i18n';
 import { TABLE_SIZE, factors } from './math';
 import { cellView, type State } from './state';
-import { fadeIn } from './motion';
+import { fadeIn, glideFrom } from './motion';
 
 /**
  * CSS grid layout of the board (1-based grid lines):
@@ -100,8 +100,14 @@ export function createBoard(el: HTMLElement): Board {
   focusable.tabIndex = 0;
 
   let lastStrings: Strings | null = null;
+  let last = { row: 0, col: 0, rolling: false };
 
   function update(state: State, t: Strings): void {
+    // During a random roll (and on its last jump) the guides glide instead of
+    // jumping, and the crossing's frame and "?" wait until they come to rest.
+    const gliding = state.rolling || last.rolling;
+    const stopped = last.rolling && !state.rolling;
+    const area = gliding ? dataArea() : null;
     if (t !== lastStrings) {
       el.setAttribute('aria-label', t.boardLabel);
       corner.setAttribute('aria-label', t.cornerLabel);
@@ -114,7 +120,8 @@ export function createBoard(el: HTMLElement): Board {
         if (cell.textContent !== view.text) cell.textContent = view.text;
         const label = view.hidden ? t.cellHidden(row, col) : t.cellLabel(row, col, view.text);
         if (cell.getAttribute('aria-label') !== label) cell.setAttribute('aria-label', label);
-        cell.toggleAttribute('data-selected', view.selected);
+        cell.toggleAttribute('data-selected', view.selected && !state.rolling);
+        if (stopped && view.selected) fadeIn(cell);
         cell.toggleAttribute('data-hidden', view.hidden);
         cell.toggleAttribute('data-visited', view.visited);
         // Back from a square to its number: the number fades in.
@@ -125,11 +132,12 @@ export function createBoard(el: HTMLElement): Board {
         cell.toggleAttribute('data-reflection', view.reflection);
         cell.setAttribute('aria-selected', String(view.selected));
       }
-      rowHeaders[row].toggleAttribute('data-active', state.row === row);
+      rowHeaders[row].toggleAttribute('data-active', state.row === row && !state.rolling);
     }
     for (const col of factors()) {
-      colHeaders[col].toggleAttribute('data-active', state.col === col);
+      colHeaders[col].toggleAttribute('data-active', state.col === col && !state.rolling);
     }
+    el.toggleAttribute('data-rolling', state.rolling);
 
     rowBand.hidden = state.row === 0;
     colBand.hidden = state.col === 0;
@@ -139,6 +147,16 @@ export function createBoard(el: HTMLElement): Board {
     place(colHandle, 1, state.col + LINE_OFFSET);
     rowHandle.toggleAttribute('data-parked', state.row === 0);
     colHandle.toggleAttribute('data-parked', state.col === 0);
+
+    if (area && last.row && last.col) {
+      const dy = (last.row - state.row) * area.cellHeight;
+      const dx = (last.col - state.col) * area.cellWidth;
+      glideFrom(rowBand, 0, dy);
+      glideFrom(rowHandle, 0, dy);
+      glideFrom(colBand, dx, 0);
+      glideFrom(colHandle, dx, 0);
+    }
+    last = { row: state.row, col: state.col, rolling: state.rolling };
 
     // Roving tabindex: Tab enters the grid at the current crossing.
     const next = cells[state.row || 1][state.col || 1];
