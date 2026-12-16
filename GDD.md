@@ -1,6 +1,6 @@
 # Tabla pitagórica · Laboratorio de multiplicación
 
-Documento de diseño (GDD) · Borrador 0.8.2 · 16 de diciembre de 2026 · Nombre provisional  
+Documento de diseño (GDD) · Borrador 0.8.3 · 16 de diciembre de 2026 · Nombre provisional  
 PWA para teléfonos y tabletas · Español e inglés · Tema claro y oscuro · Uso individual o acompañado
 
 > **Cómo leer este documento.** Es un documento vivo. Las decisiones tienen tres estados: **acordada** (confirmada), **propuesta** (recomendada, a la espera de confirmación) y **pendiente** (abierta). Cada estado se indica en el lugar donde aplica y se resume en la sección 9. La evidencia de uso real (sección 1.1) tiene prioridad sobre las suposiciones del resto del documento.
@@ -254,10 +254,31 @@ Se conservan algunas series y se atenúan las demás para ver relaciones entre t
 
 **Caso de prueba.** Conservar las columnas 2, 4 y 8. En la fila 7 se lee 14, 28 y 56: cada columna es el doble de la anterior. Preguntar: «Si ya sabes que siete grupos de cuatro dan 28, ¿cómo puedes averiguar cuánto dan siete grupos de ocho?».
 
-### 4.5 Otras curiosidades posibles
+### 4.5 Curiosidades candidatas: patrones de la tabla *(propuesta, 0.8.3)*
 
-- **Diagonal y cuadrados perfectos.** Separar «factores iguales» de «producto cuadrado perfecto». El 16 de 2 × 8 es cuadrado perfecto y está fuera de la diagonal.
-- **Última cifra, frecuencia y magnitud.** Solo si ayudan a plantear preguntas comprensibles para niños.
+Son patrones que se pueden descubrir en la tabla. **Ninguno es todavía una modalidad.** Primero se prueban **pintando en el Taller**, con la guía del adulto (actividades de la sección 6.1). Solo los que despierten preguntas, y necesiten algo que el pincel no hace, pasan a ser una curiosidad del menú (ver «De la curiosidad al pincel», sección 6).
+
+| Patrón | Qué se descubre | ¿Con el pincel? |
+|---|---|---|
+| **La tabla es un espejo** | Ver la explicación debajo de esta tabla | Sí: pintar una casilla y buscar a su gemela del otro lado de la diagonal |
+| **La tabla del 9** | 9, 18, 27, 36, 45…: las decenas suben de una en una, las unidades bajan de una en una y las dos cifras siempre suman 9 | En parte: se pinta la fila del 9 con un toque, pero el patrón está en las cifras y hay que leerlas |
+| **Las tablas del 5 y del 10** | La del 5 termina en 5, 0, 5, 0…; la del 10, siempre en 0. Al pintar todos los resultados que terminan en 0 o en 5 se ve una cuadrícula: las filas y columnas del 5 y del 10 | Sí |
+| **Ciclos de la última cifra** | La del 4 termina en 4, 8, 2, 6, 0 y vuelve a empezar; la del 6 hace el mismo ciclo al revés (6, 2, 8, 4, 0) | En parte: un color por cada última cifra; es largo, quizá solo en una fila |
+| **Pares e impares** | Un producto es impar solo si sus dos factores lo son. Al pintar los impares quedan 25 casillas sueltas, como un tablero salteado (filas y columnas impares) | Sí, y se ve muy bien. *(Reemplaza a «Pares e impares» como Múltiplos de 2, sección 4.3: aquí lo interesante son los impares.)* |
+| **Vecinos del cuadrado** | 5 × 5 = 25 y su vecina en diagonal, 4 × 6 = 24; 6 × 6 = 36 y 5 × 7 = 35. Siempre uno menos | Sí: pintar la diagonal de un color y las casillas pegadas a ella en diagonal, de otro |
+| **Saltos entre cuadrados** | 1, 4, 9, 16, 25…: de uno a otro se suma 3, 5, 7, 9 (los impares, en orden) | No: es leer la diagonal y restar |
+| **Números que no están** | El 11, el 13 o el 17 no aparecen nunca; el 7 solo en el borde (1 × 7 y 7 × 1). Otros, como el 24, aparecen cuatro veces | No: es buscar. Pintar todos los 24 sí sirve (es Mismo resultado, sección 4.2) |
+| **Diagonal y cuadrados perfectos** | Separar «factores iguales» de «producto cuadrado perfecto»: el 16 de 2 × 8 es cuadrado perfecto y está fuera de la diagonal | Sí: pintar todos los 16 y los 36 |
+| **Mismo resultado** y **Múltiplos** (secciones 4.2 y 4.3) | Ya previstas como curiosidades | Sí: pintar todos los 24, o todos los múltiplos de 3. Son largas a mano: buenas candidatas a modalidad |
+
+**La tabla es un espejo.** La diagonal va de la esquina de arriba a la izquierda a la de abajo a la derecha: 1, 4, 9, 16… 100 (los factores iguales). Cada casilla tiene una **gemela** al otro lado, a la misma distancia de la diagonal: 3 × 8 (fila 3, columna 8) y 8 × 3 (fila 8, columna 3), las dos con 24. Si se imprime la tabla y se dobla la hoja por la diagonal, cada número cae sobre su igual. Es la conmutatividad de Intercambiar vista de un solo golpe, para toda la tabla a la vez.
+
+- *Con el pincel hoy:* pintar 3 × 8 y pedir que busque «otro 24 del otro lado de la diagonal». Repetir con otro color. Al final, la tabla pintada es simétrica respecto a la diagonal.
+- *Con papel:* imprimir la tabla (sección 5.3), doblarla por la diagonal y mirar a contraluz.
+- *Más adelante, si interesa:* un espejo **diagonal** en Pintar, además del espejo izquierda-derecha (sección 5.1). Al pintar una casilla se pinta su gemela, y el niño ve que los números de las dos coinciden.
+- *Nota:* en el borrador 0.5 se descartó una curiosidad «Espejo», porque Mismo resultado ya incluye el reflejo (sección 4.2). Este espejo es distinto: no busca un resultado, sino que muestra la forma de toda la tabla. Se reconsidera por eso.
+
+**Última cifra, frecuencia y magnitud**, como curiosidades generales: solo si ayudan a plantear preguntas comprensibles para niños.
 
 ## 5. Taller: pintar e imprimir
 
@@ -369,6 +390,7 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
 |---|---|---|---|
 | Fichas inspiradas en Montessori | Retirar productos y reconstruir la tabla | Por decidir | Si reconoce posiciones equivalentes |
 | Preparar actividad | Aplicar con un toque la configuración de una actividad de la sección 6.1 | Por decidir | Si el adulto la usa |
+| De la curiosidad al pincel | La curiosidad muestra el patrón ya marcado, con su pregunta. Después, el niño lo **reproduce pintando** en el Taller, sin que se lo marquen. Por ejemplo, un botón «Pintarlo yo» que abre una tabla nueva en Pintar | Curiosidades → Taller | Si después de ver un patrón quiere reproducirlo, o si prefiere descubrirlo pintando desde el principio |
 
 Resueltas: **Contar de n en n** (mostrar los valores intermedios del recorrido) ya está en la pestaña Números de Suma (sección 3.2): cada «+» marca en la fila el siguiente subtotal (3, 6, 9, 12). La Tabla sigue sin mostrarlos (sección 3.1), así que Suma es el puente entre contar casillas y sumar. Falta observar si el niño la usa así.
 
@@ -388,6 +410,31 @@ Descartadas: **Saltos** (recta numérica, sección 3.5) y **Seguimiento con dos 
 | Curiosidades | Comparar 1, 9 y 10 | ¿Qué le quitarías a la tabla del 10 para obtener la del 9? | Compensación |
 | Curiosidades | Múltiplos de 6 | ¿Por qué se marca 2 × 3? | Un producto puede ser múltiplo de 6 aunque ninguno de sus factores lo sea |
 | Taller | Pintar la tabla del 5 | ¿Qué dibujo forma? ¿Y la del 9? | Regularidades vistas por uno mismo |
+| Taller | Pintar 3 × 8 | ¿Dónde hay otro 24 del otro lado de la diagonal? ¿Y para 2 × 7? | La tabla es un espejo |
+| Taller | Pintar todos los resultados impares | ¿Qué dibujo queda? ¿Qué tienen en común sus filas y columnas? | Impar × impar = impar |
+| Taller | Pintar los que terminan en 0 o en 5 | ¿En qué filas y columnas están? | Tablas del 5 y del 10 |
+| Taller | Pintar la diagonal y sus vecinas en diagonal | Compara 25 y 24, 36 y 35. ¿Pasa siempre? | Vecinos del cuadrado |
+| Entender | Tabla con la fila del 9 | Mira las decenas y las unidades. ¿Qué pasa? | La tabla del 9 |
+
+*Cómo guiar (0.8.3):* el adulto plantea la pregunta y deja que el niño pinte. No le dice el patrón: si no lo ve, pregunta otra cosa («¿Y en la fila de abajo?») o lo deja para otro día. Se pinta en una **tabla nueva** (Mis tablas → Nueva tabla), así el dibujo queda guardado y se puede imprimir.
+
+### 6.2 Guía de observación para la prueba en familia *(propuesta, 0.8.3)*
+
+Una sesión corta, sin obligación de hacerlo todo. El niño decide cuándo parar. Se anota lo que hace, no si acierta.
+
+| Orden | Actividad | Qué anotar |
+|---|---|---|
+| 1 | **Tabla:** pedirle 7 × 6 y después 6 × 7 | Qué estrategia usa cada vez (contar, encabezados, de memoria). Si comenta que dan lo mismo |
+| 2 | **Suma:** 3 × 8, que construya la suma con «+» | Si anticipa el siguiente subtotal antes de tocar. Si la relaciona con contar casillas |
+| 3 | **Tapar:** 7 × 8, y después «Otra al azar» | Si usa las casillas vecinas como pista. Si juega varias seguidas o revela enseguida. Si pide llevar la cuenta |
+| 4 | **Intercambiar:** 3 × 8 | Si pregunta «¿por qué da lo mismo?». Si entiende que las dos sumas terminan en la misma casilla |
+| 5 | **Taller:** una o dos actividades de pintar de la sección 6.1 (el espejo y los impares primero) | Qué patrón le interesa. Si quiere repetirlo con otros números. Si quiere imprimirlo |
+
+Después de la sesión, las respuestas se pasan a la sección 1.1 como una observación nueva. Deciden:
+- si Intercambiar pasa a Entender (si lo usa como estrategia para obtener un resultado);
+- si «Otra al azar» se queda en Tapar;
+- qué patrones de la sección 4.5 se convierten en curiosidades;
+- si hace falta «De la curiosidad al pincel».
 
 ## 7. Implementación incremental
 
@@ -407,7 +454,8 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.8 | **Taller: Pintar y Mis tablas.** Paleta de 8 colores y goma, esquina que pinta todo, Deshacer, Espejo, galería con miniaturas, duplicar y eliminar; los dibujos se guardan en el dispositivo (secciones 5.1 y 5.2) | Entregada |
 | 0.8.1 | Imprimir: diálogo de preparación con título «Tabla pitagórica de ___», de 1 a 4 copias de un cuarto de hoja carta con líneas de corte, y vista previa (sección 5.3; absorbe la antigua 0.8.2) | Entregada |
 | 0.8.2 | Respuestas del padre (observación 4) en el GDD; Intercambiar alineado con la Suma por la fila: los dos recorridos llegan al mismo cruce (sección 4.1) | En prueba |
-| 0.9 | Prueba en familia con las actividades de la sección 6.1 y ajustes según lo observado | Propuesta |
+| 0.8.3 | Solo documento: patrones candidatos a curiosidades (sección 4.5), actividades de pintar (sección 6.1) y guía de observación (sección 6.2) | En revisión |
+| 0.9 | Prueba en familia con la guía de la sección 6.2 y ajustes según lo observado | Propuesta |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
 *Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
@@ -528,10 +576,15 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 | Propuesta | Sección |
 |---|---|
+| Los patrones candidatos (espejo, tabla del 9, del 5 y del 10, ciclos de la última cifra, impares, vecinos del cuadrado, saltos entre cuadrados, números que no están) se prueban primero pintando, guiados por el adulto. Pasan a ser modalidad solo si despiertan preguntas y el pincel no alcanza | 4.5, 6.1 |
+| Reconsiderar el espejo, ahora como forma de toda la tabla (la diagonal), no como resultado; quizá como espejo diagonal en Pintar | 4.5 |
+| «De la curiosidad al pincel»: ver el patrón y después reproducirlo pintando | 6 |
+| Intercambiar pasa a Entender si el niño lo usa como estrategia para obtener un resultado (8 × 3 a partir de 3 × 8) | 1, 4.1 |
+| Guía de observación para la prueba en familia | 6.2 |
 | Fuera del Taller, la tabla no lleva color decorativo | 5 |
 | Tabla siempre completa en pantalla, sin zoom, en la primera versión | 2.1 |
 | Comparar: Atenuar primero; Contraer después, si hace falta | 4.4 |
-| Quitar «Pares e impares» y dejarlo dentro de Múltiplos de 2 | 4.3 |
+| Quitar «Pares e impares» de Múltiplos de 2; los impares se prueban como patrón propio, pintando (sección 4.5) | 4.3, 4.5 |
 
 ### Pendientes
 
@@ -543,6 +596,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **Borrador 0.8.3, patrones y guía de observación:** nueve patrones candidatos a curiosidades, con lo que se descubre y si se puede hacer con el pincel (sección 4.5). Se explica «la tabla es un espejo» y se reconsidera el espejo descartado en el borrador 0.5. Se agregan actividades de pintar guiadas (sección 6.1), la idea «De la curiosidad al pincel» (sección 6) y la guía de observación para la 0.9 (sección 6.2). Queda abierto si Intercambiar pasa a Entender.
 - **0.8.2, respuestas del padre e Intercambiar:** la escuela lee «7 × 6» como «7 grupos de 6», pero el niño ve la suma recorriendo la fila, así que se confirma; se adapta a distintas estrategias; las casillas le van bien (más espacio sí, scroll no). Intercambiar se alinea con la Suma: la fila y la columna llegan al mismo cruce, sin reflejo, con títulos «… sumado … veces». Imprimir (0.8.1) queda aprobado. Las preguntas al niño en §4.4 y §6.1 dejan el voseo.
 - **0.8.1, revisión tras probarla:** de 1 a 4 copias de un cuarto de hoja con líneas de corte, y se quita la tabla grande (la 0.8.2 queda absorbida); vista previa a todo el ancho y «Imprimir» fijo al pie; panel de Pintar con tres iconos sin texto debajo de la paleta; paneles centrados en vertical; los diálogos ya no pasan del borde inferior en pantallas bajas.
 - **0.8.1, Imprimir:** botón en el panel de Pintar («Deshacer» pasa a ser solo la flecha); diálogo con nombre opcional, vista previa a escala de la hoja real y nota sobre «Gráficos de fondo»; hoja carta con el título y la tabla centrados, siempre en claro y con los colores forzados; el nombre se recuerda al imprimir.
