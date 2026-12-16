@@ -748,8 +748,9 @@ button:focus-visible {
 
 .sheet {
   width: min(100% - 1rem, 24rem);
-  /* Below the top bar, with 1rem free at the bottom: never past the screen. */
-  max-height: calc(100% - max(3.5rem, env(safe-area-inset-top)) - 1rem);
+  /* Below the top bar, near the menu button. A tall one leaves the same room
+     below as above, so it looks centered; a short one (the menu) stays up top. */
+  max-height: calc(100% - max(3.5rem, env(safe-area-inset-top)) - max(3.5rem, env(safe-area-inset-bottom)));
   margin: max(3.5rem, env(safe-area-inset-top)) auto auto;
   /* No top padding: the header brings it, so nothing shows above it while scrolling. */
   padding: 0 0.75rem 0.75rem;
@@ -1284,11 +1285,20 @@ button:focus-visible {
   outline-offset: 0.1rem;
 }
 
-/* The sheet in small, across the dialog's width, with a letter page's proportions. */
+/* The sheet in small, with a letter page's proportions: across the dialog's
+   width, or narrower if that is what it takes for the dialog to fit without
+   scrolling. 22.5rem is everything else in the dialog (header, fields,
+   footer). Only on a very short screen (12rem floor) does the dialog scroll. */
 .print-preview {
-  width: 100%;
+  width: min(
+    100%,
+    max(
+      12rem,
+      (100dvh - max(3.5rem, env(safe-area-inset-top)) - max(3.5rem, env(safe-area-inset-bottom)) - 22.5rem) * 8.5 / 11
+    )
+  );
   aspect-ratio: 8.5 / 11;
-  margin-top: 0.9rem;
+  margin: 0.9rem auto 0;
   container-type: inline-size;
   color-scheme: light;
   background: var(--bg);
