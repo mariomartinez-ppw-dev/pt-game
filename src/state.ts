@@ -157,15 +157,14 @@ export interface CellView {
    */
   square: boolean;
   /**
-   * 'swap' mode: on the walk of `row` groups of `col` (path 'a', down column
-   * col) or of `col` groups of `row` (path 'b', down column row).
+   * 'swap' mode (GDD §4.1): both walks end at the crossing. Path 'a' goes
+   * along the row (row added col times, as in Sum), path 'b' down the column
+   * (col added row times); the crossing is on both ('ab').
    */
   swapPath: SwapPath | null;
-  /** 'swap' mode: the swapped operation's cell (col × row), when it is another cell. */
-  reflection: boolean;
 }
 
-export type SwapPath = 'a' | 'b';
+export type SwapPath = 'a' | 'b' | 'ab';
 
 /** What a covered product shows, everywhere. */
 export const HIDDEN_TEXT = '?';
@@ -190,10 +189,10 @@ export function cellView(state: State, row: number, col: number): CellView {
   const selected = inRow && inCol;
   const hidden = state.mode === 'cover' && selected && !state.revealed;
   const swapping = state.mode === 'swap' && state.row > 0 && state.col > 0;
-  const distinct = state.row !== state.col;
-  let swapPath: SwapPath | null = null;
-  if (swapping && inCol && row >= 1 && row <= state.row) swapPath = 'a';
-  else if (swapping && distinct && col === state.row && row >= 1 && row <= state.col) swapPath = 'b';
+  // With equal factors the swapped sum is the same one: only the row's walk.
+  const onA = swapping && inRow && col >= 1 && col <= state.col;
+  const onB = swapping && state.row !== state.col && inCol && row >= 1 && row <= state.row;
+  const swapPath: SwapPath | null = onA && onB ? 'ab' : onA ? 'a' : onB ? 'b' : null;
   return {
     text: hidden ? HIDDEN_TEXT : String(product(row, col)),
     hidden,
@@ -203,7 +202,6 @@ export function cellView(state: State, row: number, col: number): CellView {
     visited,
     square,
     swapPath,
-    reflection: swapping && distinct && row === state.col && col === state.row,
   };
 }
 
@@ -223,8 +221,10 @@ export function summarize(state: State): Summary {
 }
 
 export interface SumLine {
-  groups: number;
-  size: number;
+  /** The number added each time. */
+  term: number;
+  /** How many times it is added. */
+  times: number;
   terms: number[];
   /** Read from the table through cellView ("0" before any group). */
   total: string;
@@ -262,20 +262,20 @@ export function sumView(state: State): SumView | null {
   };
 }
 
-/** A complete sum of `groups` groups of `size`, its total read from the table. */
-function fullLine(state: State, groups: number, size: number): SumLine {
+/** `term` added `times` times, complete; its total read from the crossing. */
+function fullLine(state: State, term: number, times: number): SumLine {
   return {
-    groups,
-    size,
-    terms: repeatedSum(groups, size).terms,
-    total: cellView(state, groups, size).text,
+    term,
+    times,
+    terms: repeatedSum(times, term).terms,
+    total: cellView(state, state.row, state.col).text,
   };
 }
 
 export interface SwapView {
-  /** row groups of col: path 'a'. */
+  /** row added col times, along the row: path 'a'. */
   a: SumLine;
-  /** col groups of row: path 'b'; null when both factors are equal (same cell). */
+  /** col added row times, down the column: path 'b'; null when both factors are equal. */
   b: SumLine | null;
 }
 

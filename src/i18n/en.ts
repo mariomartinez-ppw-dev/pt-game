@@ -39,7 +39,7 @@ export const en: Strings = {
   modeSwap: 'Swap',
   modeSwapHint: 'What if the order changes?',
   swapEmpty: 'Tap a cell to see it swapped',
-  swapSameCell: 'Swapping the order gives the same cell',
+  swapSameSum: 'Swapping the order gives the same sum',
   modePaint: 'Paint',
   modePaintHint: 'Decorate the table with colors',
   sectionUnderstand: 'Understand the result',

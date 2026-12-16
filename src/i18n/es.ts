@@ -39,7 +39,7 @@ export const es = {
   modeSwap: 'Intercambiar',
   modeSwapHint: '¿Qué pasa si se cambia el orden?',
   swapEmpty: 'Tocar una casilla para ver el intercambio',
-  swapSameCell: 'Al cambiar el orden, es la misma casilla',
+  swapSameSum: 'Al cambiar el orden, es la misma suma',
   modePaint: 'Pintar',
   modePaintHint: 'Decorar la tabla con colores',
   sectionUnderstand: 'Entender el resultado',

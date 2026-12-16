@@ -446,60 +446,75 @@ describe('swap mode', () => {
   }
   /** Cells of the board on each path, as "row×col". */
   function paths(state: State) {
-    const found: Record<'a' | 'b' | 'reflection', string[]> = { a: [], b: [], reflection: [] };
+    const found: Record<'a' | 'b' | 'ab', string[]> = { a: [], b: [], ab: [] };
     for (let r = 1; r <= 10; r++) {
       for (let c = 1; c <= 10; c++) {
         const view = cellView(state, r, c);
         if (view.swapPath) found[view.swapPath].push(`${r}×${c}`);
-        if (view.reflection) found.reflection.push(`${r}×${c}`);
       }
     }
     return found;
   }
 
-  it('shows 4 × 6 as two complete sums, with totals read from the table', () => {
+  it('shows 4 × 6 as 4 added 6 times and 6 added 4 times, totals read from the table', () => {
     expect(swapView(swapOn(4, 6))).toEqual({
-      a: { groups: 4, size: 6, terms: [6, 6, 6, 6], total: '24' },
-      b: { groups: 6, size: 4, terms: [4, 4, 4, 4, 4, 4], total: '24' },
+      a: { term: 4, times: 6, terms: [4, 4, 4, 4, 4, 4], total: '24' },
+      b: { term: 6, times: 4, terms: [6, 6, 6, 6], total: '24' },
     });
   });
 
-  it('walks down column 6 to 4 × 6 and down column 4 to 6 × 4, its reflection', () => {
+  it('walks along row 4 and down column 6: both end at the crossing 4 × 6', () => {
     expect(paths(swapOn(4, 6))).toEqual({
-      a: ['1×6', '2×6', '3×6', '4×6'],
-      b: ['1×4', '2×4', '3×4', '4×4', '5×4', '6×4'],
-      reflection: ['6×4'],
+      a: ['4×1', '4×2', '4×3', '4×4', '4×5'],
+      b: ['1×6', '2×6', '3×6'],
+      ab: ['4×6'],
     });
   });
 
-  it('looks the same for 4 × 6 and 6 × 4, with the paths exchanged', () => {
-    const one = paths(swapOn(4, 6));
-    const other = paths(swapOn(6, 4));
+  it('the row walk is the same as Sum on the same operation', () => {
+    const store = createStore();
+    store.set({ row: 4, col: 6 });
+    store.set(setMode('sum'));
+    while (sumView(store.get())!.canAdd) store.set(addStep(store.get()));
+    const visited: string[] = [];
+    for (let c = 1; c <= 10; c++) if (cellView(store.get(), 4, c).visited) visited.push(`4×${c}`);
+    const swap = paths(swapOn(4, 6));
+    expect([...swap.a, ...swap.ab]).toEqual(visited);
+  });
+
+  it('6 × 4 walks the other row and column, with the sums exchanged', () => {
+    expect(paths(swapOn(6, 4))).toEqual({
+      a: ['6×1', '6×2', '6×3'],
+      b: ['1×4', '2×4', '3×4', '4×4', '5×4'],
+      ab: ['6×4'],
+    });
+    const one = swapView(swapOn(4, 6))!;
+    const other = swapView(swapOn(6, 4))!;
     expect(other.a).toEqual(one.b);
     expect(other.b).toEqual(one.a);
-    expect(other.reflection).toEqual(['4×6']);
   });
 
   it('handles the edges: 1 × 10 and 10 × 1', () => {
     expect(paths(swapOn(1, 10))).toEqual({
-      a: ['1×10'],
-      b: Array.from({ length: 10 }, (_, i) => `${i + 1}×1`),
-      reflection: ['10×1'],
+      a: Array.from({ length: 9 }, (_, i) => `1×${i + 1}`),
+      b: [],
+      ab: ['1×10'],
     });
-    expect(swapView(swapOn(1, 10))).toMatchObject({ a: { total: '10' }, b: { total: '10' } });
+    expect(swapView(swapOn(1, 10))).toMatchObject({ a: { terms: Array(10).fill(1), total: '10' }, b: { terms: [10], total: '10' } });
+    expect(paths(swapOn(10, 1)).b).toHaveLength(9);
   });
 
-  it('with equal factors there is one sum and no other cell', () => {
+  it('with equal factors there is one sum, along the row', () => {
     const state = swapOn(5, 5);
-    expect(swapView(state)).toEqual({ a: { groups: 5, size: 5, terms: [5, 5, 5, 5, 5], total: '25' }, b: null });
-    expect(paths(state)).toEqual({ a: ['1×5', '2×5', '3×5', '4×5', '5×5'], b: [], reflection: [] });
+    expect(swapView(state)).toEqual({ a: { term: 5, times: 5, terms: [5, 5, 5, 5, 5], total: '25' }, b: null });
+    expect(paths(state)).toEqual({ a: ['5×1', '5×2', '5×3', '5×4', '5×5'], b: [], ab: [] });
   });
 
-  it('never invents a factor: with one guide or none there is nothing to show', () => {
+it('never invents a factor: with one guide or none there is nothing to show', () => {
     for (const [row, col] of [[0, 0], [4, 0], [0, 6]]) {
       const state = swapOn(row, col);
       expect(swapView(state)).toBeNull();
-      expect(paths(state)).toEqual({ a: [], b: [], reflection: [] });
+      expect(paths(state)).toEqual({ a: [], b: [], ab: [] });
     }
   });
 
@@ -509,7 +524,7 @@ describe('swap mode', () => {
       store.set({ row: 4, col: 6 });
       store.set(setMode(mode));
       expect(swapView(store.get())).toBeNull();
-      expect(paths(store.get())).toEqual({ a: [], b: [], reflection: [] });
+      expect(paths(store.get())).toEqual({ a: [], b: [], ab: [] });
     }
   });
 
@@ -518,6 +533,6 @@ describe('swap mode', () => {
     store.set({ row: 4, col: 6 });
     store.set(setMode('swap'));
     store.set({ row: 3 });
-    expect(swapView(store.get())).toMatchObject({ a: { terms: [6, 6, 6], total: '18' }, b: { terms: [3, 3, 3, 3, 3, 3], total: '18' } });
+    expect(swapView(store.get())).toMatchObject({ a: { terms: [3, 3, 3, 3, 3, 3], total: '18' }, b: { terms: [6, 6, 6], total: '18' } });
   });
 });

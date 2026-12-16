@@ -11,7 +11,7 @@
   --band: light-dark(rgb(29 78 216 / 0.13), rgb(138 180 255 / 0.17));
   --parked: light-dark(#a8a397, #5b6069);
   --step: light-dark(rgb(29 78 216 / 0.26), rgb(138 180 255 / 0.32));
-  /* Second walk in 'swap' mode (col groups of row): its own mark, a diamond. */
+  /* Second walk in 'swap' mode (down the column): its own mark, a diamond. */
   --accent-b: light-dark(#b45309, #fbbf24);
   --step-b: light-dark(rgb(180 83 9 / 0.2), rgb(251 191 36 / 0.22));
   /* Destructive action (delete a drawing). */
@@ -660,7 +660,7 @@ button:focus-visible {
 /* --- Swap mode (a curiosity) --- */
 
 /* Both walks: a stronger fill and bold numbers, told apart by their mark:
-   a dot for "row groups of col", a diamond for "col groups of row". */
+   a dot along the row (as in Sum), a diamond down the column. */
 .cell[data-path] {
   background: var(--step);
   font-weight: 750;
@@ -671,6 +671,7 @@ button:focus-visible {
 }
 
 .cell[data-path]::before,
+.cell[data-path='ab']::after,
 .swap-mark {
   content: '';
   width: 0.3em;
@@ -679,26 +680,25 @@ button:focus-visible {
   background: var(--accent);
 }
 
-.cell[data-path]::before {
+.cell[data-path]::before,
+.cell[data-path='ab']::after {
   position: absolute;
   top: 12%;
   left: 12%;
 }
 
 .cell[data-path='b']::before,
+.cell[data-path='ab']::after,
 .swap-line[data-path='b'] .swap-mark {
   border-radius: 0;
   transform: rotate(45deg);
   background: var(--accent-b);
 }
 
-/* The swapped operation's cell (6 × 4 for 4 × 6): a dashed frame. */
-.cell[data-reflection] {
-  z-index: 2;
-  font-weight: 800;
-  font-size: 1.1em;
-  outline: 0.12em dashed var(--accent-b);
-  outline-offset: -0.2em;
+/* The crossing ends both walks: the dot and the diamond side by side. */
+.cell[data-path='ab']::after {
+  left: auto;
+  right: 12%;
 }
 
 .swap {

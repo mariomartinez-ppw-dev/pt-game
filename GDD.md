@@ -1,6 +1,6 @@
 # Tabla pitagórica · Laboratorio de multiplicación
 
-Documento de diseño (GDD) · Borrador 0.8 · 15 de diciembre de 2026 · Nombre provisional  
+Documento de diseño (GDD) · Borrador 0.8.2 · 16 de diciembre de 2026 · Nombre provisional  
 PWA para teléfonos y tabletas · Español e inglés · Tema claro y oscuro · Uso individual o acompañado
 
 > **Cómo leer este documento.** Es un documento vivo. Las decisiones tienen tres estados: **acordada** (confirmada), **propuesta** (recomendada, a la espera de confirmación) y **pendiente** (abierta). Cada estado se indica en el lugar donde aplica y se resume en la sección 9. La evidencia de uso real (sección 1.1) tiene prioridad sobre las suposiciones del resto del documento.
@@ -51,18 +51,23 @@ Conclusiones para el diseño:
 
 **Observación 3 · Tapar con el niño (0.7).** Al tocar «Revelar», su mirada se queda donde estaba el botón. Como ahí solo aparecía una indicación («Mover una guía para otra pregunta»), tenía que saltar a la tabla y buscar la casilla. Conclusión: el resultado revelado tiene que aparecer también donde el niño interactuó, aunque parezca redundante con la tabla y la franja.
 
+**Observación 4 · Respuestas del padre (16/12/2026).**
+
+- **Lectura escolar:** en la escuela, «7 × 6» se lee «7 grupos de 6». Así lo dicen las etiquetas de accesibilidad. La suma, en cambio, él la ve tal como está hecha: recorriendo la fila (7 + 7 + … seis veces). Por eso la Suma por la fila queda acordada (§3.2), e Intercambiar se alinea con ella (§4.1).
+- **Estrategias:** se adapta. Con la tabla de papel cuenta casillas; con la app usa otras estrategias. No está atado a un solo método. El instrumento (regla y guía) no cambia, y el método de la observación 1 es una de sus estrategias, no la única.
+- **Tamaño de las casillas:** no tiene problemas. Ganar algo de espacio sería bueno, pero **nunca con scroll**.
+- **Intercambiar:** al adulto le costaba entenderlo. Marcaba columnas mientras la Suma recorría la fila. Se alinea en la 0.8.2.
+
 Pendiente de observar:
 
-- Con 6 × 7, ¿fija la fila 6 y cuenta 7? ¿Reconoce que da lo mismo que 7 × 6?
-- ¿Sabe que los encabezados de arriba también indican la columna? ¿Puede encontrar el resultado sin contar?
-- ¿Cómo lee «7 × 6» su escuela: «7 grupos de 6» o «6 repetido 7 veces»? ¿Y con sumas: «7 + 7 + … (6 veces)» o «6 + 6 + … (7 veces)»? La Suma recorre la fila (§3.2) porque así se recita la tabla.
 - En Tapar, ¿usa las casillas vecinas como pista?
 - Con «Otra al azar» (§3.3): ¿lo usa como juego, varias preguntas seguidas, o como una pregunta suelta? ¿Pide llevar la cuenta? ¿Piensa antes de revelar o revela enseguida? ¿Busca la respuesta en las vecinas o la recuerda? Las respuestas deciden si se queda en Tapar o pasa a una sección propia de juegos.
-- Tamaño de las casillas. En las pruebas del adulto se sentían «un poco pequeñas, pero usables». Tras probar la 0.3 se ajustó: casillas de unos 31 px en un teléfono de 360 px, números de unos 15 px, y suma y resultado de unos 21 px. Falta la prueba con el niño.
+- Si usa Suma como puente entre contar casillas y sumar.
+- Si Intercambiar, ya alineado con la fila, le despierta la pregunta «¿por qué da lo mismo?».
 
 ## 2. El tablero y el menú
 
-La primera versión usa factores del 1 al 10. El tamaño queda como constante para poder probar más adelante 0–10 o 1–12. El primer factor es la fila y el segundo es la columna, que coincide con el orden que usa el niño (sección 1.1). La fila indica cuántos grupos hay y la columna indica cuántos elementos contiene cada grupo. Esta convención se mantiene en las explicaciones, los recorridos y las etiquetas de accesibilidad. *(Pendiente: confirmar que la lectura «grupos de» coincide con la de la escuela.)*
+La primera versión usa factores del 1 al 10. El tamaño queda como constante para poder probar más adelante 0–10 o 1–12. El primer factor es la fila y el segundo es la columna, que coincide con el orden que usa el niño (sección 1.1). La fila indica cuántos grupos hay y la columna indica cuántos elementos contiene cada grupo. Esta convención se mantiene en las explicaciones, los recorridos y las etiquetas de accesibilidad. *(Confirmado en la observación 4: la escuela lee «7 × 6» como «7 grupos de 6». Las sumas, en cambio, recorren la fila y se leen «7 sumado 6 veces», sección 3.2.)*
 
 ### 2.1 Pantalla principal
 
@@ -144,7 +149,7 @@ El instrumento digitaliza el método real del niño: apoyar una regla sobre una 
 
 > Multiplicar nos ayuda a sumar más rápido cuando repetimos la misma cantidad.
 
-*Propuesta (0.6, tras probarla), ya aplicada:* la suma **recorre la fila**, como se recita la tabla. Al elegir Suma con 3 × 4, una tarjeta debajo de la tabla **empieza en cero**, para que el niño construya la suma. Cada toque en **«+»** («Sumar otro 3») suma una vez más el 3 y marca la siguiente casilla de la fila 3, de izquierda a derecha (fondo más intenso, número en negrita y un punto). *(Ajuste 0.6: se quitó el borde discontinuo de la última casilla, porque en la fila la última sumada es siempre la de más a la derecha.)*. Las guías no se mueven. Sin operación elegida se lee «Tocar una casilla para verla como suma».
+*Acordado (0.6, confirmado en la 0.8.2 por la observación 4):* la suma **recorre la fila**, como se recita la tabla. Al elegir Suma con 3 × 4, una tarjeta debajo de la tabla **empieza en cero**, para que el niño construya la suma. Cada toque en **«+»** («Sumar otro 3») suma una vez más el 3 y marca la siguiente casilla de la fila 3, de izquierda a derecha (fondo más intenso, número en negrita y un punto). *(Ajuste 0.6: se quitó el borde discontinuo de la última casilla, porque en la fila la última sumada es siempre la de más a la derecha.)*. Las guías no se mueven. Sin operación elegida se lee «Tocar una casilla para verla como suma».
 
 | Paso | Suma construida | Total | Casilla |
 |---|---|---:|---|
@@ -158,7 +163,7 @@ El instrumento digitaliza el método real del niño: apoyar una regla sobre una 
 
 - «−» quita un 3, hasta llegar a cero. Empezar en cero cumple la función de «Paso a paso», y bajar hasta cero la de «Reiniciar».
 - Mover una guía es una pregunta nueva: la suma vuelve a cero.
-- Dirección: *(propuesta, 0.6)* 7 × 6 recorre la **fila** 7 (7, 14… 42) y se lee «7 sumado 6 veces». Reemplaza a la dirección acordada en 0.3 («fila = grupos», bajando por la columna 6: 6, 12… 42). Falta confirmarlo con el niño (pedirle la tabla del 3 y luego «3 × 4 con sumas») y con la lectura de su escuela.
+- Dirección: *(acordada, 0.8.2)* 7 × 6 recorre la **fila** 7 (7, 14… 42) y se lee «7 sumado 6 veces». Reemplaza a la dirección acordada en 0.3 («fila = grupos», bajando por la columna 6: 6, 12… 42). Confirmado: el niño ve la suma así, aunque su escuela lea «7 grupos de 6» (observación 4).
 - La tarjeta es compacta para que la tabla no pierda protagonismo. Su título («3 sumado 4 veces») va dentro de la tarjeta, justo encima de la suma que describe, y mantiene el orden de los factores de «3 × 4». *(Ajuste 0.6: antes iba bajo la franja de resultado, lejos de la suma. La franja se ajusta ahora a lo más alto que puede mostrar —la indicación en dos líneas o un resultado—, así que es algo más baja y la tabla no se mueve al cambiar el texto.)* Los botones «−» y «+» miden 52 px.
 - Para 6 × 1 se muestra un solo 6. Las expresiones largas se distribuyen en varias líneas sin reducir la letra.
 
@@ -223,14 +228,15 @@ Más adelante: contar uno a uno tocando los cuadrados, si la prueba lo pide. Al 
 
 Se agregan de una en una y solo si despiertan preguntas en la prueba real. Cada una marca casillas con una forma o trama además del color (nada depende solo del color). Sin leyenda que se quite con un toque ni interruptor «solo marcas»: la modalidad se cambia desde el menú.
 
-### 4.1 Intercambiar *(entregada en 0.6, primera curiosidad)*
+### 4.1 Intercambiar *(entregada en 0.6, primera curiosidad; alineada con la fila en 0.8.2)*
 
 Muestra que 4 × 6 y 6 × 4 dan lo mismo (conmutatividad). Recoge lo acordado en la 0.3, tras probar la suma. La pista del menú no anticipa la respuesta: «¿Qué pasa si se cambia el orden?».
 
-- Con la operación 4 × 6 se ven **las dos sumas completas**, una sobre la otra, cada una con su título: «4 grupos de 6: `6 + 6 + 6 + 6 = 24`» y «6 grupos de 4: `4 + 4 + 4 + 4 + 4 + 4 = 24`». Salen completas, sin paso a paso: aquí la pregunta no es cómo se construye, sino por qué da lo mismo.
-- *Acordado (0.6):* en la tabla se marcan **dos columnas**, siguiendo la convención «fila = grupos», igual que en Suma: la del 6 hasta el cruce 4 × 6 (marca ●) y la del 4 hasta el reflejo 6 × 4 (marca ◆, con un marco discontinuo). La misma marca encabeza cada suma en el panel, así que la relación no depende del color. Con 4 × 6 y con 6 × 4 la tabla queda igual, con los recorridos intercambiados. *(Se descartó «la columna del 6 y la fila del 4», que acaban en la misma casilla, porque rompe la convención de la suma.)*
+- Con la operación 4 × 6 se ven **las dos sumas completas**, una sobre la otra, cada una con su título, igual que en Suma: «4 sumado 6 veces: `4 + 4 + 4 + 4 + 4 + 4 = 24`» y «6 sumado 4 veces: `6 + 6 + 6 + 6 = 24`». Salen completas, sin paso a paso: aquí la pregunta no es cómo se construye, sino por qué da lo mismo.
+- *Acordado (0.8.2):* en la tabla, **los dos recorridos llegan al mismo cruce**. La fila del 4 hasta el 24 (marca ●) es el mismo camino que la Suma. La columna del 6 hasta el 24 (marca ◆) es la otra suma. El cruce lleva las dos marcas. La misma marca encabeza cada suma en el panel, así que la relación no depende del color. Con 6 × 4 se recorren la fila del 6 y la columna del 4, y las sumas se intercambian.
+- *Reemplaza a lo acordado en 0.6:* dos columnas, una hasta el cruce y otra hasta el reflejo 6 × 4 (con marco discontinuo), con títulos «4 grupos de 6». Seguía la convención anterior de la Suma y, con la Suma por la fila, ya no coincidía: el adulto no lo entendía (observación 4). Ahora no se marca el reflejo.
 - *Por qué:* intercambiar no plantea una pregunta nueva, sino «¿por qué da lo mismo?». Para responderla hay que comparar las dos sumas a la vez.
-- Con factores iguales (5 × 5) se ve una sola suma y la nota «Al cambiar el orden, es la misma casilla».
+- Con factores iguales (5 × 5) se ve una sola suma, la de la fila, y la nota «Al cambiar el orden, es la misma suma».
 - Sin operación elegida se lee «Tocar una casilla para ver el intercambio». El panel no tiene botones: mover una guía actualiza las dos sumas.
 - *Acordado (0.6):* no hay control para alternar cuál se destaca; las dos se ven a la vez. Se revisa si la prueba real muestra confusión.
 
@@ -246,7 +252,7 @@ Marca los productos divisibles por un número del 2 al 10. Pregunta: «¿Por qu�
 
 Se conservan algunas series y se atenúan las demás para ver relaciones entre tablas. *(Propuesta: empezar solo con Atenuar; Contraer cambia la geometría y complica las guías.)*
 
-**Caso de prueba.** Conservar las columnas 2, 4 y 8. En la fila 7 se lee 14, 28 y 56: cada columna es el doble de la anterior. Preguntá «Si ya sabés que siete grupos de cuatro dan 28, ¿cómo podés averiguar cuánto dan siete grupos de ocho?».
+**Caso de prueba.** Conservar las columnas 2, 4 y 8. En la fila 7 se lee 14, 28 y 56: cada columna es el doble de la anterior. Preguntar: «Si ya sabes que siete grupos de cuatro dan 28, ¿cómo puedes averiguar cuánto dan siete grupos de ocho?».
 
 ### 4.5 Otras curiosidades posibles
 
@@ -377,8 +383,8 @@ Descartadas: **Saltos** (recta numérica, sección 3.5) y **Seguimiento con dos 
 | Entender | Tapar 7 × 8 | ¿Qué casillas vecinas te ayudan a saberlo? | Usar productos conocidos |
 | Entender | Suma con 3 × 8 | ¿Cuántas sumas hacen falta para llegar? | Multiplicar es sumar grupos iguales |
 | Curiosidades | Intercambiar con 3 × 8 | ¿Cuál de los dos recorridos requiere menos sumas? | Conmutatividad |
-| Curiosidades | Comparar 2, 4 y 8 | ¿Cómo obtenés cada columna a partir de la anterior? | Dobles sucesivos |
-| Curiosidades | Comparar 2, 5 y 7 | ¿Qué pasa si sumás los dos primeros resultados de cada fila? | Descomposición del 7 |
+| Curiosidades | Comparar 2, 4 y 8 | ¿Cómo obtienes cada columna a partir de la anterior? | Dobles sucesivos |
+| Curiosidades | Comparar 2, 5 y 7 | ¿Qué pasa si sumas los dos primeros resultados de cada fila? | Descomposición del 7 |
 | Curiosidades | Comparar 1, 9 y 10 | ¿Qué le quitarías a la tabla del 10 para obtener la del 9? | Compensación |
 | Curiosidades | Múltiplos de 6 | ¿Por qué se marca 2 × 3? | Un producto puede ser múltiplo de 6 aunque ninguno de sus factores lo sea |
 | Taller | Pintar la tabla del 5 | ¿Qué dibujo forma? ¿Y la del 9? | Regularidades vistas por uno mismo |
@@ -399,7 +405,8 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.7.1 | Tapar: al revelar, la operación con su resultado aparece donde estaba «Revelar»; pulsación larga en los botones (sección 3.3) | Entregada |
 | 0.7.2 | Tapar: «Otra al azar», con las asas deslizándose de forma irregular hasta una pregunta tapada (sección 3.3) | Entregada |
 | 0.8 | **Taller: Pintar y Mis tablas.** Paleta de 8 colores y goma, esquina que pinta todo, Deshacer, Espejo, galería con miniaturas, duplicar y eliminar; los dibujos se guardan en el dispositivo (secciones 5.1 y 5.2) | Entregada |
-| 0.8.1 | Imprimir: diálogo de preparación con título «Tabla pitagórica de ___», de 1 a 4 copias de un cuarto de hoja carta con líneas de corte, y vista previa (sección 5.3; absorbe la antigua 0.8.2) | En prueba |
+| 0.8.1 | Imprimir: diálogo de preparación con título «Tabla pitagórica de ___», de 1 a 4 copias de un cuarto de hoja carta con líneas de corte, y vista previa (sección 5.3; absorbe la antigua 0.8.2) | Entregada |
+| 0.8.2 | Respuestas del padre (observación 4) en el GDD; Intercambiar alineado con la Suma por la fila: los dos recorridos llegan al mismo cruce (sección 4.1) | En prueba |
 | 0.9 | Prueba en familia con las actividades de la sección 6.1 y ajustes según lo observado | Propuesta |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
@@ -491,7 +498,11 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Grupos no es una modalidad: es la pestaña **Cuadrados** de Suma (pestañas Números y Cuadrados, siempre empieza en Números, no se guarda). Rectángulo sobre la tabla, construido columna a columna con el mismo «+»; dentro, cuadrados llenos en vez de números, y la fila recorrida conserva el subtotal | 0.7 |
 | Tapar pertenece a Entender, no a Curiosidades | 0.6 |
 | El menú muestra siempre las tres secciones; las modalidades planificadas que aún no existen aparecen desactivadas con «Próximamente» | 0.6 |
-| Intercambiar: dos sumas completas a la vez, sin control para alternar; en la tabla, dos columnas (● hasta el cruce, ◆ hasta el reflejo) | 0.6 |
+| Intercambiar: dos sumas completas a la vez, sin control para alternar | 0.6 |
+| **La suma recorre la fila**: 3 × 4 = 3 + 3 + 3 + 3, «3 sumado 4 veces» (era propuesta desde la 0.6) | 0.8.2, observación 4 (sección 3.2) |
+| Lectura escolar: «7 × 6» es «7 grupos de 6»; así lo dicen las etiquetas de accesibilidad | 0.8.2, observación 4 |
+| Intercambiar por la fila: la fila (●) y la columna (◆) llegan al mismo cruce, con títulos «4 sumado 6 veces» y «6 sumado 4 veces»; sin reflejo | 0.8.2 (sección 4.1) |
+| Ganar espacio para la tabla solo si no aparece scroll | 0.8.2, observación 4 |
 | En horizontal, la tabla va a la izquierda y el resultado y la tarjeta a la derecha | 0.3 |
 | Actualizaciones: se descargan en segundo plano y se aplican solo cuando la app pasa a segundo plano | 0.2 |
 | Todo el código en inglés (identificadores, comentarios, archivos, commits) | 14/12/2026 |
@@ -517,8 +528,6 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 | Propuesta | Sección |
 |---|---|
-| **La suma recorre la fila** como se recita la tabla: 3 × 4 = 3 + 3 + 3 + 3 (3, 6, 9, 12), «3 sumado 4 veces». Ya aplicada en el código; falta confirmarla con el niño | 3.2 |
-| Intercambiar, en consecuencia: los dos recorridos llegan al mismo cruce (la fila del 3 hasta el 12: 3 + 3 + 3 + 3; la columna del 4 hasta el 12: 4 + 4 + 4), sin reflejo. Hoy sigue con dos columnas y «grupos de», y no coincide con la nueva Suma | 4.1 |
 | Fuera del Taller, la tabla no lleva color decorativo | 5 |
 | Tabla siempre completa en pantalla, sin zoom, en la primera versión | 2.1 |
 | Comparar: Atenuar primero; Contraer después, si hace falta | 4.4 |
@@ -528,13 +537,13 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 | Pregunta | Afecta a |
 |---|---|
-| Lectura escolar de «7 × 6»: confirmar con el niño la convención de la suma | 2, 3.2 |
 | Posición vertical del tablero en pantallas altas (arriba, centrado o abajo, al alcance del pulgar) | 2.1 |
 | Cuándo implementar las rutas (diseño ya acordado) | 2.4 |
 | ¿«Otra al azar» se queda en Tapar o pasa a una sección propia de juegos? Se decide tras observarlo y si aparecen otros juegos | 3.3 |
 
 ### Historial
 
+- **0.8.2, respuestas del padre e Intercambiar:** la escuela lee «7 × 6» como «7 grupos de 6», pero el niño ve la suma recorriendo la fila, así que se confirma; se adapta a distintas estrategias; las casillas le van bien (más espacio sí, scroll no). Intercambiar se alinea con la Suma: la fila y la columna llegan al mismo cruce, sin reflejo, con títulos «… sumado … veces». Imprimir (0.8.1) queda aprobado. Las preguntas al niño en §4.4 y §6.1 dejan el voseo.
 - **0.8.1, revisión tras probarla:** de 1 a 4 copias de un cuarto de hoja con líneas de corte, y se quita la tabla grande (la 0.8.2 queda absorbida); vista previa a todo el ancho y «Imprimir» fijo al pie; panel de Pintar con tres iconos sin texto debajo de la paleta; paneles centrados en vertical; los diálogos ya no pasan del borde inferior en pantallas bajas.
 - **0.8.1, Imprimir:** botón en el panel de Pintar («Deshacer» pasa a ser solo la flecha); diálogo con nombre opcional, vista previa a escala de la hoja real y nota sobre «Gráficos de fondo»; hoja carta con el título y la tabla centrados, siempre en claro y con los colores forzados; el nombre se recuerda al imprimir.
 - **0.8, espejo:** interruptor «Espejo» debajo de la goma; refleja lo pintado entre las columnas 5 y 6, en los dos sentidos; activo, el botón se rellena y la tabla muestra el eje discontinuo; empieza apagado y no se guarda.

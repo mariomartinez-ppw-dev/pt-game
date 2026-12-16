@@ -201,7 +201,6 @@ export function createBoard(el: HTMLElement): Board {
         cell.toggleAttribute('data-square', view.square);
         if (view.swapPath) cell.dataset.path = view.swapPath;
         else delete cell.dataset.path;
-        cell.toggleAttribute('data-reflection', view.reflection);
         cell.setAttribute('aria-selected', String(view.selected));
       }
       rowHeaders[row].toggleAttribute('data-active', !paint && state.row === row && !state.rolling);
