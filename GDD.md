@@ -57,6 +57,7 @@ Pendiente de observar:
 - ¿Sabe que los encabezados de arriba también indican la columna? ¿Puede encontrar el resultado sin contar?
 - ¿Cómo lee «7 × 6» su escuela: «7 grupos de 6» o «6 repetido 7 veces»? ¿Y con sumas: «7 + 7 + … (6 veces)» o «6 + 6 + … (7 veces)»? La Suma recorre la fila (§3.2) porque así se recita la tabla.
 - En Tapar, ¿usa las casillas vecinas como pista?
+- Con «Otra al azar» (§3.3): ¿lo usa como juego, varias preguntas seguidas, o como una pregunta suelta? ¿Pide llevar la cuenta? ¿Piensa antes de revelar o revela enseguida? ¿Busca la respuesta en las vecinas o la recuerda? Las respuestas deciden si se queda en Tapar o pasa a una sección propia de juegos.
 - Tamaño de las casillas. En las pruebas del adulto se sentían «un poco pequeñas, pero usables». Tras probar la 0.3 se ajustó: casillas de unos 31 px en un teléfono de 360 px, números de unos 15 px, y suma y resultado de unos 21 px. Falta la prueba con el niño.
 
 ## 2. El tablero y el menú
@@ -175,6 +176,7 @@ Solo se tapa **el cruce de las guías**: la casilla muestra «?», la franja «7
 - **No hay partida:** sin puntaje, sin rondas, sin final. Tocarlo otra vez sortea otra pregunta. Si el niño toca una casilla o mueve una guía mientras saltan, los saltos se detienen y vale su elección. Cambiar de modalidad los cancela.
 - Responde solo a un toque, sin sonido ni vibración. Con movimiento reducido, las asas van directo a la pregunta.
 - *Descartado (0.7.2):* puntaje, número de rondas y escribir la respuesta. Chocan con «sin gamificación», convierten el error en algo malo y cambian el ciclo de anticipar y comprobar por uno de acertar. Se reconsidera solo si la prueba real lo pide.
+- *Ubicación provisional (0.7.2):* se puso en Tapar porque comparte el ciclo de anticipar y comprobar, pero por su forma de juego quizá merezca una sección propia. Se decide tras observar al niño (§1.1) y si aparecen otros juegos (§9, Pendientes). Mientras tanto, no se crea la sección.
 - *Descartado (0.7.2):* que con la regla fija en una fila solo salte la columna. Después de la primera pregunta las dos guías siempre están puestas, así que la fila quedaría fija para siempre.
 
 **Regla de ocultación.** Hasta revelar la casilla, el producto permanece oculto en la casilla, la franja, las etiquetas accesibles y las explicaciones. Se garantiza en un único lugar (`cellView`, sección 7).
