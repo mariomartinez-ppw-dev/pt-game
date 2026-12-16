@@ -11,6 +11,9 @@
   --band: light-dark(rgb(29 78 216 / 0.13), rgb(138 180 255 / 0.17));
   --parked: light-dark(#a8a397, #5b6069);
   --step: light-dark(rgb(29 78 216 / 0.26), rgb(138 180 255 / 0.32));
+  /* Second walk in 'swap' mode (col groups of row): its own mark, a diamond. */
+  --accent-b: light-dark(#b45309, #fbbf24);
+  --step-b: light-dark(rgb(180 83 9 / 0.2), rgb(251 191 36 / 0.22));
 
   /* Board width in cells: 0.45 margin track + 1 header + 10 data cells.
      Keep in sync with the 0.45fr tracks in .board. */
@@ -340,23 +343,11 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  /* In em so the reference line (smaller) keeps the same proportions. */
   gap: 0.05em 0.3em;
   /* About 1.4 times the board's numbers on a phone: the table stays the focus. */
   font-size: 1.3rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-}
-
-/* The swapped operation's sum, kept above as a reference: smaller and muted. */
-.sum-reference {
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.sum-reference .sum-total {
-  font-weight: 650;
 }
 
 .sum-term,
@@ -396,18 +387,6 @@ button:focus-visible {
   text-align: center;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-}
-
-.sum-swap {
-  justify-self: center;
-  min-height: 2.75rem;
-  padding: 0 0.5rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--fg);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 /* --- Cover mode --- */
@@ -468,6 +447,89 @@ button:focus-visible {
   outline-offset: -0.22em;
 }
 
+/* --- Swap mode (a curiosity) --- */
+
+/* Both walks: a stronger fill and bold numbers, told apart by their mark:
+   a dot for "row groups of col", a diamond for "col groups of row". */
+.cell[data-path] {
+  background: var(--step);
+  font-weight: 750;
+}
+
+.cell[data-path='b'] {
+  background: var(--step-b);
+}
+
+.cell[data-path]::before,
+.swap-mark {
+  content: '';
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.cell[data-path]::before {
+  position: absolute;
+  top: 12%;
+  left: 12%;
+}
+
+.cell[data-path='b']::before,
+.swap-line[data-path='b'] .swap-mark {
+  border-radius: 0;
+  transform: rotate(45deg);
+  background: var(--accent-b);
+}
+
+/* The swapped operation's cell (6 × 4 for 4 × 6): a dashed frame. */
+.cell[data-reflection] {
+  z-index: 2;
+  font-weight: 800;
+  font-size: 1.1em;
+  outline: 0.12em dashed var(--accent-b);
+  outline-offset: -0.2em;
+}
+
+.swap {
+  width: min(100%, 30rem);
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 1rem;
+  background: var(--header-bg);
+}
+
+.swap-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.6rem;
+}
+
+/* The mark in the panel, sized like the board's but in rem. */
+.swap-mark {
+  display: block;
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.swap-caption {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.swap-expression {
+  justify-content: flex-start;
+}
+
+.swap-note {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
 /* --- Menu and settings: dialogs near the top, where their buttons are --- */
 
 .sheet {
@@ -507,10 +569,19 @@ button:focus-visible {
   color: var(--muted);
 }
 
+.menu-section {
+  margin: 0.6rem 0 0.3rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .mode-list {
   display: grid;
-  gap: 0.5rem;
-  margin: 0.25rem 0 0;
+  gap: 0.4rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -548,6 +619,20 @@ button:focus-visible {
 
 .mode-name {
   font-weight: 650;
+}
+
+.mode-text {
+  flex: 1;
+}
+
+/* Not available yet: dimmed (disabled) and labeled in words, not by look alone. */
+.mode-soon {
+  flex: none;
+  padding: 0.1rem 0.5rem;
+  border: 0.08rem solid var(--muted);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 .mode-hint {

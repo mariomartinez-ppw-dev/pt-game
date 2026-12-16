@@ -13,7 +13,7 @@ import {
   setMode,
   summarize,
   sumView,
-  swapFactors,
+  swapView,
   type State,
 } from './state';
 
@@ -22,14 +22,13 @@ const at = (
   row: number,
   col: number,
   sum: number | null = null,
-  compare = false,
   mode: State['mode'] = sum === null ? 'table' : 'sum',
-): State => ({ mode, row, col, sum, compare, revealed: false });
+): State => ({ mode, row, col, sum, revealed: false });
 
 describe('store', () => {
   it('starts in the plain table: guides parked, sum closed', () => {
     expect(createStore().get()).toEqual(initialState);
-    expect(initialState).toEqual(at(0, 0, null, false, 'table'));
+    expect(initialState).toEqual(at(0, 0, null, 'table'));
   });
 
   it('moves each guide independently', () => {
@@ -121,7 +120,7 @@ describe('modes', () => {
   it('in sum mode, waits for both guides and then opens at zero', () => {
     const store = createStore();
     store.set(setMode('sum'));
-    expect(store.get()).toEqual(at(0, 0, null, false, 'sum'));
+    expect(store.get()).toEqual(at(0, 0, null, 'sum'));
     expect(sumView(store.get())).toBeNull();
     store.set({ row: 4 });
     expect(store.get().sum).toBeNull();
@@ -148,9 +147,18 @@ describe('modes', () => {
     const store = createStore();
     store.set({ row: 4, col: 6 });
     store.set(setMode('sum'));
-    store.set(swapFactors(store.get()));
+    store.set(addGroup(store.get()));
     store.set(setMode('sum'));
-    expect(store.get()).toEqual(at(6, 4, 0));
+    expect(store.get()).toEqual(at(4, 6, 0));
+  });
+
+  it('keeps 4 × 6 across every mode, with one mode at a time', () => {
+    const store = createStore();
+    store.set({ row: 4, col: 6 });
+    for (const mode of ['sum', 'cover', 'swap', 'table'] as const) {
+      store.set(setMode(mode));
+      expect(store.get()).toMatchObject({ mode, row: 4, col: 6 });
+    }
   });
 });
 
@@ -215,63 +223,10 @@ describe('sum card', () => {
     expect(store.get()).toEqual(at(5, 7, 0));
   });
 
-  it('swaps 4 × 6 into a complete 6 × 4, keeping 4 × 6 as a reference', () => {
-    const store = sumOn(4, 6);
-    add(store);
-    store.set(swapFactors(store.get()));
-    expect(store.get()).toEqual(at(6, 4, 6, true));
-    expect(sumView(store.get())).toMatchObject({
-      added: 6,
-      terms: [4, 4, 4, 4, 4, 4],
-      total: '24',
-      canAdd: false,
-      reference: { groups: 4, size: 6, terms: [6, 6, 6, 6], total: '24' },
-    });
-  });
-
-  it('swapping back returns to the complete original, with the swapped sum as reference', () => {
-    const store = sumOn(4, 6);
-    store.set(swapFactors(store.get()));
-    store.set(swapFactors(store.get()));
-    expect(store.get()).toEqual(at(4, 6, 4, true));
-    expect(sumView(store.get())).toMatchObject({
-      terms: [6, 6, 6, 6],
-      total: '24',
-      reference: { terms: [4, 4, 4, 4, 4, 4], total: '24' },
-    });
-  });
-
-  it('keeps the reference while taking the current sum apart', () => {
-    const store = sumOn(4, 6);
-    store.set(swapFactors(store.get()));
-    remove(store);
-    remove(store);
-    expect(sumView(store.get())).toMatchObject({ added: 4, total: '16', reference: { total: '24' } });
-  });
-
-  it('drops the comparison when a guide moves or the mode is left', () => {
-    const store = sumOn(4, 6);
-    store.set(swapFactors(store.get()));
-    store.set({ row: 3 });
-    expect(store.get()).toEqual(at(3, 4, 0));
-    expect(sumView(store.get())!.reference).toBeNull();
-
-    store.set(swapFactors(store.get()));
-    store.set(setMode('table'));
-    expect(store.get()).toEqual(at(4, 3));
-    store.set(setMode('sum'));
-    expect(sumView(store.get())!.reference).toBeNull();
-  });
-
-  it('does not open the card when swapping with it closed', () => {
-    const store = createStore();
-    store.set({ row: 4, col: 6 });
-    store.set(swapFactors(store.get()));
-    expect(store.get()).toEqual(at(6, 4));
-  });
-
-  it('cannot swap equal factors', () => {
-    expect(sumView(sumOn(5, 5).get())!.canSwap).toBe(false);
+  it('has no swap: the card is the sum alone', () => {
+    expect(Object.keys(sumView(sumOn(4, 6).get())!).sort()).toEqual(
+      ['added', 'canAdd', 'canRemove', 'groups', 'size', 'terms', 'total'],
+    );
   });
 });
 
@@ -347,5 +302,91 @@ describe('cover mode', () => {
     store.set(setMode('table'));
     expect(store.get()).toEqual(at(7, 8));
     expect(cellView(store.get(), 7, 8).text).toBe('56');
+  });
+});
+
+describe('swap mode', () => {
+  /** Chooses the swap mode on row × col and returns its state. */
+  function swapOn(row: number, col: number): State {
+    const store = createStore();
+    store.set({ row, col });
+    store.set(setMode('swap'));
+    return store.get();
+  }
+  /** Cells of the board on each path, as "row×col". */
+  function paths(state: State) {
+    const found: Record<'a' | 'b' | 'reflection', string[]> = { a: [], b: [], reflection: [] };
+    for (let r = 1; r <= 10; r++) {
+      for (let c = 1; c <= 10; c++) {
+        const view = cellView(state, r, c);
+        if (view.swapPath) found[view.swapPath].push(`${r}×${c}`);
+        if (view.reflection) found.reflection.push(`${r}×${c}`);
+      }
+    }
+    return found;
+  }
+
+  it('shows 4 × 6 as two complete sums, with totals read from the table', () => {
+    expect(swapView(swapOn(4, 6))).toEqual({
+      a: { groups: 4, size: 6, terms: [6, 6, 6, 6], total: '24' },
+      b: { groups: 6, size: 4, terms: [4, 4, 4, 4, 4, 4], total: '24' },
+    });
+  });
+
+  it('walks down column 6 to 4 × 6 and down column 4 to 6 × 4, its reflection', () => {
+    expect(paths(swapOn(4, 6))).toEqual({
+      a: ['1×6', '2×6', '3×6', '4×6'],
+      b: ['1×4', '2×4', '3×4', '4×4', '5×4', '6×4'],
+      reflection: ['6×4'],
+    });
+  });
+
+  it('looks the same for 4 × 6 and 6 × 4, with the paths exchanged', () => {
+    const one = paths(swapOn(4, 6));
+    const other = paths(swapOn(6, 4));
+    expect(other.a).toEqual(one.b);
+    expect(other.b).toEqual(one.a);
+    expect(other.reflection).toEqual(['4×6']);
+  });
+
+  it('handles the edges: 1 × 10 and 10 × 1', () => {
+    expect(paths(swapOn(1, 10))).toEqual({
+      a: ['1×10'],
+      b: Array.from({ length: 10 }, (_, i) => `${i + 1}×1`),
+      reflection: ['10×1'],
+    });
+    expect(swapView(swapOn(1, 10))).toMatchObject({ a: { total: '10' }, b: { total: '10' } });
+  });
+
+  it('with equal factors there is one sum and no other cell', () => {
+    const state = swapOn(5, 5);
+    expect(swapView(state)).toEqual({ a: { groups: 5, size: 5, terms: [5, 5, 5, 5, 5], total: '25' }, b: null });
+    expect(paths(state)).toEqual({ a: ['1×5', '2×5', '3×5', '4×5', '5×5'], b: [], reflection: [] });
+  });
+
+  it('never invents a factor: with one guide or none there is nothing to show', () => {
+    for (const [row, col] of [[0, 0], [4, 0], [0, 6]]) {
+      const state = swapOn(row, col);
+      expect(swapView(state)).toBeNull();
+      expect(paths(state)).toEqual({ a: [], b: [], reflection: [] });
+    }
+  });
+
+  it('marks nothing outside the swap mode', () => {
+    for (const mode of ['table', 'sum', 'cover'] as const) {
+      const store = createStore();
+      store.set({ row: 4, col: 6 });
+      store.set(setMode(mode));
+      expect(swapView(store.get())).toBeNull();
+      expect(paths(store.get())).toEqual({ a: [], b: [], reflection: [] });
+    }
+  });
+
+  it('follows the guides at once: both sums stay complete', () => {
+    const store = createStore();
+    store.set({ row: 4, col: 6 });
+    store.set(setMode('swap'));
+    store.set({ row: 3 });
+    expect(swapView(store.get())).toMatchObject({ a: { terms: [6, 6, 6], total: '18' }, b: { terms: [3, 3, 3, 3, 3, 3], total: '18' } });
   });
 });

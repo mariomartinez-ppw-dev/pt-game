@@ -10,6 +10,7 @@ import { renderResult } from './result';
 import { createSettings } from './settings';
 import { createStore } from './state';
 import { createSumCard } from './sum';
+import { createSwapPanel } from './swap';
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 
@@ -34,6 +35,7 @@ const sum = createSumCard($('#sum'), $('#sum-title'), $('#sum-empty'), store);
 const cover = createCoverPanel($('#cover'), store, () =>
   board.focusCell(store.get().row, store.get().col),
 );
+const swap = createSwapPanel($('#swap'));
 const menu = createMenu(menuButton, $<HTMLDialogElement>('#menu'), store, (mode) => {
   const { row, col, sum: added } = store.get();
   if (mode === 'sum' && added !== null) sum.focus();
@@ -52,6 +54,7 @@ function render(): void {
   renderResult(resultEl, state, t);
   sum.render(state, t);
   cover.render(state, t);
+  swap.render(state, t);
   menu.render(state, t);
   settings.render(t, langChoice);
 }

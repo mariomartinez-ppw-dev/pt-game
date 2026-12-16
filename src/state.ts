@@ -4,9 +4,7 @@ import { TABLE_SIZE, product, repeatedSum } from './math';
  * Modes chosen in the menu, one at a time. The app always starts in 'table':
  * the board with its guides and nothing else.
  */
-export type Mode = 'table' | 'sum' | 'cover';
-
-export const MODES: readonly Mode[] = ['table', 'sum', 'cover'];
+export type Mode = 'table' | 'sum' | 'cover' | 'swap';
 
 /**
  * Exploration state of the board.
@@ -18,8 +16,6 @@ export const MODES: readonly Mode[] = ['table', 'sum', 'cover'];
  * 0 means the guide is parked in the margin and marks no factor.
  * `sum` is the "view as sum" card: null when closed, otherwise how many
  * groups have been added so far (0..row).
- * `compare` is true after "swap": the card also shows the sum of the
- * swapped operation (col × row) as a reference.
  * `revealed` is for 'cover' mode, where the crossing's product stays hidden
  * until revealed. Moving a guide asks a new question, hidden again.
  */
@@ -28,7 +24,6 @@ export interface State {
   row: number;
   col: number;
   sum: number | null;
-  compare: boolean;
   revealed: boolean;
 }
 
@@ -37,7 +32,6 @@ export const initialState: State = {
   row: 0,
   col: 0,
   sum: null,
-  compare: false,
   revealed: false,
 };
 
@@ -57,11 +51,9 @@ export function clampIndex(value: number): number {
 
 /**
  * Applies a patch and enforces the invariants:
- * - moving a guide is a new question: an open sum restarts at zero groups
- *   and the comparison is dropped (swap sets both explicitly);
+ * - moving a guide is a new question: an open sum restarts at zero groups;
  * - the sum only exists in 'sum' mode with both guides placed, within
  *   0..row groups, and it opens at zero as soon as both guides are placed;
- * - there is nothing to compare while the card is closed;
  * - a product is only revealed in 'cover' mode, for the current crossing.
  */
 export function applyPatch(state: State, patch: Partial<State>): State {
@@ -70,19 +62,16 @@ export function applyPatch(state: State, patch: Partial<State>): State {
   const col = patch.col === undefined ? state.col : clampIndex(patch.col);
   let sum = patch.sum === undefined ? state.sum : patch.sum;
   const guidesMoved = row !== state.row || col !== state.col;
-  let compare = patch.compare === undefined ? state.compare : patch.compare;
   if (guidesMoved && patch.sum === undefined && sum !== null) sum = 0;
-  if (guidesMoved && patch.compare === undefined) compare = false;
   if (sum !== null) {
     sum = row && col ? Math.min(row, Math.max(0, Math.trunc(sum) || 0)) : null;
   }
   if (mode !== 'sum') sum = null;
   else if (sum === null && row && col) sum = 0;
-  if (sum === null) compare = false;
   let revealed = patch.revealed ?? state.revealed;
   if (guidesMoved && patch.revealed === undefined) revealed = false;
   if (mode !== 'cover' || !row || !col) revealed = false;
-  return { mode, row, col, sum, compare, revealed };
+  return { mode, row, col, sum, revealed };
 }
 
 export function createStore(initial: State = initialState): Store {
@@ -97,7 +86,6 @@ export function createStore(initial: State = initialState): Store {
         next.row === state.row &&
         next.col === state.col &&
         next.sum === state.sum &&
-        next.compare === state.compare &&
         next.revealed === state.revealed
       ) return;
       state = next;
@@ -111,27 +99,16 @@ export function createStore(initial: State = initialState): Store {
 
 // --- Actions (patches for store.set) ---
 
-/** Choosing a mode starts it fresh: the sum opens at zero, with no comparison. */
+/** Choosing a mode starts it fresh: the sum opens at zero, the crossing covered. */
 export const setMode = (mode: Mode): Partial<State> => ({
   mode,
   sum: null,
-  compare: false,
   revealed: false,
 });
 /** 'cover' mode: shows the hidden product of the crossing. */
 export const reveal = (): Partial<State> => ({ revealed: true });
 export const addGroup = (state: State): Partial<State> => ({ sum: (state.sum ?? 0) + 1 });
 export const removeGroup = (state: State): Partial<State> => ({ sum: (state.sum ?? 0) - 1 });
-/**
- * 4 × 6 becomes 6 × 4. Swapping asks "why is it the same?", so the new sum
- * appears complete, next to the previous one as a reference.
- */
-export const swapFactors = (state: State): Partial<State> => ({
-  row: state.col,
-  col: state.row,
-  sum: state.sum === null ? null : state.col,
-  compare: state.sum !== null,
-});
 
 export interface CellView {
   /** Text shown in the cell: the product, or "?" while it is hidden. */
@@ -145,7 +122,16 @@ export interface CellView {
   visited: boolean;
   /** The last group added. */
   current: boolean;
+  /**
+   * 'swap' mode: on the walk of `row` groups of `col` (path 'a', down column
+   * col) or of `col` groups of `row` (path 'b', down column row).
+   */
+  swapPath: SwapPath | null;
+  /** 'swap' mode: the swapped operation's cell (col × row), when it is another cell. */
+  reflection: boolean;
 }
+
+export type SwapPath = 'a' | 'b';
 
 /** What a covered product shows, everywhere. */
 export const HIDDEN_TEXT = '?';
@@ -160,6 +146,11 @@ export function cellView(state: State, row: number, col: number): CellView {
   const visited = state.sum !== null && inCol && row >= 1 && row <= state.sum;
   const selected = inRow && inCol;
   const hidden = state.mode === 'cover' && selected && !state.revealed;
+  const swapping = state.mode === 'swap' && state.row > 0 && state.col > 0;
+  const distinct = state.row !== state.col;
+  let swapPath: SwapPath | null = null;
+  if (swapping && inCol && row >= 1 && row <= state.row) swapPath = 'a';
+  else if (swapping && distinct && col === state.row && row >= 1 && row <= state.col) swapPath = 'b';
   return {
     text: hidden ? HIDDEN_TEXT : String(product(row, col)),
     hidden,
@@ -168,6 +159,8 @@ export function cellView(state: State, row: number, col: number): CellView {
     selected,
     visited,
     current: visited && row === state.sum,
+    swapPath,
+    reflection: swapping && distinct && row === state.col && col === state.row,
   };
 }
 
@@ -204,9 +197,6 @@ export interface SumView {
   total: string;
   canAdd: boolean;
   canRemove: boolean;
-  canSwap: boolean;
-  /** After a swap: the complete sum of the swapped operation (col × row). */
-  reference: SumLine | null;
 }
 
 /** What the sum card shows, or null when it is closed. */
@@ -221,14 +211,31 @@ export function sumView(state: State): SumView | null {
     total: added ? cellView(state, added, state.col).text : '0',
     canAdd: added < state.row,
     canRemove: added > 0,
-    canSwap: state.row !== state.col,
-    reference: state.compare
-      ? {
-          groups: state.col,
-          size: state.row,
-          terms: repeatedSum(state.col, state.row).terms,
-          total: cellView(state, state.col, state.row).text,
-        }
-      : null,
+  };
+}
+
+/** A complete sum of `groups` groups of `size`, its total read from the table. */
+function fullLine(state: State, groups: number, size: number): SumLine {
+  return {
+    groups,
+    size,
+    terms: repeatedSum(groups, size).terms,
+    total: cellView(state, groups, size).text,
+  };
+}
+
+export interface SwapView {
+  /** row groups of col: path 'a'. */
+  a: SumLine;
+  /** col groups of row: path 'b'; null when both factors are equal (same cell). */
+  b: SumLine | null;
+}
+
+/** What the 'swap' panel shows: both complete sums, or null without a crossing. */
+export function swapView(state: State): SwapView | null {
+  if (state.mode !== 'swap' || !state.row || !state.col) return null;
+  return {
+    a: fullLine(state, state.row, state.col),
+    b: state.row === state.col ? null : fullLine(state, state.col, state.row),
   };
 }

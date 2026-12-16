@@ -1,6 +1,6 @@
 # Tabla pitagórica · Laboratorio de multiplicación
 
-Documento de diseño (GDD) · Borrador 0.5 · 15 de diciembre de 2026 · Nombre provisional  
+Documento de diseño (GDD) · Borrador 0.6 · 15 de diciembre de 2026 · Nombre provisional  
 PWA para teléfonos y tabletas · Español e inglés · Tema claro y oscuro · Uso individual o acompañado
 
 > **Cómo leer este documento.** Es un documento vivo. Las decisiones tienen tres estados: **acordada** (confirmada), **propuesta** (recomendada, a la espera de confirmación) y **pendiente** (abierta). Cada estado se indica en el lugar donde aplica y se resume en la sección 9. La evidencia de uso real (sección 1.1) tiene prioridad sobre las suposiciones del resto del documento.
@@ -19,7 +19,7 @@ Las modalidades del menú se organizan en tres secciones, en este orden:
 
 | Sección | Para qué sirve | Modalidades |
 |---|---|---|
-| **Entender el resultado** | Resolver la operación y ver de otra forma cómo se obtiene | Tabla, Suma, Tapar *(propuesta)*, Grupos (rectángulo), Saltos, División |
+| **Entender el resultado** | Resolver la operación y ver de otra forma cómo se obtiene | Tabla, Suma, Tapar, Grupos (rectángulo), Saltos, División |
 | **Curiosidades** | Propiedades y regularidades de la tabla: interesantes, pero no responden «¿cómo se obtiene?» | Intercambiar (conmutatividad), Mismo resultado, Múltiplos, Comparar filas y columnas, Diagonal |
 | **Taller** | Decorar la tabla con colores y llevársela impresa | Pintar, Imprimir |
 
@@ -84,7 +84,7 @@ No hay barra permanente de herramientas. El mismo tablero sirve para el niño y 
 7. Al cambiar de modalidad se conserva la operación seleccionada.
 8. *(Ajuste tras probar la 0.5.)* Ninguna modalidad tiene «Cerrar» en su panel: se cambia de modalidad solo desde el menú.
 
-*Acordado (borrador 0.5):* el menú se divide en las **tres secciones** de la sección 1 (Entender el resultado, Curiosidades, Taller), cada una con su título. Tabla va primero, dentro de Entender. Una sección sin modalidades disponibles no se muestra. *(Propuesta: en teléfono, las secciones se muestran siempre desplegadas mientras quepan sin desplazar; si no caben, solo Entender queda desplegada.)*
+*Acordado (borrador 0.5):* el menú se divide en las **tres secciones** de la sección 1 (Entender el resultado, Curiosidades, Taller), cada una con su título. Tabla va primero, dentro de Entender. *Acordado (0.6):* las tres secciones se muestran siempre, aunque alguna todavía no tenga modalidades disponibles. Las modalidades futuras ya planificadas aparecen desactivadas, con la etiqueta «Próximamente» (por ahora, Pintar e Imprimir en el Taller), para ver desde ya la estructura completa. Las secciones se muestran siempre desplegadas; si no caben en la pantalla, el menú se desplaza.
 
 Descartado en el borrador 0.5: la galería de siete modalidades del borrador 0.2 (Clásica, Reglas, Comparar, Patrones, Fichas, Áreas, Dedos). Clásica y Reglas son hoy la Tabla con guías; Áreas pasa a ser Grupos; Dedos es redundante con las guías; Patrones se reparte en Curiosidades; Fichas espera (sección 6). También se descarta el carrusel «Ver de otra forma» con «Anterior» y «Siguiente»: cada representación es una modalidad de Entender y se elige en el menú.
 
@@ -140,11 +140,11 @@ Al elegir Suma con 4 × 6, una tarjeta debajo de la tabla **empieza en cero grup
 - La tarjeta es compacta para que la tabla no pierda protagonismo: el título («4 grupos de 6») aparece bajo la franja de resultado. Los botones «−» y «+» miden 52 px.
 - Para 1 × 6 se muestra un solo grupo de seis. Las expresiones largas se distribuyen en varias líneas sin reducir la letra.
 
-*Acordado (borrador 0.5):* **«Intercambiar» sale de la tarjeta** y pasa a Curiosidades (sección 4.1), porque muestra una propiedad, no cómo se obtiene este resultado. La tarjeta queda con el título, la suma, «−» y «+». *(Hoy, en el código de la 0.5, «Intercambiar» sigue en la tarjeta; se cambia en la próxima entrega.)*
+*Acordado (borrador 0.5, hecho en 0.6):* **«Intercambiar» sale de la tarjeta** y pasa a Curiosidades (sección 4.1), porque muestra una propiedad, no cómo se obtiene este resultado. La tarjeta queda con el título, la suma, «−» y «+».
 
 ### 3.3 Tapar *(entregada en 0.5)*
 
-*Propuesta (borrador 0.5): Tapar va en Entender.* No muestra una propiedad: es el ciclo «anticipar y comprobar» sobre una operación concreta, y obliga a obtener el resultado antes de verlo.
+*Acordado (0.6): Tapar va en Entender.* No muestra una propiedad: es el ciclo «anticipar y comprobar» sobre una operación concreta, y obliga a obtener el resultado antes de verlo.
 
 Solo se tapa **el cruce de las guías**: la casilla muestra «?», la franja «7 × 8 = ?» y el lector de pantalla «7 grupos de 8: tapado». Todas las demás casillas siguen visibles como pistas (7 × 7 = 49, entonces 7 × 8 es 7 más). Debajo de la tabla aparece «Revelar»; al revelar se lee «Mover una guía para otra pregunta». Mover una guía plantea una pregunta nueva, otra vez tapada. No se recuerda qué casillas se revelaron. El panel no tiene «Cerrar». El reflejo (8 × 7) queda visible a propósito.
 
@@ -176,16 +176,16 @@ Se puede contar uno a uno (tocar los puntos o recorrerlos con «+», como en Sum
 
 Se agregan de una en una y solo si despiertan preguntas en la prueba real. Cada una marca casillas con una forma o trama además del color (nada depende solo del color). Sin leyenda que se quite con un toque ni interruptor «solo marcas»: la modalidad se cambia desde el menú.
 
-### 4.1 Intercambiar *(primera curiosidad; sale de la tarjeta de Suma)*
+### 4.1 Intercambiar *(entregada en 0.6, primera curiosidad)*
 
-Muestra que 4 × 6 y 6 × 4 dan lo mismo (conmutatividad). Recoge lo acordado en la 0.3, tras probar la suma:
+Muestra que 4 × 6 y 6 × 4 dan lo mismo (conmutatividad). Recoge lo acordado en la 0.3, tras probar la suma. La pista del menú no anticipa la respuesta: «¿Qué pasa si se cambia el orden?».
 
-- Con la operación 4 × 6 se ven **las dos sumas completas**, una sobre la otra: `6 + 6 + 6 + 6 = 24` y `4 + 4 + 4 + 4 + 4 + 4 = 24`.
-- En la tabla se marcan los dos recorridos: la columna del 6 (cuatro grupos de seis) y la fila del 4 (seis grupos de cuatro), con marcas distintas por forma, y el cruce y su reflejo (6 × 4).
+- Con la operación 4 × 6 se ven **las dos sumas completas**, una sobre la otra, cada una con su título: «4 grupos de 6: `6 + 6 + 6 + 6 = 24`» y «6 grupos de 4: `4 + 4 + 4 + 4 + 4 + 4 = 24`». Salen completas, sin paso a paso: aquí la pregunta no es cómo se construye, sino por qué da lo mismo.
+- *Acordado (0.6):* en la tabla se marcan **dos columnas**, siguiendo la convención «fila = grupos», igual que en Suma: la del 6 hasta el cruce 4 × 6 (marca ●) y la del 4 hasta el reflejo 6 × 4 (marca ◆, con un marco discontinuo). La misma marca encabeza cada suma en el panel, así que la relación no depende del color. Con 4 × 6 y con 6 × 4 la tabla queda igual, con los recorridos intercambiados. *(Se descartó «la columna del 6 y la fila del 4», que acaban en la misma casilla, porque rompe la convención de la suma.)*
 - *Por qué:* intercambiar no plantea una pregunta nueva, sino «¿por qué da lo mismo?». Para responderla hay que comparar las dos sumas a la vez.
-- Con factores iguales (5 × 5) se indica que el reflejo es la misma casilla.
-
-*(Pendiente, al planificar la entrega: si basta con las dos sumas y los dos recorridos, o si además conviene un control «Intercambiar» que alterne cuál se destaca.)*
+- Con factores iguales (5 × 5) se ve una sola suma y la nota «Al cambiar el orden, es la misma casilla».
+- Sin operación elegida se lee «Tocar una casilla para ver el intercambio». El panel no tiene botones: mover una guía actualiza las dos sumas.
+- *Acordado (0.6):* no hay control para alternar cuál se destaca; las dos se ven a la vez. Se revisa si la prueba real muestra confusión.
 
 ### 4.2 Mismo resultado
 
@@ -268,7 +268,7 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.3 | Ver como suma: paso a paso, añadir y quitar grupo, intercambiar | Entregada |
 | 0.4 | Menú (Tabla y Suma como modalidades) y ajustes con engranaje (idioma) | Entregada |
 | 0.5 | Tapar y revelar, como modalidad; ninguna modalidad tiene «Cerrar» | Entregada |
-| 0.6 | **Reorganización.** Menú en tres secciones. «Intercambiar» sale de la tarjeta de Suma y pasa a Curiosidades como modalidad propia (sección 4.1) | Propuesta |
+| 0.6 | **Reorganización.** Menú en tres secciones (el Taller, visible con «Próximamente»). «Intercambiar» sale de la tarjeta de Suma y pasa a Curiosidades como modalidad propia (sección 4.1) | En revisión |
 | 0.7 | **Entender: Grupos** (el rectángulo, sección 3.4) | Propuesta |
 | 0.8 | **Taller: Pintar e Imprimir** (sección 5) | Propuesta |
 | 0.9 | Prueba en familia con las actividades de la sección 6.1 y ajustes según lo observado | Propuesta |
@@ -353,6 +353,10 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) prevista para la 0.6 | Borrador 0.5 |
 | Espejo se descarta: queda incluido en Mismo resultado | Borrador 0.5 |
 | Taller: el niño pinta la tabla con colores y puede imprimirla | Borrador 0.5 |
+| Plan: 0.6 reorganización (secciones e Intercambiar), 0.7 Grupos, 0.8 Taller, 0.9 prueba en familia | 0.6 |
+| Tapar pertenece a Entender, no a Curiosidades | 0.6 |
+| El menú muestra siempre las tres secciones; las modalidades planificadas que aún no existen aparecen desactivadas con «Próximamente» | 0.6 |
+| Intercambiar: dos sumas completas a la vez, sin control para alternar; en la tabla, dos columnas (● hasta el cruce, ◆ hasta el reflejo) | 0.6 |
 | En horizontal, la tabla va a la izquierda y el resultado y la tarjeta a la derecha | 0.3 |
 | Actualizaciones: se descargan en segundo plano y se aplican solo cuando la app pasa a segundo plano | 0.2 |
 | Todo el código en inglés (identificadores, comentarios, archivos, commits) | 14/12/2026 |
@@ -367,8 +371,6 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 | Propuesta | Sección |
 |---|---|
-| Plan: 0.6 reorganización (secciones e Intercambiar), 0.7 Grupos, 0.8 Taller, 0.9 prueba en familia | 7 |
-| Tapar pertenece a Entender, no a Curiosidades | 3.3 |
 | Grupos sobre la propia tabla (rectángulo desde 1 × 1 con puntos), no en un panel aparte | 3.4 |
 | Taller: paleta fija de unos ocho colores; guardar un dibujo en el dispositivo; «Imprimir en blanco» | 5 |
 | Fuera del Taller, la tabla no lleva color decorativo | 5 |
@@ -382,12 +384,12 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 |---|---|
 | Lectura escolar de «7 × 6»: confirmar con el niño la convención de la suma | 2, 3.2 |
 | Posición vertical del tablero en pantallas altas (arriba, centrado o abajo, al alcance del pulgar) | 2.1 |
-| Intercambiar: ¿basta con mostrar las dos sumas y los dos recorridos, o hace falta un control que alterne? | 4.1 |
 | ¿Se guarda el dibujo del Taller? ¿Selector libre de color? ¿Título en la hoja impresa? | 5.3 |
 | Sumar con el total tapado (Tapar y Suma combinados) | 3.3 |
 
 ### Historial
 
+- **0.6 (entrega 0.6 del código):** menú en tres secciones, con el Taller visible como «Próximamente»; Intercambiar como curiosidad (dos columnas, dos sumas); la tarjeta de Suma queda sin intercambio; Tapar confirmado en Entender.
 - **Borrador 0.5:** la inquietud original como criterio; tres secciones (Entender, Curiosidades, Taller); Intercambiar pasa a Curiosidades; se detiene Patrones; Espejo descartado; Taller con pintar e imprimir; plan reordenado; documento reorganizado por secciones.
 - **0.5 (entrega 0.5 del código):** modalidad Tapar; ninguna modalidad tiene «Cerrar».
 - **0.4 (entrega 0.4 del código):** menú con Tabla y Suma, ajustes con idioma.
