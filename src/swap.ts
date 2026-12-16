@@ -28,6 +28,7 @@ export function createSwapPanel(panel: HTMLElement): SwapPanel {
     mark.className = 'swap-mark';
     mark.setAttribute('aria-hidden', 'true');
     const body = document.createElement('div');
+    body.className = 'swap-body';
     const caption = document.createElement('p');
     caption.className = 'swap-caption';
     const expression = document.createElement('p');

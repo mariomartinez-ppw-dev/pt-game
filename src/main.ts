@@ -115,6 +115,7 @@ attachBrush(board, store, workshop);
 store.subscribe(render);
 workshop.subscribe(render);
 render();
+document.querySelector<HTMLElement>('.app')!.hidden = false;
 
 // Shown once, only after every essential file is cached. Tap or wait to dismiss.
 const STATUS_DURATION_MS = 6000;

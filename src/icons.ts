@@ -16,11 +16,8 @@ export const icons = {
   close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
   table: svg('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/>'),
   sum: svg('<path d="M12 6v12M6 12h12"/>'),
-  // A covered cell: a tile with a question mark.
-  cover: svg(
-    '<rect x="4" y="4" width="16" height="16" rx="2"/>' +
-      '<path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3"/><path d="M12 16.5h.01"/>',
-  ),
+  // A question mark, bare like the other mode icons.
+  cover: svg('<path d="M8.5 8.5a3.5 3.5 0 1 1 4.8 3.3c-.8.3-1.3 1.1-1.3 2v.7"/><path d="M12 19h.01" stroke-width="2.5"/>'),
   // Two arrows going opposite ways: the order of the factors changes.
   swap: svg('<path d="M4 8h15M15 4l4 4-4 4"/><path d="M20 16H5M9 12l-4 4 4 4"/>'),
   // A brush: handle, ferrule and a rounded tip.

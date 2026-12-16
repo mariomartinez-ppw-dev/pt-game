@@ -1,5 +1,6 @@
 import type { Strings } from './i18n';
 import { factors } from './math';
+import { icons } from './icons';
 import { NAME_MAX } from './prefs';
 import { createSegmented } from './segmented';
 import { createSheetHead } from './sheet';
@@ -108,11 +109,12 @@ export function createPrintDialog(
   const go = document.createElement('button');
   go.type = 'button';
   go.className = 'print-go';
+  go.innerHTML = icons.print;
 
   // Pinned to the dialog's foot: "Print" stays in reach while the preview scrolls.
   const footer = document.createElement('div');
   footer.className = 'print-footer';
-  footer.append(go, tip);
+  footer.append(tip, go);
 
   dialog.append(field, copiesField, preview, footer);
 
@@ -166,7 +168,7 @@ export function createPrintDialog(
       fieldText.textContent = strings.printName;
       copiesText.textContent = strings.printCopies;
       tip.textContent = strings.printTip;
-      go.textContent = strings.print;
+      go.setAttribute('aria-label', strings.print);
       if (dialog.open) refresh();
     },
   };
