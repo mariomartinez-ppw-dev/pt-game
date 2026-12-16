@@ -751,7 +751,8 @@ button:focus-visible {
   /* Below the top bar, with 1rem free at the bottom: never past the screen. */
   max-height: calc(100% - max(3.5rem, env(safe-area-inset-top)) - 1rem);
   margin: max(3.5rem, env(safe-area-inset-top)) auto auto;
-  padding: 0.25rem 0.75rem 0.75rem;
+  /* No top padding: the header brings it, so nothing shows above it while scrolling. */
+  padding: 0 0.75rem 0.75rem;
   border: 0;
   border-radius: 0.5rem;
   background: var(--bg);
@@ -763,11 +764,19 @@ button:focus-visible {
   background: rgb(0 0 0 / 0.35);
 }
 
+/* The title and × stay pinned to the dialog's top while the content scrolls. */
 .sheet-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  /* Edge to edge, so scrolled content (and the preview's shadow) never peeks beside it. */
+  margin-inline: -0.75rem;
+  padding: 0.25rem 0.75rem 0;
+  background: var(--bg);
 }
 
 .sheet-close {
