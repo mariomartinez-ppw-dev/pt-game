@@ -26,7 +26,8 @@
   --paint-3: light-dark(#fde047, #eab308); /* yellow */
   --paint-4: light-dark(#86efac, #22c55e); /* green */
   --paint-5: light-dark(#93c5fd, #3b82f6); /* blue */
-  --paint-6: light-dark(#c4b5fd, #a78bfa); /* purple */
+  /* A true purple: a pale lavender looked like the blue on a phone. */
+  --paint-6: light-dark(#c084fc, #b366f5); /* purple */
   --paint-7: light-dark(#f9a8d4, #f472b6); /* pink */
   --paint-8: light-dark(#d6b48c, #b0814f); /* brown */
   --paint-fg: light-dark(#1f2328, #16181c);
@@ -72,12 +73,13 @@ body {
   grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-areas: 'result' 'board' 'explain';
   gap: 0.75rem;
-  /* Narrow sides: in portrait the phone's width is what limits the board. */
-  padding:
-    max(0.75rem, env(safe-area-inset-top))
-    max(0.25rem, env(safe-area-inset-right))
-    max(0.75rem, env(safe-area-inset-bottom))
-    max(0.25rem, env(safe-area-inset-left));
+  /* Narrow sides: in portrait the phone's width is what limits the board.
+     Named so the mode panels can reach past them to the screen's edges. */
+  --pad-top: max(0.75rem, env(safe-area-inset-top));
+  --pad-right: max(0.25rem, env(safe-area-inset-right));
+  --pad-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  --pad-left: max(0.25rem, env(safe-area-inset-left));
+  padding: var(--pad-top) var(--pad-right) var(--pad-bottom) var(--pad-left);
 }
 
 /* Result strip: at the top in portrait, away from the finger. Its height
@@ -157,8 +159,7 @@ body {
 }
 
 .result[data-state='row'],
-.result[data-state='col'],
-.result[data-state='status'] {
+.result[data-state='col'] {
   font-size: clamp(1.1rem, 4.8vmin, 1.8rem);
 }
 
@@ -338,21 +339,29 @@ button:focus-visible {
     grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas: 'board result' 'board explain';
   }
+
+  /* The panel sits at the bottom of the right column, out to the right edge. */
+  .explain {
+    margin-left: 0;
+  }
 }
 
 /* --- View as a sum --- */
 
 .explain {
   grid-area: explain;
+  align-self: end;
   display: grid;
   justify-items: center;
-  align-content: start;
+  align-content: end;
+  /* The mode panels sit on the bottom edge, from side to side. */
+  margin: 0 calc(-1 * var(--pad-right)) calc(-1 * var(--pad-bottom)) calc(-1 * var(--pad-left));
 }
 
 /* Sum mode without a selected cell. */
 .sum-empty {
   margin: 0;
-  padding: 0.75rem 1rem;
+  padding: 0.75rem 1rem var(--pad-bottom);
   color: var(--muted);
   text-align: center;
 }
@@ -930,24 +939,31 @@ button:focus-visible {
   background: var(--header-bg);
 }
 
-/* Eight colors and the eraser in one row on a phone. */
+/* Eight colors in two rows of four; the eraser, round like them, ends the
+   first row. Fixed sizes: nothing shrinks or overflows, and every swatch is
+   a full finger target (2.75rem). */
 .paint-palette {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, 2.75rem);
+  grid-template-rows: repeat(2, 2.75rem);
   justify-content: center;
-  gap: 0.2rem;
+  gap: 0.5rem;
+}
+
+.swatch[data-eraser] {
+  grid-column: 5;
+  grid-row: 1;
 }
 
 .swatch {
-  flex: 1 1 0;
-  min-width: 0;
-  max-width: 2.75rem;
-  aspect-ratio: 1;
+  width: 2.75rem;
+  height: 2.75rem;
   display: grid;
   place-items: center;
   padding: 0;
   /* Muted, not --line: a light yellow must still show its edge on the panel. */
   border: 0.08rem solid var(--muted);
-  border-radius: 50%;
+  border-radius: 999px;
   background: var(--paint, var(--bg));
   color: var(--paint-fg);
 }
@@ -957,8 +973,8 @@ button:focus-visible {
 }
 
 .swatch .icon {
-  width: 60%;
-  height: 60%;
+  width: 1.6rem;
+  height: 1.6rem;
 }
 
 /* The check mark only shows on the chosen color. */
@@ -1007,14 +1023,13 @@ button:focus-visible {
 @media (orientation: landscape) {
   /* Next to the board there is height, not width: colors in a 3 × 3 grid. */
   .paint-palette {
-    display: grid;
     grid-template-columns: repeat(3, 2.75rem);
-    gap: 0.5rem;
+    grid-template-rows: none;
   }
 
-  .swatch {
-    width: 2.75rem;
-    height: 2.75rem;
+  .swatch[data-eraser] {
+    grid-column: auto;
+    grid-row: auto;
   }
 }
 
@@ -1069,9 +1084,21 @@ button:focus-visible {
   border-color: var(--accent);
 }
 
+/* Duplicate and Delete side by side on the card's top right: bare icons, no
+   background, so they hide as little of the drawing as possible. A thin halo
+   in the app's background color keeps them readable over any color. Each
+   still has a full finger target. A tap anywhere else opens the table. */
+.gallery-item {
+  position: relative;
+}
+
 .gallery-actions {
+  position: absolute;
+  top: 0;
+  right: 0;
   display: flex;
-  justify-content: space-around;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .gallery-action {
@@ -1082,9 +1109,56 @@ button:focus-visible {
   height: 2.75rem;
   padding: 0;
   border: 0;
-  border-radius: 999px;
   background: transparent;
-  color: var(--muted);
+  color: var(--fg);
+}
+
+.gallery-action .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  stroke-width: 2.25;
+  filter: drop-shadow(0 0 1px var(--bg)) drop-shadow(0 0 1px var(--bg)) drop-shadow(0 0 2px var(--bg));
+}
+
+/* Asking "Delete?": a red "Delete" in the middle of the card, the cancel
+   cross where the trash was (a double tap cancels). The card dims and gets a
+   dashed frame; the word says what will happen, not the color alone. */
+.gallery-confirm {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--danger);
+  color: var(--danger-fg);
+  font-weight: 700;
+  box-shadow: 0 0.1rem 0.4rem rgb(0 0 0 / 0.25);
+  animation: confirm-in 160ms ease-out;
+}
+
+@keyframes confirm-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-confirm {
+    animation: none;
+  }
+}
+
+.gallery-item[data-confirming] .gallery-open {
+  outline: 0.15rem dashed var(--danger);
+  outline-offset: -0.15rem;
+}
+
+.gallery-item[data-confirming] .thumb {
+  opacity: 0.55;
 }
 
 /* A drawing in small: unpainted squares in the table's own tone, thin lines. */
@@ -1105,46 +1179,27 @@ button:focus-visible {
   background: var(--paint);
 }
 
-/* --- Confirm deleting a drawing --- */
-
-.confirm-sheet {
-  width: min(100% - 1rem, 20rem);
-  margin-top: 25vh;
+/* --- Mode panels on the bottom edge ---
+   Sum, Cover, Swap and Paint share one shape: a bar across the bottom of
+   the screen, rounded only on top, its content kept clear of the phone's
+   gesture area and centered within 30rem on wide screens. */
+.sum,
+.cover,
+.swap,
+.paint {
+  width: 100%;
+  border-radius: 1rem 1rem 0 0;
+  padding-inline: max(0.75rem, calc((100% - 30rem) / 2));
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
-.confirm-thumb {
-  width: 7rem;
-  margin: 0.25rem auto 0;
-}
-
-.confirm-text {
-  margin: 0.75rem 0;
-  color: var(--muted);
-  text-align: center;
-}
-
-.confirm-actions {
-  display: flex;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-.confirm-cancel,
-.confirm-delete {
-  min-height: 2.75rem;
-  padding: 0 1.1rem;
-  border-radius: 999px;
-  font-weight: 650;
-}
-
-.confirm-cancel {
-  border: 0.1rem solid var(--accent);
-  background: var(--bg);
-  color: var(--accent);
-}
-
-.confirm-delete {
-  border: 0.1rem solid var(--danger);
-  background: var(--danger);
-  color: var(--danger-fg);
+@media (orientation: landscape) {
+  .sum,
+  .cover,
+  .swap,
+  .paint {
+    border-top-right-radius: 0;
+    border-top-left-radius: 1rem;
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+  }
 }

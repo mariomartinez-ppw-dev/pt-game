@@ -14,7 +14,7 @@ export function resultText(state: State, t: Strings): string {
 
 /**
  * `status` replaces the operation in modes without guides: in 'paint' it
- * says what the finger will do ("Painting in green").
+ * is empty.
  */
 export function renderResult(el: HTMLElement, state: State, t: Strings, status?: string): void {
   const text = status ?? resultText(state, t);

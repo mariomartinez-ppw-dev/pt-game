@@ -64,8 +64,6 @@ export const en: Strings = {
   colors: 'Colors',
   colorName: (color) => COLORS[color - 1] ?? COLORS[0],
   eraser: 'Eraser',
-  painting: (color) => `Painting in ${color}`,
-  erasing: 'Erasing',
   paintedCell: (label, color) => `${label}, ${color}`,
   paintAll: 'Paint the whole table',
   eraseAll: 'Erase the whole table',
@@ -79,8 +77,6 @@ export const en: Strings = {
   tableNumber: (n, total) => `Table ${n} of ${total}`,
   duplicateTable: (n) => `Duplicate table ${n}`,
   deleteTable: (n) => `Delete table ${n}`,
-  deleteQuestion: 'Delete this table?',
-  deleteWarning: 'It cannot be recovered.',
   cancel: 'Cancel',
   delete: 'Delete',
 };

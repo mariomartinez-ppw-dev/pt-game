@@ -94,6 +94,8 @@ No hay barra permanente de herramientas. El mismo tablero sirve para el niño y 
 
 Descartado en el borrador 0.5: la galería de siete modalidades del borrador 0.2 (Clásica, Reglas, Comparar, Patrones, Fichas, Áreas, Dedos). Clásica y Reglas son hoy la Tabla con guías; Áreas pasa a ser Grupos (hoy la pestaña Cuadrados de Suma, sección 3.4); Dedos es redundante con las guías; Patrones se reparte en Curiosidades; Fichas espera (sección 6). También se descarta el carrusel «Ver de otra forma» con «Anterior» y «Siguiente»: cada representación es una modalidad de Entender y se elige en el menú. *(Matiz acordado en 0.7: las pestañas Números y Cuadrados de Suma no reviven el carrusel. Son dos vistas del **mismo recorrido**, comparten el paso y se eligen directamente, sin «Anterior» ni «Siguiente»; sección 3.4.)*
 
+*Acordado (0.8, tras probarla en el teléfono):* **los paneles de las modalidades (Suma, Tapar, Intercambiar y Pintar) van pegados al borde inferior**, de lado a lado, con las esquinas redondeadas solo arriba, como una barra de herramientas. Su relleno respeta la barra de gestos del teléfono, y en pantallas anchas el contenido se centra en unos 30rem. En horizontal, el panel ocupa la parte de abajo de la columna derecha, hasta el borde.
+
 ### 2.3 Qué se conserva al cambiar de modalidad
 
 - La operación seleccionada (las dos guías) se conserva siempre.
@@ -261,16 +263,17 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
 
 ### 5.1 Pintar *(acordado, entrega 0.8)*
 
-**Pantalla.** En vertical, la tabla arriba y el panel debajo; en horizontal, la tabla a la izquierda y el panel a la derecha (colores en una cuadrícula de 3 × 3). En la franja de arriba se lee qué hará el dedo: «Pintando de verde» o «Borrando». Así no depende del color de la muestra, y el lector de pantalla lo anuncia. Las guías no aparecen, porque en Pintar tocar significa pintar.
+**Pantalla.** En vertical, la tabla arriba y el panel debajo; en horizontal, la tabla a la izquierda y el panel a la derecha (colores en una cuadrícula de 3 × 3). Las guías no aparecen, porque en Pintar tocar significa pintar. *Ajuste tras probarla (0.8):* la franja de arriba queda **vacía** en Pintar. Al principio decía «Pintando de verde» o «Borrando», pero era redundante: la muestra elegida ya lleva anillo y ✓ (y el lector de pantalla anuncia cuál está presionada), y el niño entiende qué hará al ver los colores.
 
 ```
 ┌─────────────────────────────────────┐
 │ Pintar                          ☰   │
-│        Pintando de verde            │
+│                                     │  ← franja vacía
 │  🪣 │ 1  2  3  4  5  6  7  8  9  10 │  ← la esquina pinta todo
 │  1  │ 1  2  3  …                    │
 │  …  │      (la tabla)               │
-│  ● ● ● ● [✓] ● ● ●  goma            │  ← 8 colores + goma
+│          ●  ●  ●  ●  ⌫              │  ← la goma cierra la primera fila
+│          ● [✓] ●  ●                 │  ← 8 colores en 2 filas de 4
 │  ↶ Deshacer      ▦ Mis tablas       │  (+ Imprimir desde la 0.8.1)
 └─────────────────────────────────────┘
 ```
@@ -279,7 +282,8 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
 
 - Tonos **claros**, para que los números se lean encima en pantalla y en papel. En tema oscuro se usa una versión más profunda del mismo color; en papel, siempre la clara.
 - La muestra elegida lleva un **borde grueso y una ✓**. *(En el menú la modalidad actual no lleva ✓; en una paleta sí es lo convencional y no depende del color.)* Cada muestra se nombra para el lector de pantalla («Verde», «Goma»).
-- Nueve muestras caben en una fila de un teléfono de 360 px (unos 34 px cada una). Si resultan apretadas, se pasan a dos filas.
+- *Ajuste tras probarla (0.8):* los colores van en **dos filas de cuatro**, y la goma, redonda como ellos y con la misma separación, cierra la primera fila. *(Se probó la goma alta como las dos filas, y separada de los colores: las dos se veían artificiales.)* En una sola fila, las nueve muestras se encogían y en algunos teléfonos (Firefox en iPhone, Android) aparecía un desplazamiento horizontal. Con tamaño fijo, cada muestra mide 44 px, un blanco cómodo para el dedo. En horizontal, cuadrícula de 3 × 3.
+- *Ajuste tras probarla (0.8):* el morado era un lavanda claro que en el teléfono se confundía con el azul. Ahora es un morado de verdad.
 
 **Qué se puede hacer sobre la tabla:**
 
@@ -313,7 +317,8 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
 - Después, sus tablas **de la más reciente a la más antigua**, como **miniaturas** de 10 × 10 con solo los colores (sin números, encabezados, nombres ni fechas: la reconoce por cómo se ve). La abierta lleva un borde grueso, como la modalidad actual en el menú.
 - Dos columnas en el teléfono en vertical; más en horizontal o en tableta. Si hay muchas, el diálogo se desplaza.
 - **Tocar una miniatura** la abre y cierra el diálogo.
-- Debajo de cada miniatura, a la vista (no en un menú «⋮»): **Duplicar** crea una copia, la pone primera y la abre (para hacer una variante sin tocar el original); **Eliminar** pide confirmación, con la miniatura: «¿Eliminar esta tabla? No se podrá recuperar», «Cancelar» y «Eliminar».
+- *Ajuste tras probarla (0.8):* **Duplicar y Eliminar van juntos, arriba a la derecha** de cada miniatura, a la vista (no en un menú «⋮»). Son iconos **sin fondo**, para no tapar el dibujo, con un halo fino del color de fondo para que se lean sobre cualquier color, y con un área de toque de 44 px. Tocar cualquier otra parte de la tarjeta la abre. *(Se probaron en las dos esquinas, con fondo: no gustó.)* **Duplicar** crea una copia, la pone primera y la abre (para hacer una variante sin tocar el original).
+- **Eliminar pide confirmación en el mismo lugar**, sin un segundo diálogo encima *(ajuste 0.8)*. Aparece un botón rojo **«Eliminar»** en el **centro de la tarjeta** y, donde estaba el bote de basura, una **✕** para cancelar. Así, un doble toque rápido sobre el bote cancela en vez de borrar. Mientras pregunta, la tarjeta se atenúa y lleva un marco discontinuo; la palabra «Eliminar» dice qué pasará, sin depender del color. Cualquier otro toque en el diálogo (también sobre la miniatura, que entonces no se abre), Escape o la ✕ cancelan; el bote de otra tarjeta pasa la pregunta a esa. Una sola tarjeta pregunta a la vez y nada se cancela solo (sin temporizador). Con teclado, el foco va primero a «Cancelar»: Enter dos veces nunca borra. Al eliminar, la tarjeta se desvanece y el foco pasa a la siguiente. *Descartado:* borrar sin preguntar con un aviso «Deshacer» temporal (depende de un temporizador y un niño puede no verlo).
 - Una tabla nueva **no entra en la galería hasta tener al menos una casilla pintada**, para no llenarla de tablas en blanco.
 - Al eliminar la tabla abierta se abre la siguiente más reciente; si era la única, queda una tabla sencilla nueva.
 - Sin límite: cada tabla pesa menos de 1 KB.
@@ -510,6 +515,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.8, ajustes tras probarla en el teléfono:** colores en dos filas de cuatro con la goma al lado (sin desplazamiento horizontal); paneles de todas las modalidades pegados al borde inferior; morado distinto del azul; la franja queda vacía en Pintar; la goma, redonda, cierra la primera fila de colores; Duplicar y Eliminar juntos arriba a la derecha, sin fondo; Eliminar confirma en el mismo lugar, sin segundo diálogo.
 - **Borrador 0.8, Taller:** una sola modalidad (Pintar) con «Mis tablas» e «Imprimir» en su panel; paleta de 8 colores y goma; la esquina pinta toda la tabla; «Deshacer»; encabezados neutros; sin «Borrar todo»; las obras se guardan en el dispositivo y se abre la última; galería con miniaturas, duplicar y eliminar; imprimir como recurso, con título, vista previa, tamaño carta y 1 o 4 por hoja; se descarta «Imprimir en blanco»; entregas 0.8, 0.8.1 y 0.8.2.
 - **0.7.2, Tapar:** «Otra al azar»: las asas se deslizan de forma irregular y frenan en una pregunta tapada; sin puntaje ni rondas; se puede dejar en cualquier momento.
 - **0.7.1, Tapar:** el resultado revelado aparece donde estaba «Revelar», con la indicación debajo (observación 3); una pulsación larga sobre «Revelar», «−» o «+» cuenta como toque, y los botones no seleccionan su texto.

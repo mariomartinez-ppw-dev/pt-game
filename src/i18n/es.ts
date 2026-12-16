@@ -64,8 +64,6 @@ export const es = {
   colors: 'Colores',
   colorName: (color: number) => COLORS[color - 1] ?? COLORS[0],
   eraser: 'Goma',
-  painting: (color: string) => `Pintando de ${color}`,
-  erasing: 'Borrando',
   paintedCell: (label: string, color: string) => `${label}, ${color}`,
   paintAll: 'Pintar toda la tabla',
   eraseAll: 'Borrar toda la tabla',
@@ -79,8 +77,6 @@ export const es = {
   tableNumber: (n: number, total: number) => `Tabla ${n} de ${total}`,
   duplicateTable: (n: number) => `Duplicar la tabla ${n}`,
   deleteTable: (n: number) => `Eliminar la tabla ${n}`,
-  deleteQuestion: '¿Eliminar esta tabla?',
-  deleteWarning: 'No se podrá recuperar.',
   cancel: 'Cancelar',
   delete: 'Eliminar',
 };

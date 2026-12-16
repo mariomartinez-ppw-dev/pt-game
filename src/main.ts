@@ -6,7 +6,7 @@ import { createGallery } from './gallery';
 import { attachGuides } from './guides';
 import { resolveLanguage, strings, type LangChoice, type Strings } from './i18n';
 import { createMenu } from './menu';
-import { createPaintPanel, paintStatus } from './paint';
+import { createPaintPanel } from './paint';
 import { loadPrefs, savePrefs } from './prefs';
 import { registerServiceWorker } from './pwa';
 import { renderResult } from './result';
@@ -60,7 +60,7 @@ const cover = createCoverPanel($('#cover'), store, () =>
   board.focusCell(store.get().row, store.get().col),
 );
 const swap = createSwapPanel($('#swap'));
-const gallery = createGallery($<HTMLDialogElement>('#gallery'), $<HTMLDialogElement>('#delete-table'), workshop);
+const gallery = createGallery($<HTMLDialogElement>('#gallery'), workshop);
 const paint = createPaintPanel($('#paint'), workshop, () => gallery.open());
 const settings = createSettings($<HTMLDialogElement>('#settings'), (choice) => {
   langChoice = choice;
@@ -85,7 +85,8 @@ function render(): void {
   const state = store.get();
   const drawing = state.mode === 'paint' ? workshop.view() : null;
   board.update(state, t, drawing && { cells: drawing.current.cells, tool: drawing.tool });
-  renderResult(resultEl, state, t, drawing ? paintStatus(drawing.tool, t) : undefined);
+  // Paint has no operation to show: the strip stays empty (the swatch shows the tool).
+  renderResult(resultEl, state, t, drawing ? '' : undefined);
   sum.render(state, t);
   cover.render(state, t);
   swap.render(state, t);

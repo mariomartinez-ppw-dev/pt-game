@@ -8,16 +8,12 @@ export interface PaintPanel {
   render(state: State, t: Strings): void;
 }
 
-/** The result strip in 'paint' mode says what the finger will do. */
-export function paintStatus(tool: Tool, t: Strings): string {
-  return tool === ERASER ? t.erasing : t.painting(t.colorName(tool));
-}
-
 /**
- * The 'paint' mode panel, under the board: the palette (eight colors and the
- * eraser), then "Undo" and "My tables". The chosen swatch has a thick ring
- * and a check mark, so it does not rely on color alone. No "Close": modes
- * are left from the menu.
+ * The 'paint' mode panel, under the board: the palette (eight colors in two
+ * rows of four, the eraser beside them), then "Undo" and "My tables". The
+ * chosen swatch has a thick ring and a check mark, so it does not rely on
+ * color alone; it is the only place that shows the tool (the result strip
+ * stays empty). No "Close": modes are left from the menu.
  */
 export function createPaintPanel(panel: HTMLElement, workshop: Workshop, onGallery: () => void): PaintPanel {
   const palette = document.createElement('div');
