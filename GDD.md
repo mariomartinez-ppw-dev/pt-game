@@ -385,7 +385,7 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.7 | **Suma con pestañas Números y Cuadrados** (el rectángulo sobre la tabla, sección 3.4) | Entregada |
 | 0.7.1 | Tapar: al revelar, la operación con su resultado aparece donde estaba «Revelar»; pulsación larga en los botones (sección 3.3) | Entregada |
 | 0.7.2 | Tapar: «Otra al azar», con las asas deslizándose de forma irregular hasta una pregunta tapada (sección 3.3) | Entregada |
-| 0.8 | **Taller: Pintar y Mis tablas.** Paleta de 8 colores y goma, esquina que pinta todo, Deshacer, galería con miniaturas, duplicar y eliminar; los dibujos se guardan en el dispositivo (secciones 5.1 y 5.2) | En prueba |
+| 0.8 | **Taller: Pintar y Mis tablas.** Paleta de 8 colores y goma, esquina que pinta todo, Deshacer, Espejo, galería con miniaturas, duplicar y eliminar; los dibujos se guardan en el dispositivo (secciones 5.1 y 5.2) | Entregada |
 | 0.8.1 | Imprimir: diálogo de preparación con título «Tabla pitagórica de ___» y vista previa, 1 por hoja carta (sección 5.3) | Acordada |
 | 0.8.2 | Imprimir 4 copias del mismo diseño por hoja carta, con líneas de corte (sección 5.3) | Acordada |
 | 0.9 | Prueba en familia con las actividades de la sección 6.1 y ajustes según lo observado | Propuesta |
