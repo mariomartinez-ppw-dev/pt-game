@@ -6,6 +6,9 @@ const groupsOf = (groups: number, size: number) =>
 const addedTimes = (term: number, times: number) =>
   `${term} added ${times} ${times === 1 ? 'time' : 'times'}`;
 
+const columnsOf = (columns: number, size: number) =>
+  `${columns} ${columns === 1 ? 'column' : 'columns'} of ${size} ${size === 1 ? 'square' : 'squares'}`;
+
 export const en: Strings = {
   appTitle: 'Multiplication table',
   boardLabel: 'Multiplication table from 1 to 10',
@@ -51,4 +54,11 @@ export const en: Strings = {
   removeTerm: (term) => `Remove a ${term}`,
   close: 'Close',
   sumProgress: (added, steps) => `${added} of ${steps}`,
+  sumTabs: 'See the sum as',
+  sumNumbers: 'Numbers',
+  sumSquares: 'Squares',
+  columnsOf,
+  squaresLabel: (columns, size, total) => `${columnsOf(columns, size)}: ${total}`,
+  addColumn: (size) => `Add another column of ${size}`,
+  removeColumn: (size) => `Remove a column of ${size}`,
 };

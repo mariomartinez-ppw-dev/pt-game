@@ -11,6 +11,7 @@ import {
   removeStep,
   reveal,
   setMode,
+  setSumShape,
   summarize,
   sumView,
   swapView,
@@ -23,7 +24,7 @@ const at = (
   col: number,
   sum: number | null = null,
   mode: State['mode'] = sum === null ? 'table' : 'sum',
-): State => ({ mode, row, col, sum, revealed: false });
+): State => ({ mode, row, col, sum, sumShape: 'numbers', revealed: false });
 
 describe('store', () => {
   it('starts in the plain table: guides parked, sum closed', () => {
@@ -238,8 +239,87 @@ describe('sum card', () => {
 
   it('has no swap: the card is the sum alone', () => {
     expect(Object.keys(sumView(sumOn(4, 6).get())!).sort()).toEqual(
-      ['added', 'canAdd', 'canRemove', 'steps', 'term', 'terms', 'total'],
+      ['added', 'canAdd', 'canRemove', 'shape', 'steps', 'term', 'terms', 'total'],
     );
+  });
+});
+
+describe('sum squares tab', () => {
+  function squaresOn(row: number, col: number, steps: number) {
+    const store = createStore();
+    store.set({ row, col });
+    store.set(setMode('sum'));
+    store.set(setSumShape('squares'));
+    for (let i = 0; i < steps; i++) store.set(addStep(store.get()));
+    return store;
+  }
+  /** The cells marked as squares, as "r×c". */
+  const squares = (state: State) => {
+    const found: string[] = [];
+    for (let r = 1; r <= 10; r++) {
+      for (let c = 1; c <= 10; c++) if (cellView(state, r, c).square) found.push(`${r}×${c}`);
+    }
+    return found;
+  };
+
+  it('always starts on numbers, with no squares', () => {
+    const store = createStore();
+    store.set({ row: 3, col: 4 });
+    store.set(setMode('sum'));
+    expect(store.get().sumShape).toBe('numbers');
+    store.set(addStep(store.get()));
+    expect(squares(store.get())).toEqual([]);
+  });
+
+  it('fills the rectangle column by column, from 1 × 1 to the sum cell', () => {
+    expect(squares(squaresOn(3, 4, 0).get())).toEqual([]);
+    expect(squares(squaresOn(3, 4, 1).get())).toEqual(['1×1', '2×1', '3×1']);
+    expect(squares(squaresOn(3, 4, 2).get())).toEqual(['1×1', '1×2', '2×1', '2×2', '3×1', '3×2']);
+  });
+
+  it('has as many squares as the running total, for every operation and step', () => {
+    for (let row = 1; row <= 10; row++) {
+      for (let col = 1; col <= 10; col++) {
+        const store = squaresOn(row, col, 0);
+        for (let step = 1; step <= col; step++) {
+          store.set(addStep(store.get()));
+          const state = store.get();
+          expect(squares(state).length).toBe(Number(sumView(state)!.total));
+        }
+      }
+    }
+  });
+
+  it('keeps numbers only on the visited row: the running total', () => {
+    const state = squaresOn(3, 4, 2).get();
+    expect(cellView(state, 3, 2)).toMatchObject({ square: true, visited: true, text: '6' });
+    expect(cellView(state, 2, 2)).toMatchObject({ square: true, visited: false });
+  });
+
+  it('switching tabs keeps the step; moving a guide restarts it and keeps the tab', () => {
+    const store = squaresOn(3, 4, 2);
+    store.set(setSumShape('numbers'));
+    expect(store.get().sum).toBe(2);
+    store.set(setSumShape('squares'));
+    store.set({ col: 5 });
+    expect(store.get()).toMatchObject({ sum: 0, sumShape: 'squares' });
+  });
+
+  it('goes back to numbers when the mode is chosen again or left', () => {
+    const store = squaresOn(3, 4, 2);
+    store.set(setMode('sum'));
+    expect(store.get().sumShape).toBe('numbers');
+    store.set(setSumShape('squares'));
+    store.set(setMode('table'));
+    expect(store.get().sumShape).toBe('numbers');
+    expect(store.get()).toEqual(at(3, 4));
+  });
+
+  it('only exists in sum mode', () => {
+    const store = createStore();
+    store.set({ row: 3, col: 4 });
+    store.set(setSumShape('squares'));
+    expect(store.get().sumShape).toBe('numbers');
   });
 });
 

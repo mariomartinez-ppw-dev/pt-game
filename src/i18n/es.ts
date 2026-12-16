@@ -5,6 +5,9 @@ const groupsOf = (groups: number, size: number) =>
 const addedTimes = (term: number, times: number) =>
   `${term} sumado ${times} ${times === 1 ? 'vez' : 'veces'}`;
 
+const columnsOf = (columns: number, size: number) =>
+  `${columns} ${columns === 1 ? 'columna' : 'columnas'} de ${size} ${size === 1 ? 'cuadrado' : 'cuadrados'}`;
+
 export const es = {
   appTitle: 'Tabla pitagórica',
   boardLabel: 'Tabla de multiplicar del 1 al 10',
@@ -50,6 +53,13 @@ export const es = {
   removeTerm: (term: number) => `Quitar un ${term}`,
   close: 'Cerrar',
   sumProgress: (added: number, steps: number) => `${added} de ${steps}`,
+  sumTabs: 'Ver la suma como',
+  sumNumbers: 'Números',
+  sumSquares: 'Cuadrados',
+  columnsOf,
+  squaresLabel: (columns: number, size: number, total: string) => `${columnsOf(columns, size)}: ${total}`,
+  addColumn: (size: number) => `Agregar otra columna de ${size}`,
+  removeColumn: (size: number) => `Quitar una columna de ${size}`,
 };
 
 export type Strings = typeof es;

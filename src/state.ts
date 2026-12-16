@@ -7,6 +7,12 @@ import { TABLE_SIZE, product, repeatedSum } from './math';
 export type Mode = 'table' | 'sum' | 'cover' | 'swap';
 
 /**
+ * The two tabs of the sum card: the same walk seen as numbers (3 + 3 + 3)
+ * or as squares (columns of 3 squares filling a rectangle on the board).
+ */
+export type SumShape = 'numbers' | 'squares';
+
+/**
  * Exploration state of the board.
  *
  * `mode` is the menu choice. In 'sum' mode the sum card is open whenever
@@ -17,6 +23,8 @@ export type Mode = 'table' | 'sum' | 'cover' | 'swap';
  * `sum` is the "view as sum" card: null when closed, otherwise how many
  * times the row's factor has been added so far (0..col). The sum walks the
  * row, like reciting its table: 3 × 4 is 3 + 3 + 3 + 3 (3, 6, 9, 12).
+ * `sumShape` is the sum card's tab. It always starts on 'numbers' and is
+ * not saved; switching tabs keeps the sum where it is.
  * `revealed` is for 'cover' mode, where the crossing's product stays hidden
  * until revealed. Moving a guide asks a new question, hidden again.
  */
@@ -25,6 +33,7 @@ export interface State {
   row: number;
   col: number;
   sum: number | null;
+  sumShape: SumShape;
   revealed: boolean;
 }
 
@@ -33,6 +42,7 @@ export const initialState: State = {
   row: 0,
   col: 0,
   sum: null,
+  sumShape: 'numbers',
   revealed: false,
 };
 
@@ -72,7 +82,8 @@ export function applyPatch(state: State, patch: Partial<State>): State {
   let revealed = patch.revealed ?? state.revealed;
   if (guidesMoved && patch.revealed === undefined) revealed = false;
   if (mode !== 'cover' || !row || !col) revealed = false;
-  return { mode, row, col, sum, revealed };
+  const sumShape = mode === 'sum' ? (patch.sumShape ?? state.sumShape) : 'numbers';
+  return { mode, row, col, sum, sumShape, revealed };
 }
 
 export function createStore(initial: State = initialState): Store {
@@ -87,6 +98,7 @@ export function createStore(initial: State = initialState): Store {
         next.row === state.row &&
         next.col === state.col &&
         next.sum === state.sum &&
+        next.sumShape === state.sumShape &&
         next.revealed === state.revealed
       ) return;
       state = next;
@@ -100,12 +112,15 @@ export function createStore(initial: State = initialState): Store {
 
 // --- Actions (patches for store.set) ---
 
-/** Choosing a mode starts it fresh: the sum opens at zero, the crossing covered. */
+/** Choosing a mode starts it fresh: the sum opens at zero on numbers, the crossing covered. */
 export const setMode = (mode: Mode): Partial<State> => ({
   mode,
   sum: null,
+  sumShape: 'numbers',
   revealed: false,
 });
+/** 'sum' mode: switches tab; the sum keeps its step. */
+export const setSumShape = (sumShape: SumShape): Partial<State> => ({ sumShape });
 /** 'cover' mode: shows the hidden product of the crossing. */
 export const reveal = (): Partial<State> => ({ revealed: true });
 /** 'sum' mode: one step right along the row (adds the row's factor once more). */
@@ -122,6 +137,12 @@ export interface CellView {
   selected: boolean;
   /** Reached by the sum so far (cells 1..sum of the ruler's row). */
   visited: boolean;
+  /**
+   * 'squares' tab: inside the rectangle from 1 × 1 to the sum's current cell.
+   * Each such cell stands for one square, not for its product; only the
+   * visited cells (the bottom edge) keep their number, the running total.
+   */
+  square: boolean;
   /**
    * 'swap' mode: on the walk of `row` groups of `col` (path 'a', down column
    * col) or of `col` groups of `row` (path 'b', down column row).
@@ -144,6 +165,13 @@ export function cellView(state: State, row: number, col: number): CellView {
   const inRow = state.row === row;
   const inCol = state.col === col;
   const visited = state.sum !== null && inRow && col >= 1 && col <= state.sum;
+  const square =
+    state.sum !== null &&
+    state.sumShape === 'squares' &&
+    row >= 1 &&
+    row <= state.row &&
+    col >= 1 &&
+    col <= state.sum;
   const selected = inRow && inCol;
   const hidden = state.mode === 'cover' && selected && !state.revealed;
   const swapping = state.mode === 'swap' && state.row > 0 && state.col > 0;
@@ -158,6 +186,7 @@ export function cellView(state: State, row: number, col: number): CellView {
     inCol,
     selected,
     visited,
+    square,
     swapPath,
     reflection: swapping && distinct && row === state.col && col === state.row,
   };
@@ -198,6 +227,8 @@ export interface SumView {
   total: string;
   canAdd: boolean;
   canRemove: boolean;
+  /** The card's tab: the same walk as numbers or as squares. */
+  shape: SumShape;
 }
 
 /** What the sum card shows, or null when it is closed. */
@@ -212,6 +243,7 @@ export function sumView(state: State): SumView | null {
     total: added ? cellView(state, state.row, added).text : '0',
     canAdd: added < state.col,
     canRemove: added > 0,
+    shape: state.sumShape,
   };
 }
 

@@ -369,6 +369,11 @@ button:focus-visible {
   font-weight: 800;
 }
 
+/* "2 columns of 3 squares" may wrap between words on narrow phones. */
+.sum-words {
+  text-align: center;
+}
+
 .sum-controls {
   display: flex;
   align-items: center;
@@ -397,6 +402,79 @@ button:focus-visible {
   text-align: center;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* Sum tabs (Numbers | Squares): a segmented control, see below. */
+.sum-tabs {
+  justify-self: center;
+  margin-top: 0.25rem;
+}
+
+/* --- Segmented control (pill) ---
+   Design rule: every pill animates between its options and can be dragged
+   like a switch. Equal segments; the pill slides under the chosen one, which
+   is also bold, so it does not rely on color alone. */
+
+.segmented {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: var(--bg);
+  /* Horizontal moves drag the pill; vertical ones still scroll the page. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.segmented::before {
+  content: '';
+  position: absolute;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  left: 0.2rem;
+  width: calc((100% - 0.4rem) / var(--count));
+  border-radius: 999px;
+  background: var(--accent);
+  transform: translateX(calc(var(--index) * 100%));
+  transition: transform 200ms ease-out;
+}
+
+/* While dragged, the pill follows the finger without delay. */
+.segmented[data-dragging]::before {
+  transform: translateX(var(--drag-x));
+  transition: none;
+}
+
+.segmented-option {
+  position: relative;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 550;
+  transition: color 200ms ease-out;
+}
+
+.segmented-option[aria-selected='true'] {
+  color: var(--accent-fg);
+  font-weight: 750;
+  cursor: grab;
+}
+
+/* While dragging, the label over the pill is the one it would settle on. */
+.segmented[data-dragging] .segmented-option {
+  color: var(--muted);
+  cursor: grabbing;
+}
+
+.segmented[data-dragging] .segmented-option[data-near] {
+  color: var(--accent-fg);
 }
 
 /* --- Cover mode --- */
@@ -449,6 +527,52 @@ button:focus-visible {
   height: 0.3em;
   border-radius: 50%;
   background: var(--accent);
+}
+
+/* Squares tab: the rectangle from 1 × 1 to the sum's cell. Each cell is one
+   filled square instead of its product (shape, not only color). The row's
+   visited cells keep their number on the square: the running total. */
+.cell[data-square] {
+  color: transparent;
+}
+
+.cell[data-square]::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  z-index: -1;
+  border-radius: 0.08em;
+  background: var(--accent);
+  animation: square-in 200ms ease-out;
+}
+
+/* A square grows from the cell's center when it appears: on switching to
+   Squares, or for the new column after "+". */
+@keyframes square-in {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: every change is instant. */
+@media (prefers-reduced-motion: reduce) {
+  .segmented::before,
+  .segmented-option {
+    transition: none;
+  }
+
+  .cell[data-square]::after {
+    animation: none;
+  }
+}
+
+.cell[data-square][data-visited] {
+  color: var(--accent-fg);
+}
+
+.cell[data-square][data-visited]::before {
+  display: none;
 }
 
 /* --- Swap mode (a curiosity) --- */

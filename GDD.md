@@ -1,6 +1,6 @@
 # Tabla pitagórica · Laboratorio de multiplicación
 
-Documento de diseño (GDD) · Borrador 0.6 · 15 de diciembre de 2026 · Nombre provisional  
+Documento de diseño (GDD) · Borrador 0.7 · 15 de diciembre de 2026 · Nombre provisional  
 PWA para teléfonos y tabletas · Español e inglés · Tema claro y oscuro · Uso individual o acompañado
 
 > **Cómo leer este documento.** Es un documento vivo. Las decisiones tienen tres estados: **acordada** (confirmada), **propuesta** (recomendada, a la espera de confirmación) y **pendiente** (abierta). Cada estado se indica en el lugar donde aplica y se resume en la sección 9. La evidencia de uso real (sección 1.1) tiene prioridad sobre las suposiciones del resto del documento.
@@ -9,7 +9,7 @@ PWA para teléfonos y tabletas · Español e inglés · Tema claro y oscuro · U
 
 **La inquietud original:** saber cómo se obtiene el resultado de dos números que se multiplican. Todo lo que entra en la aplicación tiene que ayudar a responderla, o declararse como lo que es: una curiosidad o un juego creativo.
 
-Un niño busca cuánto es 4 × 6. Desliza una guía hasta el 4 y otra hasta el 6. En el cruce lee 24. Al elegir **Suma** en el menú, construye 6, 12, 18 y 24. Si quiere, lo ve como cuatro filas de seis puntos. Más tarde descubre, como curiosidad, que 6 × 4 también da 24. Otro día pinta la tabla a su gusto y la imprime.
+Un niño busca cuánto es 4 × 6. Desliza una guía hasta el 4 y otra hasta el 6. En el cruce lee 24. Al elegir **Suma** en el menú, construye 4, 8, 12… 24 recorriendo la fila del 4. Si quiere, cambia a la pestaña **Cuadrados** y ve la misma suma como seis columnas de cuatro cuadrados. Más tarde descubre, como curiosidad, que 6 × 4 también da 24. Otro día pinta la tabla a su gusto y la imprime.
 
 La experiencia central consiste en **elegir, anticipar, comprobar y explicar**. El niño decide cuándo detenerse. Una consulta de cinco segundos es tan válida como una sesión completa de exploración.
 
@@ -19,7 +19,7 @@ Las modalidades del menú se organizan en tres secciones, en este orden:
 
 | Sección | Para qué sirve | Modalidades |
 |---|---|---|
-| **Entender el resultado** | Resolver la operación y ver de otra forma cómo se obtiene | Tabla, Suma, Tapar, Grupos (rectángulo), Saltos, División |
+| **Entender el resultado** | Resolver la operación y ver de otra forma cómo se obtiene | Tabla, Suma (pestañas Números y Cuadrados), Tapar, Saltos, División |
 | **Curiosidades** | Propiedades y regularidades de la tabla: interesantes, pero no responden «¿cómo se obtiene?» | Intercambiar (conmutatividad), Mismo resultado, Múltiplos, Comparar filas y columnas, Diagonal |
 | **Taller** | Decorar la tabla con colores y llevársela impresa | Pintar, Imprimir |
 
@@ -85,10 +85,11 @@ No hay barra permanente de herramientas. El mismo tablero sirve para el niño y 
 8. *(Ajuste tras probar la 0.5.)* Ninguna modalidad tiene «Cerrar» en su panel: se cambia de modalidad solo desde el menú.
 9. *(Ajuste tras probar la 0.6.)* La modalidad actual se señala con un borde que las demás no tienen (y `aria-current`), sin marca de verificación.
 10. **Convención para todo diálogo (menú, ajustes y los que vengan):** se cierra con un botón «×» en la cabecera, a la derecha del título (su nombre accesible es «Cerrar»), con Escape o tocando fuera.
+11. *(Acordado en 0.7.)* **Convención para toda píldora** (selector de opciones con una píldora bajo la elegida, como Números | Cuadrados y los que vengan): la píldora **se desliza** entre opciones (unos 200 ms) y **se puede arrastrar con el dedo**, como un interruptor. Al soltarla se queda en la opción más cercana; mientras se arrastra, la etiqueta sobre la que quedaría se resalta. Un arrastre corto cuenta como toque. Alternativas: tocar la opción y las flechas del teclado. Opciones de igual ancho; la elegida también va en negrita, para no depender del color. Con movimiento reducido, se mueve sin transición. Se implementa una sola vez (`src/segmented.ts`).
 
 *Acordado (borrador 0.5):* el menú se divide en las **tres secciones** de la sección 1 (Entender el resultado, Curiosidades, Taller), cada una con su título. Tabla va primero, dentro de Entender. *Acordado (0.6):* las tres secciones se muestran siempre, aunque alguna todavía no tenga modalidades disponibles. Las modalidades futuras ya planificadas aparecen desactivadas, con la etiqueta «Próximamente» (por ahora, Pintar e Imprimir en el Taller), para ver desde ya la estructura completa. Las secciones se muestran siempre desplegadas; si no caben en la pantalla, el menú se desplaza.
 
-Descartado en el borrador 0.5: la galería de siete modalidades del borrador 0.2 (Clásica, Reglas, Comparar, Patrones, Fichas, Áreas, Dedos). Clásica y Reglas son hoy la Tabla con guías; Áreas pasa a ser Grupos; Dedos es redundante con las guías; Patrones se reparte en Curiosidades; Fichas espera (sección 6). También se descarta el carrusel «Ver de otra forma» con «Anterior» y «Siguiente»: cada representación es una modalidad de Entender y se elige en el menú.
+Descartado en el borrador 0.5: la galería de siete modalidades del borrador 0.2 (Clásica, Reglas, Comparar, Patrones, Fichas, Áreas, Dedos). Clásica y Reglas son hoy la Tabla con guías; Áreas pasa a ser Grupos (hoy la pestaña Cuadrados de Suma, sección 3.4); Dedos es redundante con las guías; Patrones se reparte en Curiosidades; Fichas espera (sección 6). También se descarta el carrusel «Ver de otra forma» con «Anterior» y «Siguiente»: cada representación es una modalidad de Entender y se elige en el menú. *(Matiz acordado en 0.7: las pestañas Números y Cuadrados de Suma no reviven el carrusel. Son dos vistas del **mismo recorrido**, comparten el paso y se eligen directamente, sin «Anterior» ni «Siguiente»; sección 3.4.)*
 
 ### 2.3 Qué se conserva al cambiar de modalidad
 
@@ -168,22 +169,33 @@ Solo se tapa **el cruce de las guías**: la casilla muestra «?», la franja «7
 
 Descartado por ahora: tapar toda la tabla y que el adulto elija qué casillas tapar. *(Pendiente, tras las pruebas: sumar con el total tapado, combinando Tapar y Suma.)*
 
-### 3.4 Grupos: el rectángulo *(próxima en Entender)*
+### 3.4 Cuadrados: la suma como rectángulo *(acordado, entrega 0.7)*
 
-Muestra 4 × 6 como **cuatro filas de seis**: un rectángulo de 24 unidades que se pueden contar. Es la representación de área y la de «grupos de», a la vez.
+*Acordado (0.7):* el rectángulo deja de ser una modalidad aparte («Grupos») y pasa a ser **una pestaña de Suma**. Suma y rectángulo responden a la misma pregunta («¿cómo se llega a 12?») y avanzan con el mismo «+». Como modalidades separadas parecerían dos cosas distintas.
 
-Dos formas posibles *(pendiente, decidir al planificar la entrega)*:
+- La tarjeta de Suma tiene dos pestañas: **Números | Cuadrados**. Siempre empieza en Números; la pestaña elegida no se guarda y vuelve a Números al elegir Suma de nuevo en el menú. Cambiar de pestaña **no** reinicia la suma: es el mismo recorrido visto de otra forma. Mover una guía sí lo reinicia (es otra pregunta), y la pestaña se conserva.
+- Las pestañas comparten el título («3 sumado 4 veces»), «−», «+» y el contador.
+- **Columna a columna, como la Suma.** Con 3 × 4, cada «+» agrega una **columna de 3 cuadrados**: el rectángulo va de la casilla 1 × 1 hasta la casilla del paso actual en la fila 3. Así «+ 3» es, literalmente, «3 cuadrados más».
+- **Sobre la propia tabla** (la opción A del borrador): no hay panel con dibujos. Dentro del rectángulo cada casilla muestra **un cuadrado lleno en lugar de su número**, porque ahí cada casilla vale «un cuadrado» y no un producto. Las casillas de la fila recorrida también son cuadrados, pero conservan su número encima: el subtotal (3, 6, 9, 12). La casilla de la esquina dice siempre cuántos cuadrados tiene el rectángulo, y el niño lo puede comprobar contando, que es su método (sección 1.1).
+- En la tarjeta se lee «2 columnas de 3 cuadrados = 6».
+- *Acordado (0.7):* **transición breve al cambiar de pestaña** (unos 200 ms), siempre como respuesta a un toque: la píldora del selector se desliza, los cuadrados crecen desde el centro de su casilla (con «+», solo la columna nueva), los números vuelven con un fundido y en la tarjeta solo aparece con fundido la descripción («3 + 3» o «2 columnas de 3 cuadrados»): el total no se mueve, porque es lo que comparten las dos vistas. No contradice «sin animaciones automáticas»: nada se mueve solo. Con movimiento reducido, todo cambia al instante.
+- Las pestañas son una píldora: se pueden tocar o arrastrar (sección 2.2, regla 11).
+- Lector de pantalla: las pestañas usan `role="tablist"` (flechas para cambiar) y el anuncio dice «2 columnas de 3 cuadrados: 6».
+- El cuadrado lleno se distingue por su forma, no solo por el color, y se comprueba en los dos temas.
 
-- **A. Sobre la propia tabla (escuadra).** Se resalta el rectángulo que va de la esquina 1 × 1 al cruce 4 × 6: tiene exactamente 4 × 6 casillas. Conecta con el método del niño, que **cuenta casillas** (sección 1.1), y no quita espacio a la tabla. Riesgo: dentro del rectángulo cada casilla muestra un producto, no una unidad, y eso puede confundir. Variante: dentro del rectángulo las casillas muestran un punto en lugar del número.
-- **B. Un panel con puntos debajo de la tabla**, como la tarjeta de la suma: cuatro filas de seis puntos. Es más claro como «grupos», pero ocupa espacio y con 10 × 10 los puntos son pequeños.
+| Paso | Números | Cuadrados (en la tabla) |
+|---|---|---|
+| 1 | 3 = 3 | 1 columna de 3 cuadrados, la esquina dice 3 |
+| 2 | 3 + 3 = 6 | 2 columnas de 3 cuadrados, la esquina dice 6 |
+| 4 | 3 + 3 + 3 + 3 = 12 | Rectángulo de 3 × 4, la esquina dice 12 |
 
-*Recomendación:* A con puntos dentro del rectángulo, porque usa la tabla como material y no compite con ella por el espacio.
+Más adelante: contar uno a uno tocando los cuadrados, si la prueba lo pide. Al intercambiar factores el rectángulo gira; eso pertenece a la curiosidad Intercambiar. Los **Saltos** (sección 3.5) podrían ser una tercera pestaña con el mismo «+».
 
-Se puede contar uno a uno (tocar los puntos o recorrerlos con «+», como en Suma). Al intercambiar factores el rectángulo gira; eso pertenece a la curiosidad Intercambiar. Con movimiento reducido se cambia sin animación.
+*Descartado en 0.7:* un panel con puntos debajo de la tabla (opción B), porque compite con la tabla por el espacio y con 10 × 10 los puntos son pequeños; y las dos vistas a la vez sin pestañas, para no saturar la tabla.
 
 ### 3.5 Más adelante en Entender
 
-- **Saltos.** Cuatro saltos de seis sobre una recta desde el cero, avanzando con «+». Es la suma vista como desplazamiento.
+- **Saltos.** Cuatro saltos de seis sobre una recta desde el cero, avanzando con «+». Es la suma vista como desplazamiento. Candidata a tercera pestaña de Suma (sección 3.4).
 - **División.** Partir de 24 y preguntar cuántos grupos de seis se forman. Es la pregunta inversa; entra cuando la multiplicación esté afianzada.
 
 ## 4. Curiosidades
@@ -284,8 +296,8 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.3 | Ver como suma: paso a paso, añadir y quitar grupo, intercambiar | Entregada |
 | 0.4 | Menú (Tabla y Suma como modalidades) y ajustes con engranaje (idioma) | Entregada |
 | 0.5 | Tapar y revelar, como modalidad; ninguna modalidad tiene «Cerrar» | Entregada |
-| 0.6 | **Reorganización.** Menú en tres secciones (el Taller, visible con «Próximamente»). «Intercambiar» sale de la tarjeta de Suma y pasa a Curiosidades como modalidad propia (sección 4.1) | En revisión |
-| 0.7 | **Entender: Grupos** (el rectángulo, sección 3.4) | Propuesta |
+| 0.6 | **Reorganización.** Menú en tres secciones (el Taller, visible con «Próximamente»). «Intercambiar» sale de la tarjeta de Suma y pasa a Curiosidades como modalidad propia (sección 4.1) | Entregada |
+| 0.7 | **Suma con pestañas Números y Cuadrados** (el rectángulo sobre la tabla, sección 3.4) | En revisión |
 | 0.8 | **Taller: Pintar e Imprimir** (sección 5) | Propuesta |
 | 0.9 | Prueba en familia con las actividades de la sección 6.1 y ajustes según lo observado | Propuesta |
 | Después | Saltos, Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
@@ -364,6 +376,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Un solo botón en la pantalla, el del menú, arriba a la derecha; los ajustes pasan a ser la última entrada del menú, tras un separador, con un engranaje | 0.6, tras probarla |
 | Todo diálogo se cierra con «×» en la cabecera (además de Escape y tocar fuera) | 0.6, tras probarla |
 | La modalidad actual se marca solo con el borde (sin ✓) | 0.6, tras probarla |
+| Toda píldora (selector de opciones) se anima al cambiar y se puede arrastrar con el dedo como un interruptor; también responde al toque y a las flechas (sección 2.2, regla 11) | 0.7 |
 | Tapar: modalidad que tapa solo el cruce de las guías, con «Revelar»; mover una guía es otra pregunta; el reflejo queda como pista | 0.5 |
 | Ninguna modalidad tiene «Cerrar» en su panel: se cambia de modalidad solo desde el menú | 0.5, tras probarla |
 | **Tres secciones:** Entender el resultado, Curiosidades y Taller (pintar e imprimir). El menú se agrupa así | Borrador 0.5 |
@@ -373,6 +386,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Espejo se descarta: queda incluido en Mismo resultado | Borrador 0.5 |
 | Taller: el niño pinta la tabla con colores y puede imprimirla | Borrador 0.5 |
 | Plan: 0.6 reorganización (secciones e Intercambiar), 0.7 Grupos, 0.8 Taller, 0.9 prueba en familia | 0.6 |
+| Grupos no es una modalidad: es la pestaña **Cuadrados** de Suma (pestañas Números y Cuadrados, siempre empieza en Números, no se guarda). Rectángulo sobre la tabla, construido columna a columna con el mismo «+»; dentro, cuadrados llenos en vez de números, y la fila recorrida conserva el subtotal | 0.7 |
 | Tapar pertenece a Entender, no a Curiosidades | 0.6 |
 | El menú muestra siempre las tres secciones; las modalidades planificadas que aún no existen aparecen desactivadas con «Próximamente» | 0.6 |
 | Intercambiar: dos sumas completas a la vez, sin control para alternar; en la tabla, dos columnas (● hasta el cruce, ◆ hasta el reflejo) | 0.6 |
@@ -391,7 +405,6 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 | Propuesta | Sección |
 |---|---|
-| Grupos sobre la propia tabla (rectángulo desde 1 × 1 con puntos), no en un panel aparte | 3.4 |
 | **La suma recorre la fila** como se recita la tabla: 3 × 4 = 3 + 3 + 3 + 3 (3, 6, 9, 12), «3 sumado 4 veces». Ya aplicada en el código; falta confirmarla con el niño | 3.2 |
 | Intercambiar, en consecuencia: los dos recorridos llegan al mismo cruce (la fila del 3 hasta el 12: 3 + 3 + 3 + 3; la columna del 4 hasta el 12: 4 + 4 + 4), sin reflejo. Hoy sigue con dos columnas y «grupos de», y no coincide con la nueva Suma | 4.1 |
 | Taller: paleta fija de unos ocho colores; guardar un dibujo en el dispositivo; «Imprimir en blanco» | 5 |
@@ -412,6 +425,9 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.7, píldora arrastrable:** convención para toda píldora: se desliza y se arrastra con el dedo hasta la opción más cercana, con toque y flechas como alternativas.
+- **0.7, transición de pestañas:** píldora que se desliza, cuadrados que crecen y fundidos breves; nada con movimiento reducido.
+- **0.7, Suma con pestañas:** Grupos pasa a ser la pestaña Cuadrados de Suma; el rectángulo crece columna a columna sobre la tabla, con cuadrados llenos en vez de números y el subtotal en la fila recorrida.
 - **0.6, suma por la fila (propuesta, aplicada):** la Suma recorre la fila, como se recita la tabla; título «3 sumado 4 veces»; «+» es «Sumar otro 3»; el título va dentro de la tarjeta, sobre la suma; sin borde discontinuo en la última casilla. Intercambiar queda pendiente de alinearse.
 - **0.6, rutas:** diseño de rutas con almohadilla acordado y aplazado (sección 2.4).
 - **0.6, ajustes tras probarla:** un solo botón (menú, a la derecha) y el nombre de la modalidad a la izquierda; ajustes dentro del menú con engranaje; diálogos con «×» y esquinas de 8 px; el menú sin título visible; sin ✓ en la modalidad actual.

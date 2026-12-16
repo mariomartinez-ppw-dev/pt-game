@@ -1,6 +1,7 @@
 import type { Strings } from './i18n';
 import { TABLE_SIZE, factors } from './math';
 import { cellView, type State } from './state';
+import { fadeIn } from './motion';
 
 /**
  * CSS grid layout of the board (1-based grid lines):
@@ -116,6 +117,9 @@ export function createBoard(el: HTMLElement): Board {
         cell.toggleAttribute('data-selected', view.selected);
         cell.toggleAttribute('data-hidden', view.hidden);
         cell.toggleAttribute('data-visited', view.visited);
+        // Back from a square to its number: the number fades in.
+        if (cell.hasAttribute('data-square') && !view.square) fadeIn(cell);
+        cell.toggleAttribute('data-square', view.square);
         if (view.swapPath) cell.dataset.path = view.swapPath;
         else delete cell.dataset.path;
         cell.toggleAttribute('data-reflection', view.reflection);
