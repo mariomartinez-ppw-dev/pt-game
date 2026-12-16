@@ -19,7 +19,7 @@ Las modalidades del menú se organizan en tres secciones, en este orden:
 
 | Sección | Para qué sirve | Modalidades |
 |---|---|---|
-| **Entender el resultado** | Resolver la operación y ver de otra forma cómo se obtiene | Tabla, Suma (pestañas Números y Cuadrados), Tapar, Saltos, División |
+| **Entender el resultado** | Resolver la operación y ver de otra forma cómo se obtiene | Tabla, Suma (pestañas Números y Cuadrados), Tapar, División |
 | **Curiosidades** | Propiedades y regularidades de la tabla: interesantes, pero no responden «¿cómo se obtiene?» | Intercambiar (conmutatividad), Mismo resultado, Múltiplos, Comparar filas y columnas, Diagonal |
 | **Taller** | Decorar la tabla con colores y llevársela impresa | Pintar, Imprimir |
 
@@ -167,7 +167,7 @@ Solo se tapa **el cruce de las guías**: la casilla muestra «?», la franja «7
 
 **Regla de ocultación.** Hasta revelar la casilla, el producto permanece oculto en la casilla, la franja, las etiquetas accesibles y las explicaciones. Se garantiza en un único lugar (`cellView`, sección 7).
 
-Descartado por ahora: tapar toda la tabla y que el adulto elija qué casillas tapar. *(Pendiente, tras las pruebas: sumar con el total tapado, combinando Tapar y Suma.)*
+Descartado por ahora: tapar toda la tabla y que el adulto elija qué casillas tapar. *Descartado (0.7):* sumar con el total tapado, combinando Tapar y Suma. Suma muestra cómo se construye el resultado y Tapar pide anticiparlo: mezclarlas en una misma tarjeta confunde las dos preguntas.
 
 ### 3.4 Cuadrados: la suma como rectángulo *(acordado, entrega 0.7)*
 
@@ -189,13 +189,16 @@ Descartado por ahora: tapar toda la tabla y que el adulto elija qué casillas ta
 | 2 | 3 + 3 = 6 | 2 columnas de 3 cuadrados, la esquina dice 6 |
 | 4 | 3 + 3 + 3 + 3 = 12 | Rectángulo de 3 × 4, la esquina dice 12 |
 
-Más adelante: contar uno a uno tocando los cuadrados, si la prueba lo pide. Al intercambiar factores el rectángulo gira; eso pertenece a la curiosidad Intercambiar. Los **Saltos** (sección 3.5) podrían ser una tercera pestaña con el mismo «+».
+Más adelante: contar uno a uno tocando los cuadrados, si la prueba lo pide. Al intercambiar factores el rectángulo gira; eso pertenece a la curiosidad Intercambiar.
+
+*Acordado (0.7):* Suma se queda con **dos pestañas**. Saltos no entra como tercera pestaña (sección 3.5).
 
 *Descartado en 0.7:* un panel con puntos debajo de la tabla (opción B), porque compite con la tabla por el espacio y con 10 × 10 los puntos son pequeños; y las dos vistas a la vez sin pestañas, para no saturar la tabla.
 
 ### 3.5 Más adelante en Entender
 
-- **Saltos.** Cuatro saltos de seis sobre una recta desde el cero, avanzando con «+». Es la suma vista como desplazamiento. Candidata a tercera pestaña de Suma (sección 3.4).
+*Descartado (0.7):* **Saltos** (cuatro saltos de seis sobre una recta que empieza en cero). La pestaña Cuadrados ya explica la suma de forma muy intuitiva y sobre la propia tabla. La recta no cabe en la tabla: en un panel aparte competiría con ella por el espacio, como la opción B que se descartó. Se reconsidera solo si la escuela usa la recta numérica para multiplicar.
+
 - **División.** Partir de 24 y preguntar cuántos grupos de seis se forman. Es la pregunta inversa; entra cuando la multiplicación esté afianzada.
 
 ## 4. Curiosidades
@@ -265,10 +268,11 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
 | Idea | Interacción propuesta | Sección probable | Qué conviene observar |
 |---|---|---|---|
 | Fichas inspiradas en Montessori | Retirar productos y reconstruir la tabla | Por decidir | Si reconoce posiciones equivalentes |
-| Contar de n en n | Mostrar, como opción, los valores intermedios del recorrido | Entender | Si sirve de puente entre contar casillas y sumar |
 | Preparar actividad | Aplicar con un toque la configuración de una actividad de la sección 6.1 | Por decidir | Si el adulto la usa |
 
-Descartadas: **Seguimiento con dos dedos** (redundante con las guías), **Ventanas reversibles** (redundante con Tapar) y **Lápices de colores** como instrumento aparte (es el Taller).
+Resueltas: **Contar de n en n** (mostrar los valores intermedios del recorrido) ya está en la pestaña Números de Suma (sección 3.2): cada «+» marca en la fila el siguiente subtotal (3, 6, 9, 12). La Tabla sigue sin mostrarlos (sección 3.1), así que Suma es el puente entre contar casillas y sumar. Falta observar si el niño la usa así.
+
+Descartadas: **Saltos** (recta numérica, sección 3.5) y **Seguimiento con dos dedos** (redundante con las guías), **Ventanas reversibles** (redundante con Tapar) y **Lápices de colores** como instrumento aparte (es el Taller).
 
 **Fichas extraíbles.** El adulto elige qué casillas vaciar. Cada producto retirado genera una ficha en la bandeja. El niño arrastra una ficha o la toca y después toca su destino. Una ficha de 24 sirve en cualquier hueco cuyo producto sea 24. La validación se hace por valor.
 
@@ -300,7 +304,7 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.7 | **Suma con pestañas Números y Cuadrados** (el rectángulo sobre la tabla, sección 3.4) | En revisión |
 | 0.8 | **Taller: Pintar e Imprimir** (sección 5) | Propuesta |
 | 0.9 | Prueba en familia con las actividades de la sección 6.1 y ajustes según lo observado | Propuesta |
-| Después | Saltos, Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
+| Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
 *Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
 
@@ -369,6 +373,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | `vite-plugin-pwa` como dependencia de desarrollo; registro del service worker escrito a mano | 0.2 |
 | Suma: tarjeta que empieza en cero, con «+» y «−»; sin carrusel | 0.3 |
 | La tabla manda en tamaño: casillas más grandes, y suma y resultado a unas 1.4 veces los números de la tabla; tarjeta de la suma compacta | 0.3, tras probarla |
+| Suma tiene solo dos pestañas (Números y Cuadrados). Se descartan Saltos y sumar con el total tapado; «Contar de n en n» queda resuelta por Números | 0.7 (secciones 3.3, 3.4, 3.5 y 6) |
 | ~~Dirección de la suma: convención «fila = grupos» (baja por la columna)~~ Reemplazada por la propuesta de 0.6: la suma recorre la fila | 0.3 |
 | La pantalla principal es solo la tabla con las guías; toda función es una modalidad opcional del menú | Borrador 0.4 |
 | Menú: una modalidad a la vez; la app siempre empieza en Tabla, sin recordar la última modalidad | Borrador 0.4 |
@@ -420,11 +425,11 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Lectura escolar de «7 × 6»: confirmar con el niño la convención de la suma | 2, 3.2 |
 | Posición vertical del tablero en pantallas altas (arriba, centrado o abajo, al alcance del pulgar) | 2.1 |
 | ¿Se guarda el dibujo del Taller? ¿Selector libre de color? ¿Título en la hoja impresa? | 5.3 |
-| Sumar con el total tapado (Tapar y Suma combinados) | 3.3 |
 | Cuándo implementar las rutas (diseño ya acordado) | 2.4 |
 
 ### Historial
 
+- **0.7, revisión de Suma:** Suma se queda con dos pestañas; Saltos se descarta (Cuadrados ya lo explica, y la recta no cabe en la tabla); «Contar de n en n» queda resuelta por la pestaña Números; se descarta sumar con el total tapado.
 - **0.7, píldora arrastrable:** convención para toda píldora: se desliza y se arrastra con el dedo hasta la opción más cercana, con toque y flechas como alternativas.
 - **0.7, transición de pestañas:** píldora que se desliza, cuadrados que crecen y fundidos breves; nada con movimiento reducido.
 - **0.7, Suma con pestañas:** Grupos pasa a ser la pestaña Cuadrados de Suma; el rectángulo crece columna a columna sobre la tabla, con cuadrados llenos en vez de números y el subtotal en la fila recorrida.
