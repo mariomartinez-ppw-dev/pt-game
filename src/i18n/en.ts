@@ -79,5 +79,10 @@ export const en: Strings = {
   duplicateTable: (n) => `Duplicate table ${n}`,
   deleteTable: (n) => `Delete table ${n}`,
   cancel: 'Cancel',
+  print: 'Print',
+  printName: 'Name (optional)',
+  printTitle: (name) => (name ? `${name}'s multiplication table` : 'Multiplication table'),
+  printPreview: (title) => `Preview of the sheet: ${title}`,
+  printTip: 'If the colors are missing, turn on "Background graphics" in the print options.',
   delete: 'Delete',
 };

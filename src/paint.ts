@@ -11,13 +11,18 @@ export interface PaintPanel {
 /**
  * The 'paint' mode panel, under the board: the palette (eight colors in two
  * rows of four; the eraser ends the first row and the mirror toggle the
- * second), then "Undo" and "My tables". The mirror is not a tool but a
+ * second), then "Undo", "My tables" and "Print". The mirror is not a tool but a
  * switch that works with any of them: on, it is filled (not ringed). The
  * chosen swatch has a thick ring and a check mark, so it does not rely on
  * color alone; it is the only place that shows the tool (the result strip
  * stays empty). No "Close": modes are left from the menu.
  */
-export function createPaintPanel(panel: HTMLElement, workshop: Workshop, onGallery: () => void): PaintPanel {
+export function createPaintPanel(
+  panel: HTMLElement,
+  workshop: Workshop,
+  onGallery: () => void,
+  onPrint: () => void,
+): PaintPanel {
   const palette = document.createElement('div');
   palette.className = 'paint-palette';
   palette.setAttribute('role', 'group');
@@ -54,16 +59,23 @@ export function createPaintPanel(panel: HTMLElement, workshop: Workshop, onGalle
     button.innerHTML = `${icon}<span></span>`;
     return { button, text: button.querySelector('span')! };
   };
-  const undo = action(icons.undo);
+  // "Undo" is the conventional arrow alone, so the three actions fit one row.
+  const undo = document.createElement('button');
+  undo.type = 'button';
+  undo.className = 'paint-action paint-undo';
+  undo.innerHTML = icons.undo;
   // A finger may rest on "Undo" while looking at the table: a long press counts.
-  onPress(undo.button, () => workshop.undo());
+  onPress(undo, () => workshop.undo());
   const gallery = action(icons.gallery);
   gallery.button.setAttribute('aria-haspopup', 'dialog');
   gallery.button.addEventListener('click', onGallery);
+  const print = action(icons.print);
+  print.button.setAttribute('aria-haspopup', 'dialog');
+  print.button.addEventListener('click', onPrint);
 
   const actions = document.createElement('div');
   actions.className = 'paint-actions';
-  actions.append(undo.button, gallery.button);
+  actions.append(undo, gallery.button, print.button);
   panel.append(palette, actions);
 
   return {
@@ -78,9 +90,10 @@ export function createPaintPanel(panel: HTMLElement, workshop: Workshop, onGalle
       }
       mirror.setAttribute('aria-label', t.mirror);
       mirror.setAttribute('aria-pressed', String(view.mirror));
-      undo.text.textContent = t.undo;
-      undo.button.disabled = !view.canUndo;
+      undo.setAttribute('aria-label', t.undo);
+      undo.disabled = !view.canUndo;
       gallery.text.textContent = t.myTables;
+      print.text.textContent = t.print;
     },
   };
 }

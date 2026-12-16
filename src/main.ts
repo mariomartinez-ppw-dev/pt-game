@@ -7,6 +7,7 @@ import { attachGuides } from './guides';
 import { resolveLanguage, strings, type LangChoice, type Strings } from './i18n';
 import { createMenu } from './menu';
 import { createPaintPanel } from './paint';
+import { createPrintDialog } from './print';
 import { loadPrefs, savePrefs } from './prefs';
 import { registerServiceWorker } from './pwa';
 import { renderResult } from './result';
@@ -38,9 +39,10 @@ const workshop = createWorkshop({
   },
 });
 
-// Language: the choice from settings ('auto' follows the device). Only the
-// choice is remembered; the app always starts in the plain table.
-let langChoice: LangChoice = loadPrefs().lang ?? 'auto';
+// Preferences: the language choice from settings ('auto' follows the device)
+// and the name for the printed title. The app always starts in the plain table.
+const prefs = loadPrefs();
+let langChoice: LangChoice = prefs.lang ?? 'auto';
 let t: Strings = strings.es;
 
 function applyLanguage(): void {
@@ -61,10 +63,20 @@ const cover = createCoverPanel($('#cover'), store, () =>
 );
 const swap = createSwapPanel($('#swap'));
 const gallery = createGallery($<HTMLDialogElement>('#gallery'), workshop);
-const paint = createPaintPanel($('#paint'), workshop, () => gallery.open());
+const printDialog = createPrintDialog($<HTMLDialogElement>('#print'), $('#print-root'), workshop, {
+  get: () => prefs.printName ?? '',
+  set(name) {
+    if (name) prefs.printName = name;
+    else delete prefs.printName;
+    savePrefs(prefs);
+  },
+});
+const paint = createPaintPanel($('#paint'), workshop, () => gallery.open(), () => printDialog.open());
 const settings = createSettings($<HTMLDialogElement>('#settings'), (choice) => {
   langChoice = choice;
-  savePrefs(choice === 'auto' ? {} : { lang: choice });
+  if (choice === 'auto') delete prefs.lang;
+  else prefs.lang = choice;
+  savePrefs(prefs);
   applyLanguage();
   render();
 });
@@ -92,6 +104,7 @@ function render(): void {
   swap.render(state, t);
   paint.render(state, t);
   gallery.render(t);
+  printDialog.render(t);
   menu.render(state, t);
   settings.render(t, langChoice);
 }

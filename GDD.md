@@ -343,6 +343,11 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
 - **Tamaño carta** por ahora. Con 4 por hoja, cada tabla mide unos 10.8 × 14 cm (casillas de unos 8–9 mm), con **líneas de corte** discontinuas y margen alrededor para recortar y plastificar.
 - La hoja siempre en claro, con los colores pintados forzados (`print-color-adjust: exact`); aun así, algunos diálogos tienen la casilla «Gráficos de fondo».
 - Se prueba desde el teléfono (la app instalada) y desde la computadora.
+- *Entregado en la 0.8.1:*
+  - En el panel, «Imprimir» se suma a «Mis tablas», y **«Deshacer» queda como la flecha sola** (botón redondo, nombre accesible «Deshacer»), para que las tres acciones quepan en una fila en un teléfono de 360 px o más. En pantallas más angostas, «Imprimir» pasa a una segunda fila.
+  - El diálogo: el campo «Nombre (opcional)», la vista previa con las proporciones de una hoja carta, una nota breve («Si no salen los colores, activar «Gráficos de fondo» en las opciones de impresión») y el botón «Imprimir». Al abrirlo, el foco va al botón y no al campo, para que el teclado del teléfono no tape la vista previa. Enter en el campo también imprime.
+  - La vista previa **es la misma hoja** que se imprime, a escala: sus medidas son fracciones del ancho de su contenedor. En papel, el título y la tabla van centrados en la página, como un póster, y la tabla mide unos 16.5 cm de ancho.
+  - El nombre se guarda en las preferencias al imprimir (si se borra, se olvida). Los productos de la hoja se leen a través de `cellView`, como en la pantalla.
 
 ## 6. Ideas para después de la primera prueba
 
@@ -386,7 +391,7 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.7.1 | Tapar: al revelar, la operación con su resultado aparece donde estaba «Revelar»; pulsación larga en los botones (sección 3.3) | Entregada |
 | 0.7.2 | Tapar: «Otra al azar», con las asas deslizándose de forma irregular hasta una pregunta tapada (sección 3.3) | Entregada |
 | 0.8 | **Taller: Pintar y Mis tablas.** Paleta de 8 colores y goma, esquina que pinta todo, Deshacer, Espejo, galería con miniaturas, duplicar y eliminar; los dibujos se guardan en el dispositivo (secciones 5.1 y 5.2) | Entregada |
-| 0.8.1 | Imprimir: diálogo de preparación con título «Tabla pitagórica de ___» y vista previa, 1 por hoja carta (sección 5.3) | Acordada |
+| 0.8.1 | Imprimir: diálogo de preparación con título «Tabla pitagórica de ___» y vista previa, 1 por hoja carta (sección 5.3) | En prueba |
 | 0.8.2 | Imprimir 4 copias del mismo diseño por hoja carta, con líneas de corte (sección 5.3) | Acordada |
 | 0.9 | Prueba en familia con las actividades de la sección 6.1 y ajustes según lo observado | Propuesta |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
@@ -522,6 +527,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.8.1, Imprimir:** botón en el panel de Pintar («Deshacer» pasa a ser solo la flecha); diálogo con nombre opcional, vista previa a escala de la hoja real y nota sobre «Gráficos de fondo»; hoja carta con el título y la tabla centrados, siempre en claro y con los colores forzados; el nombre se recuerda al imprimir.
 - **0.8, espejo:** interruptor «Espejo» debajo de la goma; refleja lo pintado entre las columnas 5 y 6, en los dos sentidos; activo, el botón se rellena y la tabla muestra el eje discontinuo; empieza apagado y no se guarda.
 - **0.8, ajustes tras probarla en el teléfono:** colores en dos filas de cuatro con la goma al lado (sin desplazamiento horizontal); paneles de todas las modalidades pegados al borde inferior; morado distinto del azul; la franja queda vacía en Pintar; la goma, redonda, cierra la primera fila de colores; Duplicar y Eliminar juntos arriba a la derecha, sin fondo; Eliminar confirma en el mismo lugar, sin segundo diálogo.
 - **Borrador 0.8, Taller:** una sola modalidad (Pintar) con «Mis tablas» e «Imprimir» en su panel; paleta de 8 colores y goma; la esquina pinta toda la tabla; «Deshacer»; encabezados neutros; sin «Borrar todo»; las obras se guardan en el dispositivo y se abre la última; galería con miniaturas, duplicar y eliminar; imprimir como recurso, con título, vista previa, tamaño carta y 1 o 4 por hoja; se descarta «Imprimir en blanco»; entregas 0.8, 0.8.1 y 0.8.2.

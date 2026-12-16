@@ -79,6 +79,11 @@ export const es = {
   duplicateTable: (n: number) => `Duplicar la tabla ${n}`,
   deleteTable: (n: number) => `Eliminar la tabla ${n}`,
   cancel: 'Cancelar',
+  print: 'Imprimir',
+  printName: 'Nombre (opcional)',
+  printTitle: (name: string) => (name ? `Tabla pitagórica de ${name}` : 'Tabla pitagórica'),
+  printPreview: (title: string) => `Vista previa de la hoja: ${title}`,
+  printTip: 'Si no salen los colores, activar «Gráficos de fondo» en las opciones de impresión.',
   delete: 'Eliminar',
 };
 

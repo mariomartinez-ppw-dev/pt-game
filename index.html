@@ -37,8 +37,11 @@
       <dialog id="menu" class="sheet"></dialog>
       <dialog id="settings" class="sheet"></dialog>
       <dialog id="gallery" class="sheet gallery-sheet"></dialog>
+      <dialog id="print" class="sheet print-sheet"></dialog>
       <p id="status" class="status" role="status" hidden></p>
     </main>
+    <!-- Only shown on paper: the sheet built by src/print.ts. -->
+    <div id="print-root" class="print-root"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
