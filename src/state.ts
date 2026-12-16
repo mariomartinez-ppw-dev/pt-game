@@ -6,7 +6,10 @@ import { TABLE_SIZE, pickTwinQuestion, product, repeatedSum, twinQuestions, type
  * touch paints, so the guides are put away; the operation is kept for the
  * other modes. What is painted lives in src/workshop.ts, not here.
  */
-export type Mode = 'table' | 'sum' | 'cover' | 'swap' | 'twins' | 'paint';
+export type Mode = 'table' | 'sum' | 'cover' | 'swap' | 'twins' | 'diagonal' | 'paint';
+
+/** Curiosities where the guides are put away and a tap picks the question's cell. */
+export const TAP_MODES: readonly Mode[] = ['twins', 'diagonal'];
 
 /**
  * The two tabs of the sum card: the same walk seen as numbers (3 + 3 + 3)
@@ -31,11 +34,14 @@ export type SumShape = 'numbers' | 'squares';
  * until revealed. Moving a guide asks a new question, hidden again.
  * `rolling` is for 'cover' mode while the guides jump to a random question.
  * Any guide move that is not part of the roll stops it: the child takes over.
- * `twinShown` and `tried` are for 'twins' mode (GDD §4, curiosity model).
- * The guides are put away and row × col is the question's cell ("3 × 7 = 21.
- * Is there another 21?"). While searching, each tapped cell is kept in
- * `tried`; "Show" sets `twinShown`, and from then on a tap asks about that
- * cell, its twin shown at once.
+ * `shown` is for the curiosities built on the model (GDD §4): 'twins' and
+ * 'diagonal'. The guides are put away and row × col is the question's cell;
+ * "Show" sets `shown`, and from then on a tap asks about that cell, its
+ * answer shown at once.
+ * `tried` is for 'twins': while searching ("3 × 7 = 21. Is there another
+ * 21?"), each tapped cell is kept.
+ * `grew` is for 'diagonal': the square has just grown from (n-1) × (n-1) to
+ * n × n, so the new L of cells is marked.
  */
 export interface State {
   mode: Mode;
@@ -45,8 +51,9 @@ export interface State {
   sumShape: SumShape;
   revealed: boolean;
   rolling: boolean;
-  twinShown: boolean;
+  shown: boolean;
   tried: readonly Cell[];
+  grew: boolean;
 }
 
 const NONE_TRIED: readonly Cell[] = [];
@@ -59,8 +66,9 @@ export const initialState: State = {
   sumShape: 'numbers',
   revealed: false,
   rolling: false,
-  twinShown: false,
+  shown: false,
   tried: NONE_TRIED,
+  grew: false,
 };
 
 type Listener = (state: State) => void;
@@ -106,12 +114,15 @@ export function applyPatch(state: State, patch: Partial<State>): State {
   if (guidesTouched && patch.rolling === undefined) rolling = false;
   if (mode !== 'cover' || !row || !col) rolling = false;
   if (rolling) revealed = false;
-  const twins = mode === 'twins' && row > 0 && col > 0;
-  const twinShown = twins && (patch.twinShown ?? state.twinShown);
+  const asking = TAP_MODES.includes(mode) && row > 0 && col > 0;
+  const shown = asking && (patch.shown ?? state.shown);
   let tried = patch.tried ?? state.tried;
   if (guidesMoved && patch.tried === undefined) tried = NONE_TRIED;
-  if (!twins || twinShown || !tried.length) tried = NONE_TRIED;
-  return { mode, row, col, sum, sumShape, revealed, rolling, twinShown, tried };
+  if (mode !== 'twins' || !asking || shown || !tried.length) tried = NONE_TRIED;
+  let grew = patch.grew ?? state.grew;
+  if (guidesMoved && patch.grew === undefined) grew = false;
+  if (mode !== 'diagonal' || !shown || row !== col || row < 2) grew = false;
+  return { mode, row, col, sum, sumShape, revealed, rolling, shown, tried, grew };
 }
 
 export function createStore(initial: State = initialState): Store {
@@ -129,8 +140,9 @@ export function createStore(initial: State = initialState): Store {
         next.sumShape === state.sumShape &&
         next.revealed === state.revealed &&
         next.rolling === state.rolling &&
-        next.twinShown === state.twinShown &&
-        next.tried === state.tried
+        next.shown === state.shown &&
+        next.tried === state.tried &&
+        next.grew === state.grew
       ) return;
       state = next;
       listeners.forEach((listener) => listener(state));
@@ -150,8 +162,9 @@ export const setMode = (mode: Mode): Partial<State> => ({
   sumShape: 'numbers',
   revealed: false,
   rolling: false,
-  twinShown: false,
+  shown: false,
   tried: NONE_TRIED,
+  grew: false,
 });
 /** 'sum' mode: switches tab; the sum keeps its step. */
 export const setSumShape = (sumShape: SumShape): Partial<State> => ({ sumShape });
@@ -163,7 +176,7 @@ export const addStep = (state: State): Partial<State> => ({ sum: (state.sum ?? 0
 /** 'twins' mode: a new question, never the current one. */
 export function twinQuestion(state: State, random: () => number = Math.random): Partial<State> {
   const current = state.row && state.col ? { row: state.row, col: state.col } : null;
-  return { ...pickTwinQuestion(current, random), twinShown: false, tried: NONE_TRIED };
+  return { ...pickTwinQuestion(current, random), shown: false, tried: NONE_TRIED };
 }
 
 /** 'twins' mode just chosen: the operation is the question if it has a single twin. */
@@ -172,8 +185,34 @@ export function startTwins(state: State, random: () => number = Math.random): Pa
   return asked ? {} : twinQuestion(state, random);
 }
 
-/** 'twins' mode: "Show" marks the twin and the diagonal. */
-export const showTwin = (): Partial<State> => ({ twinShown: true });
+/** Largest square that can still grow (to TABLE_SIZE × TABLE_SIZE). */
+const LAST_GROWING = TABLE_SIZE - 1;
+
+/** 'diagonal' mode: a new question on the diagonal, 2 × 2 to 9 × 9, never the current one. */
+export function diagonalQuestion(state: State, random: () => number = Math.random): Partial<State> {
+  const sizes: number[] = [];
+  for (let n = 2; n <= LAST_GROWING; n++) if (!(state.row === n && state.col === n)) sizes.push(n);
+  const n = sizes[Math.min(sizes.length - 1, Math.floor(random() * sizes.length))];
+  return { row: n, col: n, shown: false, grew: false };
+}
+
+/** 'diagonal' mode just chosen: the operation is the question if it is on the diagonal. */
+export function startDiagonal(state: State, random: () => number = Math.random): Partial<State> {
+  return state.row > 1 && state.row === state.col ? {} : diagonalQuestion(state, random);
+}
+
+/** 'diagonal' mode: the square grows by one, adding an L of cells. */
+export function growSquare(state: State): Partial<State> {
+  const n = state.row;
+  if (n !== state.col || n < 1 || n >= TABLE_SIZE) return {};
+  return { row: n + 1, col: n + 1, grew: true };
+}
+
+/** 'diagonal' mode: a tap makes that cell the question (its figure at once if shown). */
+export const tapDiagonal = (row: number, col: number): Partial<State> => ({ row, col, grew: false });
+
+/** 'twins' and 'diagonal': "Show". */
+export const showCuriosity = (): Partial<State> => ({ shown: true });
 
 /**
  * 'twins' mode: a tap on a cell. While searching it is marked as tried (the
@@ -181,7 +220,7 @@ export const showTwin = (): Partial<State> => ({ twinShown: true });
  * and its twin appears.
  */
 export function tapTwins(state: State, row: number, col: number): Partial<State> {
-  if (state.twinShown) return { row, col };
+  if (state.shown) return { row, col };
   const known = (state.row === row && state.col === col) ||
     state.tried.some((cell) => cell.row === row && cell.col === col);
   return known ? {} : { tried: [...state.tried, { row, col }] };
@@ -208,8 +247,10 @@ export interface CellView {
   twin: boolean;
   /** 'twins' mode: tapped while searching. */
   tried: boolean;
-  /** 'twins' mode: on the diagonal (equal factors), once shown. */
+  /** 'twins' and 'diagonal' modes: on the diagonal (equal factors), once shown. */
   diagonal: boolean;
+  /** 'diagonal' mode: on the L just added when the square grew. */
+  grown: boolean;
   /**
    * 'swap' mode (GDD §4.1): both walks end at the crossing. Path 'a' goes
    * along the row (row added col times, as in Sum), path 'b' down the column
@@ -228,22 +269,27 @@ export const HIDDEN_TEXT = '?';
  * strip, ARIA, explanations) must read products through this selector.
  */
 export function cellView(state: State, row: number, col: number): CellView {
-  // Paint and Twins put the guides away: no row or column is marked.
-  const guides = state.mode !== 'paint' && state.mode !== 'twins';
+  // Paint and the tap curiosities put the guides away: no row or column is marked.
+  const guides = state.mode !== 'paint' && !TAP_MODES.includes(state.mode);
   const inRow = guides && state.row === row;
   const inCol = guides && state.col === col;
-  const twins = state.mode === 'twins' && state.row > 0 && state.col > 0;
-  const shown = twins && state.twinShown;
+  const asking = TAP_MODES.includes(state.mode) && state.row > 0 && state.col > 0;
+  const twins = asking && state.mode === 'twins';
+  const shown = twins && state.shown;
+  // 'diagonal': the figure from 1 × 1 to the question's cell, once shown.
+  const filling =
+    asking && state.mode === 'diagonal' && state.shown && row <= state.row && col <= state.col;
   const visited = state.sum !== null && inRow && col >= 1 && col <= state.sum;
   const square =
-    state.sum !== null &&
-    state.sumShape === 'squares' &&
-    row >= 1 &&
-    row <= state.row &&
-    col >= 1 &&
-    col <= state.sum;
-  // In 'twins' the question's cell keeps the crossing's frame.
-  const selected = (inRow && inCol) || (twins && state.row === row && state.col === col);
+    filling ||
+    (state.sum !== null &&
+      state.sumShape === 'squares' &&
+      row >= 1 &&
+      row <= state.row &&
+      col >= 1 &&
+      col <= state.sum);
+  // In the tap curiosities the question's cell keeps the crossing's frame.
+  const selected = (inRow && inCol) || (asking && state.row === row && state.col === col);
   const hidden = state.mode === 'cover' && selected && !state.revealed;
   const swapping = state.mode === 'swap' && state.row > 0 && state.col > 0;
   // With equal factors the swapped sum is the same one: only the row's walk.
@@ -261,7 +307,8 @@ export function cellView(state: State, row: number, col: number): CellView {
     swapPath,
     twin: shown && state.row !== state.col && row === state.col && col === state.row,
     tried: twins && state.tried.some((cell) => cell.row === row && cell.col === col),
-    diagonal: shown && row === col,
+    diagonal: asking && state.shown && row === col,
+    grown: filling && state.grew && Math.max(row, col) === state.row,
   };
 }
 
@@ -352,8 +399,37 @@ export function twinsView(state: State): TwinsView | null {
     col: state.col,
     text: cellView(state, state.row, state.col).text,
     twinText: cellView(state, state.col, state.row).text,
-    shown: state.twinShown,
+    shown: state.shown,
     onDiagonal: state.row === state.col,
+  };
+}
+
+export interface DiagonalView {
+  row: number;
+  col: number;
+  /** The question's product, read through cellView. */
+  text: string;
+  shown: boolean;
+  /** Equal factors: the figure is a square. */
+  square: boolean;
+  /** Just grew: the previous square's product and the cells of the new L. */
+  grew: { before: string; added: number } | null;
+  canGrow: boolean;
+}
+
+/** What the 'diagonal' panel shows, or null outside the mode. */
+export function diagonalView(state: State): DiagonalView | null {
+  if (state.mode !== 'diagonal' || !state.row || !state.col) return null;
+  const n = state.row;
+  const square = n === state.col;
+  return {
+    row: n,
+    col: state.col,
+    text: cellView(state, n, state.col).text,
+    shown: state.shown,
+    square,
+    grew: state.grew ? { before: cellView(state, n - 1, n - 1).text, added: 2 * n - 1 } : null,
+    canGrow: square && n < TABLE_SIZE,
   };
 }
 

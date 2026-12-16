@@ -45,13 +45,27 @@ export const es = {
   twinsQuestion: (row: number, col: number, result: string) =>
     `${row} × ${col} = ${result}. ¿Hay otro ${result} en la tabla?`,
   twinsSearch: 'Tocar casillas para buscarlo',
-  twinsShow: 'Mostrar',
-  twinsNext: 'Otra pregunta',
+  curiosityShow: 'Mostrar',
+  curiosityNext: 'Otra pregunta',
   twinsAcross: 'Al otro lado de la diagonal, a la misma distancia',
   twinsOnDiagonal: 'Está en la diagonal: es su propia gemela',
   twinsMore: '¿Pasa con otros números? Tocar una casilla',
   twinCell: (label: string) => `${label}, gemela`,
   triedCell: (label: string) => `${label}, ya buscada`,
+  modeDiagonal: 'Diagonal',
+  modeDiagonalHint: '¿Qué forma tienen los números de la diagonal?',
+  diagonalQuestion: (row: number, col: number, result: string) =>
+    `${row} × ${col} = ${result}. Llenando desde 1 × 1 hasta aquí, ¿qué figura se forma?`,
+  diagonalChange: 'Tocar otra casilla para cambiar la pregunta',
+  diagonalSquare: (n: number, result: string) =>
+    n === 1
+      ? 'Un cuadrado de 1 por 1: el 1 también es un número cuadrado'
+      : `${result} cuadrados forman un cuadrado de ${n} por ${n}: por eso el ${result} es un número cuadrado`,
+  diagonalRectangle: (row: number, col: number, result: string) =>
+    `${result} ${result === '1' ? 'cuadrado forma' : 'cuadrados forman'} un rectángulo de ${row} por ${col}`,
+  diagonalGrew: (before: string, added: number, result: string) => `${before} + ${added} = ${result}: la L tiene ${added} casillas`,
+  diagonalMore: '¿Y fuera de la diagonal? Tocar una casilla',
+  grow: 'Crecer',
   foldPrint: 'Imprimir para doblar',
   foldTitle: 'Imprimir para doblar',
   foldText: (result: string) =>

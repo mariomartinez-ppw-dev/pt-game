@@ -1,6 +1,11 @@
 import type { Board } from './board';
 import { TABLE_SIZE } from './math';
-import { tapTwins, type Store } from './state';
+import { TAP_MODES, tapDiagonal, tapTwins, type State, type Store } from './state';
+
+/** A tap on a cell in the tap curiosities: look for the twin, or pick the question. */
+function tapCell(state: State, row: number, col: number): Partial<State> {
+  return state.mode === 'twins' ? tapTwins(state, row, col) : tapDiagonal(row, col);
+}
 
 /** Movement (px) that turns a press on a cell into a drag instead of a tap. */
 const DRAG_THRESHOLD = 8;
@@ -44,8 +49,9 @@ function indexAt(position: number, start: number, size: number): number {
  *   Enter/Space select the focused cell.
  *
  * In 'paint' mode the guides are put away and the brush (src/brush.ts) takes
- * the board instead. In 'twins' mode they are put away too: a tap (or Enter
- * on the focused cell) looks for the twin, and the arrows only move the focus.
+ * the board instead. In the tap curiosities ('twins', 'diagonal') they are put
+ * away too: a tap (or Enter on the focused cell) answers the curiosity, and
+ * the arrows only move the focus.
  */
 export function attachGuides(board: Board, store: Store): void {
   const el = board.element;
@@ -64,7 +70,7 @@ export function attachGuides(board: Board, store: Store): void {
     const area = board.dataArea();
     const zx = zoneAt(event.clientX, area.left, area.cellWidth);
     const zy = zoneAt(event.clientY, area.top, area.cellHeight);
-    if (mode === 'twins' && (zx.kind !== 'data' || zy.kind !== 'data')) return;
+    if (TAP_MODES.includes(mode) && (zx.kind !== 'data' || zy.kind !== 'data')) return;
 
     let axis: Axis | null;
     let startCell: Drag['startCell'] = null;
@@ -87,7 +93,7 @@ export function attachGuides(board: Board, store: Store): void {
 
   el.addEventListener('pointermove', (event) => {
     if (!drag || event.pointerId !== drag.pointerId) return;
-    if (store.get().mode === 'twins') return; // Only taps: nothing to drag.
+    if (TAP_MODES.includes(store.get().mode)) return; // Only taps: nothing to drag.
     if (!drag.axis) {
       const dx = event.clientX - drag.startX;
       const dy = event.clientY - drag.startY;
@@ -106,7 +112,7 @@ export function attachGuides(board: Board, store: Store): void {
     if (!cancelled && !drag.axis && drag.startCell) {
       const state = store.get();
       const { row, col } = drag.startCell;
-      store.set(state.mode === 'twins' ? tapTwins(state, row, col) : drag.startCell);
+      store.set(TAP_MODES.includes(state.mode) ? tapCell(state, row, col) : drag.startCell);
     }
     drag = null;
   }
@@ -119,13 +125,13 @@ export function attachGuides(board: Board, store: Store): void {
     const { row, col, mode } = state;
     if (mode === 'paint') return;
     const focused = (event.target as HTMLElement).dataset;
-    if (mode === 'twins') {
+    if (TAP_MODES.includes(mode)) {
       const at = { row: Number(focused.row), col: Number(focused.col) };
       if (!at.row || !at.col) return;
       const step: Record<string, [number, number]> = {
         ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1],
       };
-      if (event.key === 'Enter' || event.key === ' ') store.set(tapTwins(state, at.row, at.col));
+      if (event.key === 'Enter' || event.key === ' ') store.set(tapCell(state, at.row, at.col));
       else if (step[event.key]) {
         const clamp = (n: number) => Math.min(TABLE_SIZE, Math.max(1, n));
         board.focusCell(clamp(at.row + step[event.key][0]), clamp(at.col + step[event.key][1]));

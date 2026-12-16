@@ -12,11 +12,12 @@ import { loadPrefs, savePrefs } from './prefs';
 import { registerServiceWorker } from './pwa';
 import { renderResult } from './result';
 import { createSettings } from './settings';
-import { createStore, startTwins } from './state';
+import { createStore, startDiagonal, startTwins } from './state';
 import { createSumCard } from './sum';
 import { createSwapPanel } from './swap';
 import { createTwinsPanel } from './twins';
 import { createFoldDialog } from './fold';
+import { createDiagonalPanel } from './diagonal';
 import { createWorkshop } from './workshop';
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
@@ -64,6 +65,7 @@ const cover = createCoverPanel($('#cover'), store, () =>
   board.focusCell(store.get().row, store.get().col),
 );
 const swap = createSwapPanel($('#swap'));
+const diagonal = createDiagonalPanel($('#diagonal'), store);
 const foldDialog = createFoldDialog($<HTMLDialogElement>('#fold'), $('#print-root'));
 const twins = createTwinsPanel($('#twins'), store, () => foldDialog.open(store.get().row, store.get().col));
 const gallery = createGallery($<HTMLDialogElement>('#gallery'), workshop);
@@ -97,6 +99,10 @@ const menu = createMenu(
       store.set(startTwins(store.get()));
       twins.focus();
     }
+    if (mode === 'diagonal') {
+      store.set(startDiagonal(store.get()));
+      diagonal.focus();
+    }
   },
   () => settings.open(),
 );
@@ -111,6 +117,7 @@ function render(): void {
   cover.render(state, t);
   swap.render(state, t);
   twins.render(state, t);
+  diagonal.render(state, t);
   paint.render(state, t);
   gallery.render(t);
   printDialog.render(t);

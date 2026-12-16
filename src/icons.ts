@@ -23,6 +23,8 @@ export const icons = {
   // A brush: handle, ferrule and a rounded tip.
   // The table with its diagonal and two mirrored dots: twins across it.
   twins: svg('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 4l16 16" stroke-dasharray="2 2.5"/><circle cx="15.5" cy="8.5" r="1.25" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.25" fill="currentColor"/>'),
+  // A square growing from the corner along the diagonal: square numbers.
+  diagonal: svg('<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="4" y="4" width="9" height="9" rx="1" fill="currentColor" stroke="none"/><path d="M13 20V13h7" stroke-dasharray="2 2"/>'),
   paint: svg('<path d="M19 3l-8 8"/><path d="M11 11l2 2"/><path d="M10 12c-2.5-.5-4.5 1-5 3.5L4 20c2.5-.2 5-.8 6.5-2.2 1.3-1.3 1.3-3.4 0-4.8"/>'),
   print: svg('<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/>'),
   // A tilted paint bucket with a drop: fills the whole table.

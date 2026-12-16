@@ -2,7 +2,7 @@ import type { Strings } from './i18n';
 import { icons } from './icons';
 import { fadeIn } from './motion';
 import { onPress } from './press';
-import { showTwin, twinQuestion, twinsView, type State, type Store } from './state';
+import { showCuriosity, twinQuestion, twinsView, type State, type Store } from './state';
 
 export interface TwinsPanel {
   render(state: State, t: Strings): void;
@@ -26,25 +26,25 @@ export interface TwinsPanel {
  */
 export function createTwinsPanel(panel: HTMLElement, store: Store, onFold: () => void): TwinsPanel {
   const question = document.createElement('p');
-  question.className = 'twins-question';
+  question.className = 'curiosity-question';
   const answer = document.createElement('p');
-  answer.className = 'twins-answer';
+  answer.className = 'curiosity-answer';
   const text = document.createElement('p');
-  text.className = 'twins-text';
+  text.className = 'curiosity-text';
   const showButton = document.createElement('button');
   showButton.type = 'button';
-  showButton.className = 'twins-show';
+  showButton.className = 'curiosity-show';
   const nextButton = document.createElement('button');
   nextButton.type = 'button';
-  nextButton.className = 'twins-next';
+  nextButton.className = 'curiosity-next';
   const foldButton = document.createElement('button');
   foldButton.type = 'button';
-  foldButton.className = 'twins-fold';
+  foldButton.className = 'curiosity-fold';
   foldButton.innerHTML = icons.print;
   foldButton.setAttribute('aria-haspopup', 'dialog');
   foldButton.addEventListener('click', onFold);
   const actions = document.createElement('div');
-  actions.className = 'twins-actions';
+  actions.className = 'curiosity-actions';
   actions.append(showButton, nextButton, foldButton);
   const live = document.createElement('p');
   live.className = 'visually-hidden';
@@ -52,7 +52,7 @@ export function createTwinsPanel(panel: HTMLElement, store: Store, onFold: () =>
   panel.append(question, answer, text, actions, live);
 
   onPress(showButton, () => {
-    store.set(showTwin());
+    store.set(showCuriosity());
     fadeIn(answer);
     nextButton.focus();
   });
@@ -73,13 +73,13 @@ export function createTwinsPanel(panel: HTMLElement, store: Store, onFold: () =>
       }
       foldButton.setAttribute('aria-label', t.foldPrint);
       foldButton.title = t.foldPrint;
-      const key = JSON.stringify([view, t.twinsShow]);
+      const key = JSON.stringify([view, t.curiosityShow]);
       if (key === lastKey) return;
       const moved = lastKey !== '' && view.shown;
       lastKey = key;
 
-      showButton.textContent = t.twinsShow;
-      nextButton.textContent = t.twinsNext;
+      showButton.textContent = t.curiosityShow;
+      nextButton.textContent = t.curiosityNext;
       showButton.hidden = view.shown;
       foldButton.hidden = !view.shown;
       panel.toggleAttribute('data-shown', view.shown);

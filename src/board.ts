@@ -1,6 +1,6 @@
 import type { Strings } from './i18n';
 import { TABLE_SIZE, factors } from './math';
-import { cellView, type State } from './state';
+import { TAP_MODES, cellView, type State } from './state';
 import { fadeIn, glideFrom } from './motion';
 import { icons } from './icons';
 import { cellIndex, ERASER, type Cells, type Tool } from './workshop';
@@ -118,6 +118,8 @@ export function createBoard(el: HTMLElement): Board {
       cell.tabIndex = -1;
       cell.dataset.row = String(row);
       cell.dataset.col = String(col);
+      // Lets the squares of the Diagonal curiosity appear column by column.
+      cell.style.setProperty('--col', String(col));
       place(cell, row + LINE_OFFSET, col + LINE_OFFSET);
       cells[row][col] = cell;
     }
@@ -182,7 +184,7 @@ export function createBoard(el: HTMLElement): Board {
     }
     el.dataset.mode = state.mode;
     // Paint and Twins put the guides away: a touch paints, or looks for a twin.
-    const guides = paint === null && state.mode !== 'twins';
+    const guides = paint === null && !TAP_MODES.includes(state.mode);
     for (const row of factors()) {
       for (const col of factors()) {
         const view = cellView(state, row, col);
@@ -208,6 +210,7 @@ export function createBoard(el: HTMLElement): Board {
         cell.toggleAttribute('data-twin', view.twin);
         cell.toggleAttribute('data-tried', view.tried);
         cell.toggleAttribute('data-diagonal', view.diagonal);
+        cell.toggleAttribute('data-grown', view.grown);
         cell.setAttribute('aria-selected', String(view.selected));
       }
       rowHeaders[row].toggleAttribute('data-active', guides && state.row === row && !state.rolling);

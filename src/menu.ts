@@ -13,7 +13,7 @@ export interface Menu {
  */
 const SECTIONS: readonly { title: (t: Strings) => string; entries: readonly Mode[] }[] = [
   { title: (t) => t.sectionUnderstand, entries: ['table', 'sum', 'cover'] },
-  { title: (t) => t.sectionCuriosities, entries: ['swap', 'twins'] },
+  { title: (t) => t.sectionCuriosities, entries: ['swap', 'twins', 'diagonal'] },
   { title: (t) => t.sectionWorkshop, entries: ['paint'] },
 ];
 
@@ -24,6 +24,7 @@ function entryTexts(entry: Mode, t: Strings): { name: string; hint: string } {
     cover: { name: t.modeCover, hint: t.modeCoverHint },
     swap: { name: t.modeSwap, hint: t.modeSwapHint },
     twins: { name: t.modeTwins, hint: t.modeTwinsHint },
+    diagonal: { name: t.modeDiagonal, hint: t.modeDiagonalHint },
     paint: { name: t.modePaint, hint: t.modePaintHint },
   }[entry];
 }

@@ -1,6 +1,6 @@
 # Tabla pitagórica · Laboratorio de multiplicación
 
-Documento de diseño (GDD) · Borrador 0.10.1 · 16 de diciembre de 2026 · Nombre provisional  
+Documento de diseño (GDD) · Borrador 0.11 · 16 de diciembre de 2026 · Nombre provisional  
 PWA para teléfonos y tabletas · Español e inglés · Tema claro y oscuro · Uso individual o acompañado
 
 > **Cómo leer este documento.** Es un documento vivo. Las decisiones tienen tres estados: **acordada** (confirmada), **propuesta** (recomendada, a la espera de confirmación) y **pendiente** (abierta). Cada estado se indica en el lugar donde aplica y se resume en la sección 9. La evidencia de uso real (sección 1.1) tiene prioridad sobre las suposiciones del resto del documento.
@@ -20,7 +20,7 @@ Las modalidades del menú se organizan en tres secciones, en este orden:
 | Sección | Para qué sirve | Modalidades |
 |---|---|---|
 | **Entender el resultado** | Resolver la operación y ver de otra forma cómo se obtiene | Tabla, Suma (pestañas Números y Cuadrados), Tapar, División |
-| **Curiosidades** | Propiedades y regularidades de la tabla: interesantes, pero no responden «¿cómo se obtiene?» | Intercambiar (conmutatividad), Gemelas (la tabla es un espejo), Mismo resultado, Múltiplos, Comparar filas y columnas, Diagonal |
+| **Curiosidades** | Propiedades y regularidades de la tabla: interesantes, pero no responden «¿cómo se obtiene?» | Intercambiar (conmutatividad), Gemelas (la tabla es un espejo), Diagonal (números cuadrados), Mismo resultado, Múltiplos, Comparar filas y columnas, Diagonal |
 | **Taller** | Decorar la tabla con colores y llevársela impresa | Pintar (con «Mis tablas» e «Imprimir» en su panel) |
 
 Criterio para clasificar una idea nueva: si ayuda a obtener o explicar **un** resultado concreto, va en Entender. Si muestra una propiedad de **muchos** resultados, va en Curiosidades. Si el niño la transforma a su gusto, va en Taller. Las ideas que no encajan se discuten antes de hacerlas.
@@ -279,9 +279,23 @@ Muestra que 4 × 6 y 6 × 4 dan lo mismo (conmutatividad). Recoge lo acordado en
 - *Más adelante:* «Pintarlo yo» y el espejo diagonal en Pintar (sección 4.5).
 - *Nombre:* «Gemelas», y no «Espejo», porque Pintar ya tiene un interruptor «Espejo» (izquierda-derecha). Se revisa si el niño lo llama de otra forma.
 
+### 4.1.2 Diagonal *(entrega 0.11)*
+
+Por qué los números de la diagonal (1, 4, 9 … 100) se llaman **cuadrados**. Reúne «Diagonal y cuadrados perfectos» y «Saltos entre cuadrados» (sección 4.5). Pista del menú: «¿Qué forma tienen los números de la diagonal?». Se usa igual que Gemelas: las guías se guardan y tocar elige la casilla.
+
+- **Pregunta.** La casilla lleva el marco del cruce: «4 × 4 = 16. Llenando desde 1 × 1 hasta aquí, ¿qué figura se forma?», y debajo «Tocar otra casilla para cambiar la pregunta». Si al entrar la operación está en la diagonal (desde 2 × 2), es la pregunta; si no, se elige una al azar entre 2 × 2 y 9 × 9.
+- **Pensar.** No hay que contestar nada.
+- **Mostrar.** Desde 1 × 1 hasta la casilla, cada casilla se llena con un cuadrado (los de la pestaña Cuadrados de Suma), columna a columna; con movimiento reducido, de golpe. Solo la casilla de la pregunta conserva su número. También se revela **la diagonal**, la misma línea que en Gemelas, por encima de los cuadrados: el cuadrado siempre tiene su esquina sobre ella, y el rectángulo no. Panel: «4 × 4 = 16» y «16 cuadrados forman un cuadrado de 4 por 4: por eso el 16 es un número cuadrado».
+- **Crecer.** El cuadrado pasa a 5 × 5. Las casillas nuevas forman una **L** de cuadrados huecos (forma, no solo color): «16 + 9 = 25: la L tiene 9 casillas». Se puede crecer hasta 10 × 10; al repetirlo aparecen los saltos impares 3, 5, 7, 9…
+- **¿Y fuera de la diagonal?** Cada toque dibuja al instante la figura de esa casilla: fuera de la diagonal, un rectángulo («21 cuadrados forman un rectángulo de 3 por 7»).
+- **«Otra pregunta»** vuelve a empezar en otro cuadrado. Sin puntos ni rondas.
+- *Nombre:* «Diagonal», porque «Cuadrados» ya es una pestaña de Suma.
+
 ### 4.2 Mismo resultado
 
 Marca todas las casillas con el producto elegido: «El 24 aparece 4 veces: 3 × 8 y 8 × 3 · 4 × 6 y 6 × 4». *Acordado (borrador 0.5):* **Espejo se descarta**, porque el reflejo siempre tiene el mismo producto y Mismo resultado ya lo incluye.
+
+*Revisión (0.11):* así planteada aporta poco: buscar cuatro casillas no despierta un «¿por qué?». Se replantearía como **«Rectángulos de 24»**: ¿cuántos rectángulos distintos se arman con 24 cuadrados (3 por 8, 4 por 6…)?, con la pestaña Cuadrados. Aplazada.
 
 ### 4.3 Múltiplos
 
@@ -290,6 +304,8 @@ Marca los productos divisibles por un número del 2 al 10. Pregunta: «¿Por qu�
 ### 4.4 Comparar filas y columnas
 
 Se conservan algunas series y se atenúan las demás para ver relaciones entre tablas. *(Propuesta: empezar solo con Atenuar; Contraer cambia la geometría y complica las guías.)*
+
+*Planteada en la 0.11 y aplazada:* **Dobles**, con el modelo de curiosidad y en Entender (ayuda a obtener un resultado). «7 × 2 = 14. ¿Cuánto es 7 × 4?», con 7 × 4 tapada; «Mostrar» parte la fila del 7 en dos mitades iguales (14 + 14 = 28); «Seguir doblando» llega a 7 × 8. Las preguntas parten de las columnas 2, 3 y 5.
 
 **Caso de prueba.** Conservar las columnas 2, 4 y 8. En la fila 7 se lee 14, 28 y 56: cada columna es el doble de la anterior. Preguntar: «Si ya sabes que siete grupos de cuatro dan 28, ¿cómo puedes averiguar cuánto dan siete grupos de ocho?».
 
@@ -496,7 +512,8 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.8.3 | Solo documento: patrones candidatos a curiosidades (sección 4.5), actividades de pintar (sección 6.1) y guía de observación (sección 6.2) | Entregada |
 | 0.9 | Prueba en familia con la guía de la sección 6.2 y ajustes según lo observado | Aprobada (sin observaciones nuevas registradas) |
 | 0.10 | **Gemelas**: primera curiosidad con el modelo (pregunta, buscar, «Mostrar», otra pregunta), sección 4.1.1 | Entregada |
-| 0.10.1 | Gemelas: «Imprimir para doblar», una hoja con la tabla grande, la pregunta marcada y la línea de doblez, para comprobar el espejo a contraluz (sección 4.1.1) | En prueba |
+| 0.10.1 | Gemelas: «Imprimir para doblar», una hoja con la tabla grande, la pregunta marcada y la línea de doblez, para comprobar el espejo a contraluz (sección 4.1.1) | Entregada |
+| 0.11 | **Diagonal**: los números cuadrados, con el modelo de curiosidad; «Crecer» agrega la L (saltos impares) y fuera de la diagonal se ve un rectángulo (sección 4.1.2) | En prueba |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
 *Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
@@ -593,6 +610,11 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Intercambiar por la fila: la fila (●) y la columna (◆) llegan al mismo cruce, con títulos «4 sumado 6 veces» y «6 sumado 4 veces»; sin reflejo | 0.8.2 (sección 4.1) |
 | Ganar espacio para la tabla solo si no aparece scroll | 0.8.2, observación 4 |
 | Gemelas: «Imprimir para doblar» después de «Mostrar», junto a «Otra pregunta»; hoja carta con una tabla grande, la pregunta marcada y la línea de doblez hasta el borde (sin recortar); comprobar a contraluz | 0.10.1 (sección 4.1.1) |
+| Gemelas: preguntar solo productos que aparecen dos veces; las guías se guardan y tocar busca; nombre «Gemelas» para no chocar con el «Espejo» de Pintar | 0.10 (sección 4.1.1) |
+| Guía de observación para la prueba en familia | 0.8.3 (sección 6.2) |
+| Diagonal: se llena al «Mostrar», columna a columna; «Crecer» hasta 10 × 10 con la L hueca; fuera de la diagonal, rectángulos; las guías se guardan como en Gemelas; en Curiosidades | 0.11 (sección 4.1.2) |
+| Dobles (7 × 2 → 7 × 4 → 7 × 8): planteada con el modelo, en Entender; **aplazada** | 0.11 (sección 4.4) |
+| Mismo resultado aporta poco si solo busca casillas; se replantearía como «Rectángulos de 24», con la pestaña Cuadrados | 0.11 (sección 4.2) |
 | **Modelo de curiosidad:** pregunta → buscar → comprobar («Mostrar») → otra pregunta → pintarlo. Una pregunta a la vez, con una casilla de referencia; el patrón lo revela el niño; sin error ni puntaje | 0.8.3 (sección 4) |
 | En horizontal, la tabla va a la izquierda y el resultado y la tarjeta a la derecha | 0.3 |
 | Actualizaciones: se descargan en segundo plano y se aplican solo cuando la app pasa a segundo plano | 0.2 |
@@ -619,13 +641,11 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 | Propuesta | Sección |
 |---|---|
-| Gemelas: preguntar solo productos que aparecen dos veces; las guías se guardan y tocar busca; nombre «Gemelas» para no chocar con el «Espejo» de Pintar | 4.1.1 |
 | Revisar Intercambiar según el modelo de curiosidad (la segunda suma tapada hasta revelarla), después de la prueba en familia | 4, 4.1 |
 | Los patrones candidatos (espejo, tabla del 9, del 5 y del 10, ciclos de la última cifra, impares, vecinos del cuadrado, saltos entre cuadrados, números que no están) se prueban primero pintando, guiados por el adulto. Pasan a ser modalidad solo si despiertan preguntas y el pincel no alcanza | 4.5, 6.1 |
 | Reconsiderar el espejo, ahora como forma de toda la tabla (la diagonal), no como resultado; quizá como espejo diagonal en Pintar | 4.5 |
 | «De la curiosidad al pincel»: ver el patrón y después reproducirlo pintando | 6 |
 | Intercambiar pasa a Entender si el niño lo usa como estrategia para obtener un resultado (8 × 3 a partir de 3 × 8) | 1, 4.1 |
-| Guía de observación para la prueba en familia | 6.2 |
 | Fuera del Taller, la tabla no lleva color decorativo | 5 |
 | Tabla siempre completa en pantalla, sin zoom, en la primera versión | 2.1 |
 | Comparar: Atenuar primero; Contraer después, si hace falta | 4.4 |
@@ -641,6 +661,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.11, Diagonal:** segunda curiosidad con el modelo. «Mostrar» llena con cuadrados desde 1 × 1 hasta la casilla y revela la diagonal (ajuste tras probarla); «Crecer» agrega la L (16 + 9 = 25), hasta 10 × 10; fuera de la diagonal se ve un rectángulo. Gemelas y Diagonal comparten el panel y el estado `shown`. Se aplazan Dobles y Mismo resultado (este último, replanteado como «Rectángulos de 24»).
 - **0.10.1, imprimir para doblar:** en Gemelas, después de «Mostrar», un botón imprime una hoja con la tabla grande, la casilla de la pregunta marcada con un círculo y la línea de doblez sobre la diagonal, desde la esquina del papel. Se dobla la hoja entera y se mira a contraluz.
 - **0.10, Gemelas:** primera curiosidad con el modelo. Pregunta con un producto que aparece dos veces, búsqueda con anillos punteados, «Mostrar» con la gemela y la diagonal, y después cualquier casilla muestra su gemela al instante; «Otra pregunta». Las guías se guardan en esta modalidad.
 - **0.8.3, modelo de curiosidad:** una curiosidad no muestra el patrón ya marcado, sino que lo hace descubrir con guía: pregunta, buscar, comprobar, otra pregunta y pintarlo (sección 4). Se propone revisar Intercambiar con este modelo después de la prueba en familia.

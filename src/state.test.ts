@@ -12,7 +12,12 @@ import {
   reveal,
   setMode,
   setSumShape,
-  showTwin,
+  showCuriosity,
+  diagonalQuestion,
+  diagonalView,
+  growSquare,
+  startDiagonal,
+  tapDiagonal,
   startTwins,
   summarize,
   tapTwins,
@@ -29,7 +34,7 @@ const at = (
   col: number,
   sum: number | null = null,
   mode: State['mode'] = sum === null ? 'table' : 'sum',
-): State => ({ mode, row, col, sum, sumShape: 'numbers', revealed: false, rolling: false, twinShown: false, tried: [] });
+): State => ({ mode, row, col, sum, sumShape: 'numbers', revealed: false, rolling: false, shown: false, tried: [], grew: false });
 
 describe('store', () => {
   it('starts in the plain table: guides parked, sum closed', () => {
@@ -586,7 +591,7 @@ describe('twins mode', () => {
   it('"Show" marks the twin and the diagonal, and clears the search', () => {
     const store = twinsOn(3, 7);
     store.set(tapTwins(store.get(), 2, 2));
-    store.set(showTwin());
+    store.set(showCuriosity());
     const state = store.get();
     expect(marked(state, 'twin')).toEqual(['7×3']);
     expect(marked(state, 'diagonal')).toEqual(factors10().map((n) => `${n}×${n}`));
@@ -595,7 +600,7 @@ describe('twins mode', () => {
 
   it('once shown, any tapped cell shows its twin at once', () => {
     const store = twinsOn(3, 7);
-    store.set(showTwin());
+    store.set(showCuriosity());
     store.set(tapTwins(store.get(), 4, 6));
     expect(twinsView(store.get())).toMatchObject({ row: 4, col: 6, text: '24', shown: true });
     expect(marked(store.get(), 'twin')).toEqual(['6×4']);
@@ -606,7 +611,7 @@ describe('twins mode', () => {
 
   it('"Another question" starts again with a new product', () => {
     const store = twinsOn(3, 7);
-    store.set(showTwin());
+    store.set(showCuriosity());
     store.set(twinQuestion(store.get(), () => 0.5));
     const view = twinsView(store.get())!;
     expect(view.shown).toBe(false);
@@ -618,7 +623,7 @@ describe('twins mode', () => {
     store.set(tapTwins(store.get(), 2, 2));
     store.set(setMode('table'));
     const state = store.get();
-    expect(state).toMatchObject({ row: 3, col: 7, twinShown: false, tried: [] });
+    expect(state).toMatchObject({ row: 3, col: 7, shown: false, tried: [] });
     expect(marked(state, 'tried')).toEqual([]);
     expect(cellView(state, 3, 1).inRow).toBe(true);
   });
@@ -627,3 +632,91 @@ describe('twins mode', () => {
 function factors10(): number[] {
   return Array.from({ length: 10 }, (_, i) => i + 1);
 }
+
+describe('diagonal mode', () => {
+  function diagonalOn(row: number, col: number) {
+    const store = createStore();
+    store.set({ row, col });
+    store.set(setMode('diagonal'));
+    store.set(startDiagonal(store.get(), () => 0));
+    return store;
+  }
+  const cells = (state: State, key: 'square' | 'grown' | 'selected' | 'inRow') => {
+    const found: string[] = [];
+    for (let r = 1; r <= 10; r++) for (let c = 1; c <= 10; c++) if (cellView(state, r, c)[key]) found.push(`${r}×${c}`);
+    return found;
+  };
+
+  it('keeps a diagonal operation as the question; otherwise picks one from 2 × 2 to 9 × 9', () => {
+    expect(diagonalView(diagonalOn(4, 4).get())).toMatchObject({ row: 4, col: 4, text: '16', shown: false, square: true });
+    for (const [row, col] of [[0, 0], [3, 5], [1, 1]]) {
+      const { row: n, col: m } = diagonalView(diagonalOn(row, col).get())!;
+      expect(n).toBe(m);
+      expect(n).toBeGreaterThanOrEqual(2);
+      expect(n).toBeLessThanOrEqual(9);
+    }
+  });
+
+  it('puts the guides away and frames the question; nothing is filled before "Show"', () => {
+    const state = diagonalOn(4, 4).get();
+    expect(cellView(state, 2, 2).diagonal).toBe(false);
+    expect(cells(state, 'inRow')).toEqual([]);
+    expect(cells(state, 'selected')).toEqual(['4×4']);
+    expect(cells(state, 'square')).toEqual([]);
+  });
+
+  it('"Show" fills a 4 by 4 square from 1 × 1', () => {
+    const store = diagonalOn(4, 4);
+    store.set(showCuriosity());
+    expect(cells(store.get(), 'square')).toHaveLength(16);
+    // The diagonal is revealed with it, across the whole table.
+    for (let n = 1; n <= 10; n++) expect(cellView(store.get(), n, n).diagonal).toBe(true);
+    expect(cellView(store.get(), 3, 4).diagonal).toBe(false);
+    expect(cellView(store.get(), 4, 4).square).toBe(true);
+    expect(cellView(store.get(), 5, 4).square).toBe(false);
+  });
+
+  it('"Grow" adds an L of 2n - 1 cells, up to 10 × 10', () => {
+    const store = diagonalOn(4, 4);
+    store.set(showCuriosity());
+    store.set(growSquare(store.get()));
+    const state = store.get();
+    expect(diagonalView(state)).toMatchObject({ row: 5, text: '25', grew: { before: '16', added: 9 }, canGrow: true });
+    expect(cells(state, 'square')).toHaveLength(25);
+    expect(cells(state, 'grown')).toEqual(['1×5', '2×5', '3×5', '4×5', '5×1', '5×2', '5×3', '5×4', '5×5']);
+    for (let i = 0; i < 10; i++) store.set(growSquare(store.get()));
+    expect(diagonalView(store.get())).toMatchObject({ row: 10, text: '100', canGrow: false });
+  });
+
+  it('once shown, a tapped cell shows its figure at once: a rectangle off the diagonal', () => {
+    const store = diagonalOn(4, 4);
+    store.set(showCuriosity());
+    store.set(growSquare(store.get()));
+    store.set(tapDiagonal(3, 5));
+    const state = store.get();
+    expect(diagonalView(state)).toMatchObject({ row: 3, col: 5, text: '15', shown: true, square: false, grew: null, canGrow: false });
+    expect(cells(state, 'square')).toHaveLength(15);
+    expect(cells(state, 'grown')).toEqual([]);
+  });
+
+  it('before "Show", a tap changes the question; "Another question" starts again', () => {
+    const store = diagonalOn(4, 4);
+    store.set(tapDiagonal(6, 6));
+    expect(diagonalView(store.get())).toMatchObject({ row: 6, shown: false });
+    store.set(showCuriosity());
+    store.set(diagonalQuestion(store.get(), () => 0.99));
+    const view = diagonalView(store.get())!;
+    expect(view.shown).toBe(false);
+    expect(view.row).not.toBe(6);
+    expect(cells(store.get(), 'square')).toEqual([]);
+  });
+
+  it('leaves nothing behind in other modes', () => {
+    const store = diagonalOn(4, 4);
+    store.set(showCuriosity());
+    store.set(growSquare(store.get()));
+    store.set(setMode('table'));
+    expect(store.get()).toMatchObject({ row: 5, col: 5, shown: false, grew: false });
+    expect(cells(store.get(), 'square')).toEqual([]);
+  });
+});

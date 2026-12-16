@@ -755,7 +755,7 @@ button:focus-visible {
   text-align: center;
 }
 
-/* --- Twins mode (a curiosity, GDD §4) --- */
+/* --- Curiosity panels (Twins, Diagonal: GDD §4) --- */
 
 /* The twin, once shown: the question's frame, dashed (shape, not only color). */
 .cell[data-twin] {
@@ -786,7 +786,7 @@ button:focus-visible {
   );
 }
 
-.twins {
+.curiosity {
   width: min(100%, 30rem);
   display: flex;
   flex-direction: column;
@@ -798,31 +798,31 @@ button:focus-visible {
   text-align: center;
 }
 
-.twins-question {
+.curiosity-question {
   margin: 0;
   font-size: 1.1rem;
   font-weight: 650;
 }
 
 /* Once shown: the answer first, where "Show" was; the next question below. */
-.twins[data-shown] .twins-question {
+.curiosity[data-shown] .curiosity-question {
   order: 3;
   font-size: 1rem;
 }
 
-.twins-answer {
+.curiosity-answer {
   margin: 0;
   font-size: 1.3rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
-.twins-text {
+.curiosity-text {
   margin: 0;
   color: var(--muted);
 }
 
-.twins-actions {
+.curiosity-actions {
   order: 4;
   display: flex;
   flex-wrap: wrap;
@@ -832,8 +832,8 @@ button:focus-visible {
 }
 
 /* Like Cover: the step the child is on, filled; the next question, outlined. */
-.twins-show,
-.twins-next {
+.curiosity-show,
+.curiosity-next {
   min-height: 3rem;
   padding: 0 1.25rem;
   border-radius: 999px;
@@ -841,20 +841,58 @@ button:focus-visible {
   font-weight: 650;
 }
 
-.twins-show {
+.curiosity-show {
   border: 0;
   background: var(--accent);
   color: var(--accent-fg);
 }
 
-.twins-next {
+.curiosity-next {
   border: 0.1rem solid var(--accent);
   background: var(--bg);
   color: var(--accent);
 }
 
+/* --- Diagonal mode (a curiosity, GDD §4) ---
+   The figure reuses the Squares tab's filled squares; here they appear
+   column by column. Only the question's cell keeps its number. */
+.board[data-mode='diagonal'] .cell[data-square]::after {
+  animation-delay: calc(var(--col) * 35ms);
+  animation-fill-mode: backwards;
+}
+
+.board[data-mode='diagonal'] .cell[data-square][data-selected] {
+  color: var(--accent-fg);
+}
+
+/* The diagonal, once shown: here the line goes over the squares, so it is
+   drawn on top of the cell (the squares sit under its content). */
+.board[data-mode='diagonal'] .cell[data-diagonal]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    to top right,
+    transparent calc(50% - 0.07em),
+    var(--accent-b) calc(50% - 0.07em),
+    var(--accent-b) calc(50% + 0.07em),
+    transparent calc(50% + 0.07em)
+  );
+}
+
+/* The L just added when the square grew: outlined squares, not filled
+   (shape, not only color). */
+.cell[data-grown]::after {
+  background: transparent;
+  border: 0.14em solid var(--accent-b);
+}
+
+.board[data-mode='diagonal'] .cell[data-grown][data-selected] {
+  color: var(--fg);
+}
+
 /* "Print to fold": round and outlined, with the print icon, like Paint's. */
-.twins-fold {
+.curiosity-fold {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -867,7 +905,7 @@ button:focus-visible {
   color: var(--accent);
 }
 
-.twins-fold .icon {
+.curiosity-fold .icon {
   width: 1.4rem;
   height: 1.4rem;
 }
@@ -1357,7 +1395,7 @@ button:focus-visible {
 .sum,
 .cover,
 .swap,
-.twins,
+.curiosity,
 .paint {
   width: 100%;
   border-radius: 1rem 1rem 0 0;
@@ -1374,7 +1412,7 @@ button:focus-visible {
   .sum,
   .cover,
   .swap,
-  .twins,
+  .curiosity,
   .paint {
     border-top-right-radius: 0;
     border-top-left-radius: 1rem;
