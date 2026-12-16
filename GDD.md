@@ -228,6 +228,24 @@ Más adelante: contar uno a uno tocando los cuadrados, si la prueba lo pide. Al 
 
 Se agregan de una en una y solo si despiertan preguntas en la prueba real. Cada una marca casillas con una forma o trama además del color (nada depende solo del color). Sin leyenda que se quite con un toque ni interruptor «solo marcas»: la modalidad se cambia desde el menú.
 
+### Modelo de curiosidad *(acordado, 0.8.3)*
+
+Una curiosidad **no es una pantalla que muestra un patrón ya marcado**: sin referencia, el niño no sabe qué mirar. Es un descubrimiento guiado que sigue el ciclo central (elegir → anticipar → comprobar → explicar), aplicado a un patrón en lugar de a un resultado. Tapar ya funciona así y es el modelo probado.
+
+1. **Pregunta.** Al entrar, la tabla está como siempre y el panel plantea **una sola pregunta**, corta, con una casilla marcada como punto de partida. Ejemplo (espejo): «3 × 8 = 24. ¿Hay otro 24 en la tabla?».
+2. **Buscar.** El niño toca casillas y cada toque queda marcado. La app no dice «mal»: los números están a la vista y él ve si acertó.
+3. **Comprobar.** Cuando quiere, toca «Mostrar» y aparece el patrón (la gemela 8 × 3 y la diagonal). Si lo encontró antes, lo confirma; si no, lo ve.
+4. **Otra pregunta.** La que generaliza: «¿Pasa con otros números?». Al tocar cualquier casilla aparece su gemela. Él decide cuántas veces probar: sin rondas ni puntos.
+5. **Pintarlo.** «Pintarlo yo» abre una tabla nueva en el Taller para reproducir el patrón sin marcas (sección 6, «De la curiosidad al pincel»).
+
+Reglas:
+
+- Una pregunta a la vez, sin párrafos que leer antes de empezar. Las preguntas siguen el registro de la interfaz (sin «tú»): «¿Hay otro 24?», «¿Qué pasa en la fila del 9?».
+- El patrón nunca se revela solo: lo revela el niño. Nunca hay error, puntaje ni respuesta obligatoria para seguir.
+- Si el adulto acompaña, puede hacer las preguntas en voz alta (sección 6.1). Si el niño está solo, la app pregunta por él.
+
+*Propuesta (0.8.3):* revisar **Intercambiar** según este modelo después de la prueba en familia. Hoy muestra las dos sumas apenas se elige, así que responde la pregunta del menú antes de que el niño la piense. Con el modelo sería: «3 × 8 = 24. ¿Y 8 × 3?», con la segunda suma tapada hasta revelarla, como en Tapar.
+
 ### 4.1 Intercambiar *(entregada en 0.6, primera curiosidad; alineada con la fila en 0.8.2)*
 
 Muestra que 4 × 6 y 6 × 4 dan lo mismo (conmutatividad). Recoge lo acordado en la 0.3, tras probar la suma. La pista del menú no anticipa la respuesta: «¿Qué pasa si se cambia el orden?».
@@ -551,6 +569,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Lectura escolar: «7 × 6» es «7 grupos de 6»; así lo dicen las etiquetas de accesibilidad | 0.8.2, observación 4 |
 | Intercambiar por la fila: la fila (●) y la columna (◆) llegan al mismo cruce, con títulos «4 sumado 6 veces» y «6 sumado 4 veces»; sin reflejo | 0.8.2 (sección 4.1) |
 | Ganar espacio para la tabla solo si no aparece scroll | 0.8.2, observación 4 |
+| **Modelo de curiosidad:** pregunta → buscar → comprobar («Mostrar») → otra pregunta → pintarlo. Una pregunta a la vez, con una casilla de referencia; el patrón lo revela el niño; sin error ni puntaje | 0.8.3 (sección 4) |
 | En horizontal, la tabla va a la izquierda y el resultado y la tarjeta a la derecha | 0.3 |
 | Actualizaciones: se descargan en segundo plano y se aplican solo cuando la app pasa a segundo plano | 0.2 |
 | Todo el código en inglés (identificadores, comentarios, archivos, commits) | 14/12/2026 |
@@ -576,6 +595,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 | Propuesta | Sección |
 |---|---|
+| Revisar Intercambiar según el modelo de curiosidad (la segunda suma tapada hasta revelarla), después de la prueba en familia | 4, 4.1 |
 | Los patrones candidatos (espejo, tabla del 9, del 5 y del 10, ciclos de la última cifra, impares, vecinos del cuadrado, saltos entre cuadrados, números que no están) se prueban primero pintando, guiados por el adulto. Pasan a ser modalidad solo si despiertan preguntas y el pincel no alcanza | 4.5, 6.1 |
 | Reconsiderar el espejo, ahora como forma de toda la tabla (la diagonal), no como resultado; quizá como espejo diagonal en Pintar | 4.5 |
 | «De la curiosidad al pincel»: ver el patrón y después reproducirlo pintando | 6 |
@@ -596,6 +616,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.8.3, modelo de curiosidad:** una curiosidad no muestra el patrón ya marcado, sino que lo hace descubrir con guía: pregunta, buscar, comprobar, otra pregunta y pintarlo (sección 4). Se propone revisar Intercambiar con este modelo después de la prueba en familia.
 - **Borrador 0.8.3, patrones y guía de observación:** nueve patrones candidatos a curiosidades, con lo que se descubre y si se puede hacer con el pincel (sección 4.5). Se explica «la tabla es un espejo» y se reconsidera el espejo descartado en el borrador 0.5. Se agregan actividades de pintar guiadas (sección 6.1), la idea «De la curiosidad al pincel» (sección 6) y la guía de observación para la 0.9 (sección 6.2). Queda abierto si Intercambiar pasa a Entender.
 - **0.8.2, respuestas del padre e Intercambiar:** la escuela lee «7 × 6» como «7 grupos de 6», pero el niño ve la suma recorriendo la fila, así que se confirma; se adapta a distintas estrategias; las casillas le van bien (más espacio sí, scroll no). Intercambiar se alinea con la Suma: la fila y la columna llegan al mismo cruce, sin reflejo, con títulos «… sumado … veces». Imprimir (0.8.1) queda aprobado. Las preguntas al niño en §4.4 y §6.1 dejan el voseo.
 - **0.8.1, revisión tras probarla:** de 1 a 4 copias de un cuarto de hoja con líneas de corte, y se quita la tabla grande (la 0.8.2 queda absorbida); vista previa a todo el ancho y «Imprimir» fijo al pie; panel de Pintar con tres iconos sin texto debajo de la paleta; paneles centrados en vertical; los diálogos ya no pasan del borde inferior en pantallas bajas.
