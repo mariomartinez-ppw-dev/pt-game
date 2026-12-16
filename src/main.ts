@@ -36,17 +36,24 @@ const cover = createCoverPanel($('#cover'), store, () =>
   board.focusCell(store.get().row, store.get().col),
 );
 const swap = createSwapPanel($('#swap'));
-const menu = createMenu(menuButton, $<HTMLDialogElement>('#menu'), store, (mode) => {
-  const { row, col, sum: added } = store.get();
-  if (mode === 'sum' && added !== null) sum.focus();
-  if (mode === 'cover' && row && col) cover.focus();
-});
-const settings = createSettings($<HTMLButtonElement>('#settings-open'), $<HTMLDialogElement>('#settings'), (choice) => {
+const settings = createSettings($<HTMLDialogElement>('#settings'), (choice) => {
   langChoice = choice;
   savePrefs(choice === 'auto' ? {} : { lang: choice });
   applyLanguage();
   render();
 });
+const menu = createMenu(
+  $('#mode-name'),
+  menuButton,
+  $<HTMLDialogElement>('#menu'),
+  store,
+  (mode) => {
+    const { row, col, sum: added } = store.get();
+    if (mode === 'sum' && added !== null) sum.focus();
+    if (mode === 'cover' && row && col) cover.focus();
+  },
+  () => settings.open(),
+);
 
 function render(): void {
   const state = store.get();

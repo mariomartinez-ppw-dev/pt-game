@@ -12,7 +12,7 @@ Una PWA educativa basada en la tabla pitagórica de multiplicación: un laborato
 - Funciona sin conexión después de la primera carga. Sin fuentes, CDN ni servicios externos en tiempo de ejecución (se usan fuentes del sistema).
 - Sin gamificación: ni puntos, ni rachas, ni cronómetros, ni música, ni tutoriales obligatorios.
 - La app abre directamente en la tabla. Divulgación progresiva: la interfaz no se satura y las herramientas se descubren de forma natural.
-- **La pantalla principal es la tabla con las guías, y nada más.** Toda función para explorar es una modalidad opcional del menú, una a la vez, y la app siempre empieza en Tabla. No agregues botones a la pantalla principal: además del menú, solo existe el engranaje de ajustes (GDD §2.2).
+- **La pantalla principal es la tabla con las guías, y nada más.** Toda función para explorar es una modalidad opcional del menú, una a la vez, y la app siempre empieza en Tabla. No agregues botones a la pantalla principal: solo existe el botón del menú, arriba a la derecha; los ajustes son la última entrada del menú (GDD §2.2).
 - **La inquietud original manda: saber cómo se obtiene el resultado de una multiplicación.** Las modalidades se agrupan en tres secciones del menú (GDD §1): **Entender el resultado** (Tabla, Suma, Tapar, Grupos…: cómo se obtiene un resultado concreto), **Curiosidades** (propiedades: Intercambiar, Mismo resultado, Múltiplos…) y **Taller** (pintar la tabla e imprimirla). Prioridad: Entender, luego Taller; las curiosidades, de una en una y según la prueba real. Al proponer algo nuevo, decir en qué sección va.
 - Toda acción de arrastre tiene una alternativa por toque y por teclado. Nada depende solo del color, el sonido, la vibración o los gestos con varios dedos.
 - **La evidencia de uso real (GDD §1.1) tiene prioridad sobre las suposiciones del diseño.**
@@ -80,6 +80,7 @@ Evita la sobreingeniería. No crees abstracciones (registros, plugins, jerarquí
 - Intercambiar (GDD §4.1): modalidad `'swap'`, en Curiosidades. Muestra las dos sumas completas (`swapView`). `cellView` marca dos columnas: `swapPath` `'a'` (columna `col` hasta el cruce, marca ●) y `'b'` (columna `row` hasta el reflejo, marca ◆), y `reflection`. Con factores iguales hay un solo recorrido.
 - El menú muestra siempre las tres secciones; las modalidades planificadas que aún no existen aparecen desactivadas con «Próximamente».
 - Las modalidades se cambian **solo desde el menú**: ningún panel tiene «Cerrar».
+- Todo diálogo (`<dialog class="sheet">`) usa `createSheetHead` de `src/sheet.ts`: título y botón «×» (nombre accesible `t.close`); también se cierra con Escape o tocando fuera.
 - Instrumento base (GDD §3.1): una regla horizontal fija sobre una fila y una guía vertical que avanza casilla por casilla y se puede arrastrar desde cualquier punto de su banda. Tocar una casilla coloca las dos a la vez. Con una sola guía nunca se inventa el segundo factor.
 
 ## Comandos

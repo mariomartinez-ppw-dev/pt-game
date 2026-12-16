@@ -59,8 +59,9 @@ body {
 
 /* Result strip: at the top in portrait, away from the finger. Its fixed
    height holds the sum title too, so opening the sum does not move it.
-   The menu and settings buttons sit at its ends, so the board loses no
-   height to them; equal side tracks keep short results centered. */
+   The current mode's name sits at its left end and the menu button at its
+   right end, so the board loses no height to them; equal side tracks keep
+   short results centered. */
 .result-area {
   grid-area: result;
   display: grid;
@@ -69,6 +70,14 @@ body {
   align-items: center;
   column-gap: 0.25rem;
   min-height: 3.5rem;
+}
+
+.mode-label {
+  grid-column: 1;
+  justify-self: start;
+  padding-inline-start: 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 .result-text {
@@ -92,14 +101,8 @@ body {
 }
 
 .menu-open {
-  grid-column: 1;
-  justify-self: start;
-}
-
-.settings-open {
   grid-column: 3;
   justify-self: end;
-  justify-content: center;
 }
 
 .icon {
@@ -530,7 +533,7 @@ button:focus-visible {
   text-align: center;
 }
 
-/* --- Menu and settings: dialogs near the top, where their buttons are --- */
+/* --- Menu and settings: dialogs near the top, where the menu button is --- */
 
 .sheet {
   width: min(100% - 1rem, 24rem);
@@ -538,7 +541,7 @@ button:focus-visible {
   margin: max(3.5rem, env(safe-area-inset-top)) auto auto;
   padding: 0.25rem 0.75rem 0.75rem;
   border: 0;
-  border-radius: 1rem;
+  border-radius: 0.5rem;
   background: var(--bg);
   color: var(--fg);
   box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.3);
@@ -555,6 +558,10 @@ button:focus-visible {
   gap: 0.5rem;
 }
 
+.sheet-close {
+  margin-inline-start: auto;
+}
+
 .sheet-title {
   margin: 0;
   font-size: 1.1rem;
@@ -562,11 +569,28 @@ button:focus-visible {
 }
 
 .sheet-close {
-  min-height: 2.75rem;
-  padding: 0 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-end: -0.5rem;
+  padding: 0;
   border: 0;
+  border-radius: 999px;
   background: transparent;
   color: var(--muted);
+}
+
+.menu-separator {
+  margin: 0.75rem 0;
+  border: 0;
+  border-top: 0.08rem solid var(--muted);
+  opacity: 0.4;
+}
+
+.menu-settings {
+  min-height: 3rem;
 }
 
 .menu-section {
@@ -599,14 +623,9 @@ button:focus-visible {
   text-align: start;
 }
 
-/* The current mode: accent border and a check mark, not color alone. */
+/* The current mode: a border the others lack, so it shows without color too. */
 .mode-option[aria-current] {
   border-color: var(--accent);
-}
-
-.mode-option[aria-current] .mode-name::after {
-  content: ' ✓';
-  color: var(--accent);
 }
 
 .mode-option .icon {

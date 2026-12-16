@@ -1,34 +1,22 @@
 import { LANGUAGE_NAMES, type LangChoice, type Strings } from './i18n';
-import { icons } from './icons';
-import { closeOnBackdrop } from './menu';
+import { createSheetHead } from './sheet';
 
 export interface Settings {
+  open(): void;
   render(t: Strings, choice: LangChoice): void;
 }
 
 const CHOICES: readonly LangChoice[] = ['es', 'en', 'auto'];
 
 /**
- * The gear button and its dialog. For now it only holds the language,
- * which applies at once, without reloading.
+ * The settings dialog, opened from the last entry of the menu. For now it
+ * only holds the language, which applies at once, without reloading.
  */
 export function createSettings(
-  button: HTMLButtonElement,
   dialog: HTMLDialogElement,
   onLanguage: (choice: LangChoice) => void,
 ): Settings {
-  button.innerHTML = icons.settings;
-
-  const head = document.createElement('div');
-  head.className = 'sheet-head';
-  const title = document.createElement('h2');
-  title.id = 'settings-title';
-  title.className = 'sheet-title';
-  const close = document.createElement('button');
-  close.type = 'button';
-  close.className = 'sheet-close';
-  head.append(title, close);
-  dialog.setAttribute('aria-labelledby', title.id);
+  const { title, close } = createSheetHead(dialog, 'settings-title');
 
   const fieldset = document.createElement('fieldset');
   fieldset.className = 'choice-group';
@@ -52,17 +40,17 @@ export function createSettings(
     fieldset.append(label);
     inputs.set(choice, { input, text });
   }
-  dialog.append(head, fieldset);
-
-  button.addEventListener('click', () => dialog.showModal());
-  close.addEventListener('click', () => dialog.close());
-  closeOnBackdrop(dialog);
+  dialog.append(fieldset);
 
   return {
+    open() {
+      dialog.showModal();
+      // Start on the chosen language, like a set of radio buttons.
+      fieldset.querySelector<HTMLInputElement>('input:checked')?.focus();
+    },
     render(t, choice) {
-      button.setAttribute('aria-label', t.settings);
       title.textContent = t.settings;
-      close.textContent = t.close;
+      close.setAttribute('aria-label', t.close);
       legend.textContent = t.language;
       inputs.get('auto')!.text.textContent = t.languageAuto;
       for (const [value, { input }] of inputs) input.checked = value === choice;

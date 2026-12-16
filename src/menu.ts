@@ -1,5 +1,6 @@
 import type { Strings } from './i18n';
 import { icons } from './icons';
+import { createSheetHead } from './sheet';
 import { setMode, type Mode, type State, type Store } from './state';
 
 export interface Menu {
@@ -42,29 +43,25 @@ interface Option {
 }
 
 /**
- * The menu button (icon and current mode) and its dialog: one option per
+ * The current mode's name (left of the strip), the menu button (right) and
+ * its dialog: one option per
  * mode, grouped in sections, one mode at a time. Choosing closes the dialog.
+ * Settings is the last entry, after a separator: it is not a mode.
  */
 export function createMenu(
+  modeLabel: HTMLElement,
   button: HTMLButtonElement,
   dialog: HTMLDialogElement,
   store: Store,
   onChoose: (mode: Mode) => void,
+  onSettings: () => void,
 ): Menu {
-  button.innerHTML = `${icons.menu}<span class="menu-mode"></span>`;
-  const buttonText = button.querySelector<HTMLElement>('.menu-mode')!;
+  button.innerHTML = icons.menu;
 
-  const head = document.createElement('div');
-  head.className = 'sheet-head';
-  const title = document.createElement('h2');
-  title.id = 'menu-title';
-  title.className = 'sheet-title';
-  const close = document.createElement('button');
-  close.type = 'button';
-  close.className = 'sheet-close';
-  head.append(title, close);
-  dialog.setAttribute('aria-labelledby', title.id);
-  dialog.append(head);
+  // The title only names the dialog for assistive technology: the menu is
+  // recognizable without it.
+  const { title, close } = createSheetHead(dialog, 'menu-title');
+  title.classList.add('visually-hidden');
 
   const options = new Map<Entry, Option>();
   const sectionTitles: HTMLElement[] = [];
@@ -108,21 +105,33 @@ export function createMenu(
     dialog.append(heading, list);
   });
 
+  const separator = document.createElement('hr');
+  separator.className = 'menu-separator';
+  const settings = document.createElement('button');
+  settings.type = 'button';
+  settings.className = 'mode-option menu-settings';
+  settings.innerHTML = `${icons.settings}<span class="mode-text"><span class="mode-name"></span></span>`;
+  const settingsName = settings.querySelector<HTMLElement>('.mode-name')!;
+  settings.addEventListener('click', () => {
+    dialog.close();
+    onSettings();
+  });
+  dialog.append(separator, settings);
+
   button.addEventListener('click', () => {
     dialog.showModal();
     // Start on the current mode, like a set of radio buttons.
     options.get(store.get().mode)?.button.focus();
   });
-  close.addEventListener('click', () => dialog.close());
-  closeOnBackdrop(dialog);
 
   return {
     render(state, t) {
       const current = entryTexts(state.mode, t).name;
-      buttonText.textContent = current;
+      modeLabel.textContent = current;
       button.setAttribute('aria-label', t.menuLabel(current));
       title.textContent = t.menu;
-      close.textContent = t.close;
+      close.setAttribute('aria-label', t.close);
+      settingsName.textContent = t.settings;
       SECTIONS.forEach((section, index) => (sectionTitles[index].textContent = section.title(t)));
       for (const [entry, option] of options) {
         const texts = entryTexts(entry, t);
@@ -134,11 +143,4 @@ export function createMenu(
       }
     },
   };
-}
-
-/** A tap on the dimmed area around a dialog closes it. */
-export function closeOnBackdrop(dialog: HTMLDialogElement): void {
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
 }

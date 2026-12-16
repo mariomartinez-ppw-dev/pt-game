@@ -65,7 +65,7 @@ La primera versión usa factores del 1 al 10. El tamaño queda como constante pa
 
 La aplicación abre directamente en la tabla. El niño puede empezar tocando un número. La pantalla tiene tres elementos.
 
-1. **Menú y ajustes.** Un botón con icono y texto abre las modalidades. Su etiqueta incluye la modalidad actual, por ejemplo «Menú · Suma». Un botón con un engranaje abre los ajustes (por ahora, el idioma). Los dos van en la franja de arriba, sin quitarle espacio a la tabla.
+1. **Menú.** En la franja de arriba, sin quitarle espacio a la tabla: a la izquierda, el nombre de la modalidad actual (solo texto); a la derecha, el único botón, con el icono del menú. Su etiqueta accesible incluye la modalidad, por ejemplo «Menú: Suma». Los ajustes se abren desde el menú. El diálogo del menú no muestra el título «Menú» (lo conserva solo para el lector de pantalla).
 2. **Tabla con guías.** Ocupa la mayor parte de la pantalla. Los encabezados se distinguen por forma y contraste. Las guías (sección 3.1) forman parte del tablero, y un marco señala la casilla seleccionada incluso sin color.
 3. **Resultado.** Fuera del área que cubre el dedo (en vertical, arriba de la tabla), una franja muestra la indicación inicial. Con una sola guía colocada muestra solo esa fila o columna («Fila del 7»). Con las dos guías muestra «4 × 6 = 24».
 
@@ -78,11 +78,13 @@ No hay barra permanente de herramientas. El mismo tablero sirve para el niño y 
 1. **Una modalidad a la vez.** Al elegirla, la pantalla muestra solo lo que esa modalidad necesita.
 2. **Cada vez que se abre, la app empieza en Tabla.** No recuerda la última modalidad. El idioma sí se recuerda, porque es una preferencia y no un modo de uso.
 3. **Cada función nueva entra como modalidad del menú**, no como un botón más en la pantalla principal. Si no encaja como modalidad, se discute antes de hacerla.
-4. **En la pantalla principal solo se agregan el botón del menú y el engranaje de ajustes.**
-5. **Los ajustes** (engranaje) van aparte de las modalidades. Por ahora solo contienen el idioma.
+4. **En la pantalla principal solo está el botón del menú.**
+5. **Los ajustes** no son una modalidad: son la última entrada del menú, después de un separador, con un engranaje. Abren su propio diálogo. Por ahora solo contienen el idioma. *(Ajuste tras probar la 0.6.)*
 6. **Lista con un icono, un nombre y una pista por modalidad.** Las miniaturas de la tabla se considerarán si la lista crece.
 7. Al cambiar de modalidad se conserva la operación seleccionada.
 8. *(Ajuste tras probar la 0.5.)* Ninguna modalidad tiene «Cerrar» en su panel: se cambia de modalidad solo desde el menú.
+9. *(Ajuste tras probar la 0.6.)* La modalidad actual se señala con un borde que las demás no tienen (y `aria-current`), sin marca de verificación.
+10. **Convención para todo diálogo (menú, ajustes y los que vengan):** se cierra con un botón «×» en la cabecera, a la derecha del título (su nombre accesible es «Cerrar»), con Escape o tocando fuera.
 
 *Acordado (borrador 0.5):* el menú se divide en las **tres secciones** de la sección 1 (Entender el resultado, Curiosidades, Taller), cada una con su título. Tabla va primero, dentro de Entender. *Acordado (0.6):* las tres secciones se muestran siempre, aunque alguna todavía no tenga modalidades disponibles. Las modalidades futuras ya planificadas aparecen desactivadas, con la etiqueta «Próximamente» (por ahora, Pintar e Imprimir en el Taller), para ver desde ya la estructura completa. Las secciones se muestran siempre desplegadas; si no caben en la pantalla, el menú se desplaza.
 
@@ -345,6 +347,9 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | La pantalla principal es solo la tabla con las guías; toda función es una modalidad opcional del menú | Borrador 0.4 |
 | Menú: una modalidad a la vez; la app siempre empieza en Tabla, sin recordar la última modalidad | Borrador 0.4 |
 | Ajustes con un engranaje, aparte del menú; por ahora solo el idioma (Español, English, Según el dispositivo), aplicado al instante sin recargar | Borrador 0.4 |
+| Un solo botón en la pantalla, el del menú, arriba a la derecha; los ajustes pasan a ser la última entrada del menú, tras un separador, con un engranaje | 0.6, tras probarla |
+| Todo diálogo se cierra con «×» en la cabecera (además de Escape y tocar fuera) | 0.6, tras probarla |
+| La modalidad actual se marca solo con el borde (sin ✓) | 0.6, tras probarla |
 | Tapar: modalidad que tapa solo el cruce de las guías, con «Revelar»; mover una guía es otra pregunta; el reflejo queda como pista | 0.5 |
 | Ninguna modalidad tiene «Cerrar» en su panel: se cambia de modalidad solo desde el menú | 0.5, tras probarla |
 | **Tres secciones:** Entender el resultado, Curiosidades y Taller (pintar e imprimir). El menú se agrupa así | Borrador 0.5 |
@@ -389,6 +394,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.6, ajustes tras probarla:** un solo botón (menú, a la derecha) y el nombre de la modalidad a la izquierda; ajustes dentro del menú con engranaje; diálogos con «×» y esquinas de 8 px; el menú sin título visible; sin ✓ en la modalidad actual.
 - **0.6 (entrega 0.6 del código):** menú en tres secciones, con el Taller visible como «Próximamente»; Intercambiar como curiosidad (dos columnas, dos sumas); la tarjeta de Suma queda sin intercambio; Tapar confirmado en Entender.
 - **Borrador 0.5:** la inquietud original como criterio; tres secciones (Entender, Curiosidades, Taller); Intercambiar pasa a Curiosidades; se detiene Patrones; Espejo descartado; Taller con pintar e imprimir; plan reordenado; documento reorganizado por secciones.
 - **0.5 (entrega 0.5 del código):** modalidad Tapar; ninguna modalidad tiene «Cerrar».
