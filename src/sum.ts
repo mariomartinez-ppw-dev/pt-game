@@ -10,6 +10,7 @@ import {
   type SumView,
 } from './state';
 import { fadeIn } from './motion';
+import { onPress } from './press';
 import { createSegmented } from './segmented';
 import { renderSumLine } from './sumLine';
 
@@ -94,8 +95,8 @@ export function createSumCard(
   add.type = 'button';
   add.textContent = '+';
 
-  add.addEventListener('click', () => store.set(addStep(store.get())));
-  remove.addEventListener('click', () => store.set(removeStep(store.get())));
+  onPress(add, () => store.set(addStep(store.get())));
+  onPress(remove, () => store.set(removeStep(store.get())));
 
   let lastKey = '';
   let lastShape: SumShape | null = null;

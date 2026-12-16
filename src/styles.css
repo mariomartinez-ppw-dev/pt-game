@@ -33,6 +33,13 @@
   display: none !important;
 }
 
+/* A finger held on a button must not select its text or open a callout. */
+button {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
 html,
 body {
   /* No double-tap zoom: taps on buttons register at once. Pinch zoom still works. */
@@ -488,6 +495,8 @@ button:focus-visible {
   width: min(100%, 30rem);
   min-height: 4rem;
   display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
   align-items: center;
   justify-content: center;
   padding: 0.5rem 0.75rem;
@@ -504,6 +513,14 @@ button:focus-visible {
   color: var(--accent-fg);
   font-size: 1.1rem;
   font-weight: 650;
+}
+
+/* The revealed operation, right where "Reveal" was: same size as the sum. */
+.cover-answer {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
 .cover-text {

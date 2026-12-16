@@ -49,6 +49,8 @@ Conclusiones para el diseño:
 
 **Observación 2 · Pruebas del adulto en el teléfono (0.3 a 0.5).** Cada entrega agregaba algo visible y la app empezaba a saturarse; de ahí el menú (§2.2). «Tapar» resultó divertido. Al revisar el plan de Patrones, varias funciones se percibieron como curiosidades más que como respuestas a la inquietud original; de ahí las tres secciones.
 
+**Observación 3 · Tapar con el niño (0.7).** Al tocar «Revelar», su mirada se queda donde estaba el botón. Como ahí solo aparecía una indicación («Mover una guía para otra pregunta»), tenía que saltar a la tabla y buscar la casilla. Conclusión: el resultado revelado tiene que aparecer también donde el niño interactuó, aunque parezca redundante con la tabla y la franja.
+
 Pendiente de observar:
 
 - Con 6 × 7, ¿fija la fila 6 y cuenta 7? ¿Reconoce que da lo mismo que 7 × 6?
@@ -163,7 +165,7 @@ El instrumento digitaliza el método real del niño: apoyar una regla sobre una 
 
 *Acordado (0.6): Tapar va en Entender.* No muestra una propiedad: es el ciclo «anticipar y comprobar» sobre una operación concreta, y obliga a obtener el resultado antes de verlo.
 
-Solo se tapa **el cruce de las guías**: la casilla muestra «?», la franja «7 × 8 = ?» y el lector de pantalla «7 grupos de 8: tapado». Todas las demás casillas siguen visibles como pistas (7 × 7 = 49, entonces 7 × 8 es 7 más). Debajo de la tabla aparece «Revelar»; al revelar se lee «Mover una guía para otra pregunta». Mover una guía plantea una pregunta nueva, otra vez tapada. No se recuerda qué casillas se revelaron. El panel no tiene «Cerrar». El reflejo (8 × 7) queda visible a propósito.
+Solo se tapa **el cruce de las guías**: la casilla muestra «?», la franja «7 × 8 = ?» y el lector de pantalla «7 grupos de 8: tapado». Todas las demás casillas siguen visibles como pistas (7 × 7 = 49, entonces 7 × 8 es 7 más). Debajo de la tabla aparece «Revelar». *(Ajuste 0.7.1, por la observación 3 de §1.1):* al revelar, en el lugar del botón aparece la operación con su resultado («7 × 8 = 56», del tamaño de la suma y con un fundido breve), y debajo, más pequeña, la indicación «Mover una guía para otra pregunta». Se descartó reemplazar la indicación: sin ella, el niño no sabe cómo seguir. *(También en 0.7.1):* a veces el niño deja el dedo apoyado sobre «Revelar» mientras piensa. En una pantalla táctil, eso es una pulsación larga: el navegador seleccionaba el texto y, al levantar el dedo, no revelaba. Ahora ningún botón selecciona su texto, y en «Revelar», «−» y «+» (Suma) una pulsación larga que termina sobre el botón también cuenta como toque. Mantener apretado «+» no repite la suma: un paso por cada vez que se levanta el dedo. Mover una guía plantea una pregunta nueva, otra vez tapada. No se recuerda qué casillas se revelaron. El panel no tiene «Cerrar». El reflejo (8 × 7) queda visible a propósito.
 
 **Regla de ocultación.** Hasta revelar la casilla, el producto permanece oculto en la casilla, la franja, las etiquetas accesibles y las explicaciones. Se garantiza en un único lugar (`cellView`, sección 7).
 
@@ -301,7 +303,8 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.4 | Menú (Tabla y Suma como modalidades) y ajustes con engranaje (idioma) | Entregada |
 | 0.5 | Tapar y revelar, como modalidad; ninguna modalidad tiene «Cerrar» | Entregada |
 | 0.6 | **Reorganización.** Menú en tres secciones (el Taller, visible con «Próximamente»). «Intercambiar» sale de la tarjeta de Suma y pasa a Curiosidades como modalidad propia (sección 4.1) | Entregada |
-| 0.7 | **Suma con pestañas Números y Cuadrados** (el rectángulo sobre la tabla, sección 3.4) | En revisión |
+| 0.7 | **Suma con pestañas Números y Cuadrados** (el rectángulo sobre la tabla, sección 3.4) | Entregada |
+| 0.7.1 | Tapar: al revelar, la operación con su resultado aparece donde estaba «Revelar»; pulsación larga en los botones (sección 3.3) | Entregada |
 | 0.8 | **Taller: Pintar e Imprimir** (sección 5) | Propuesta |
 | 0.9 | Prueba en familia con las actividades de la sección 6.1 y ajustes según lo observado | Propuesta |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
@@ -429,6 +432,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.7.1, Tapar:** el resultado revelado aparece donde estaba «Revelar», con la indicación debajo (observación 3); una pulsación larga sobre «Revelar», «−» o «+» cuenta como toque, y los botones no seleccionan su texto.
 - **0.7, revisión de Suma:** Suma se queda con dos pestañas; Saltos se descarta (Cuadrados ya lo explica, y la recta no cabe en la tabla); «Contar de n en n» queda resuelta por la pestaña Números; se descarta sumar con el total tapado.
 - **0.7, píldora arrastrable:** convención para toda píldora: se desliza y se arrastra con el dedo hasta la opción más cercana, con toque y flechas como alternativas.
 - **0.7, transición de pestañas:** píldora que se desliza, cuadrados que crecen y fundidos breves; nada con movimiento reducido.
