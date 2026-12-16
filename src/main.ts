@@ -12,9 +12,10 @@ import { loadPrefs, savePrefs } from './prefs';
 import { registerServiceWorker } from './pwa';
 import { renderResult } from './result';
 import { createSettings } from './settings';
-import { createStore } from './state';
+import { createStore, startTwins } from './state';
 import { createSumCard } from './sum';
 import { createSwapPanel } from './swap';
+import { createTwinsPanel } from './twins';
 import { createWorkshop } from './workshop';
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
@@ -62,6 +63,7 @@ const cover = createCoverPanel($('#cover'), store, () =>
   board.focusCell(store.get().row, store.get().col),
 );
 const swap = createSwapPanel($('#swap'));
+const twins = createTwinsPanel($('#twins'), store);
 const gallery = createGallery($<HTMLDialogElement>('#gallery'), workshop);
 const printDialog = createPrintDialog($<HTMLDialogElement>('#print'), $('#print-root'), workshop, {
   get: () => prefs.printName ?? '',
@@ -89,6 +91,10 @@ const menu = createMenu(
     const { row, col, sum: added } = store.get();
     if (mode === 'sum' && added !== null) sum.focus();
     if (mode === 'cover' && row && col) cover.focus();
+    if (mode === 'twins') {
+      store.set(startTwins(store.get()));
+      twins.focus();
+    }
   },
   () => settings.open(),
 );
@@ -102,6 +108,7 @@ function render(): void {
   sum.render(state, t);
   cover.render(state, t);
   swap.render(state, t);
+  twins.render(state, t);
   paint.render(state, t);
   gallery.render(t);
   printDialog.render(t);

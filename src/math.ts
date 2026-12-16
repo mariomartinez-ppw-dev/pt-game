@@ -40,6 +40,33 @@ export function randomCell(avoid: Cell[], random: () => number = Math.random): C
   return free[Math.min(free.length - 1, Math.floor(random() * free.length))];
 }
 
+/**
+ * 'twins' curiosity (GDD §4.5): cells whose product appears exactly twice in
+ * the table, itself and its twin across the diagonal (3 × 7 and 7 × 3, 21).
+ * Asking "is there another 21?" then has a single answer.
+ */
+export function twinQuestions(): Cell[] {
+  const count = new Map<number, number>();
+  for (const row of factors()) {
+    for (const col of factors()) count.set(product(row, col), (count.get(product(row, col)) ?? 0) + 1);
+  }
+  const cells: Cell[] = [];
+  for (const row of factors()) {
+    for (const col of factors()) {
+      if (row !== col && count.get(product(row, col)) === 2) cells.push({ row, col });
+    }
+  }
+  return cells;
+}
+
+/** A twin question at random, never `avoid` nor its twin (the same question). */
+export function pickTwinQuestion(avoid: Cell | null, random: () => number = Math.random): Cell {
+  const free = twinQuestions().filter(
+    (cell) => !avoid || product(cell.row, cell.col) !== product(avoid.row, avoid.col),
+  );
+  return free[Math.min(free.length - 1, Math.floor(random() * free.length))];
+}
+
 /** Factors shown on each axis: 1..TABLE_SIZE. */
 export function factors(): number[] {
   return Array.from({ length: TABLE_SIZE }, (_, i) => i + 1);

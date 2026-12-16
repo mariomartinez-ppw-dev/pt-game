@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TABLE_SIZE, factors, product, randomCell, repeatedSum } from './math';
+import { TABLE_SIZE, factors, pickTwinQuestion, product, randomCell, repeatedSum, twinQuestions } from './math';
 
 describe('product', () => {
   it('matches the multiplication table for all 100 cells', () => {
@@ -65,5 +65,29 @@ describe('randomCell', () => {
       expect(avoid).not.toContainEqual(cell);
     }
     expect(randomCell(avoid, () => 0)).toEqual({ row: 1, col: 2 });
+  });
+});
+
+describe('twin questions', () => {
+  const count = (n: number) =>
+    factors().flatMap((r) => factors().filter((c) => product(r, c) === n)).length;
+
+  it('are off the diagonal, in pairs, with a product that appears exactly twice', () => {
+    const cells = twinQuestions();
+    expect(cells.length).toBeGreaterThan(10);
+    for (const { row, col } of cells) {
+      expect(row).not.toBe(col);
+      expect(count(product(row, col))).toBe(2);
+      expect(cells).toContainEqual({ row: col, col: row });
+    }
+    expect(cells).toContainEqual({ row: 3, col: 7 });
+    expect(cells).not.toContainEqual({ row: 3, col: 8 }); // 24 appears four times
+  });
+
+  it('never picks the current question nor its twin', () => {
+    for (const random of [0, 0.3, 0.6, 0.999]) {
+      const cell = pickTwinQuestion({ row: 3, col: 7 }, () => random);
+      expect(product(cell.row, cell.col)).not.toBe(21);
+    }
   });
 });

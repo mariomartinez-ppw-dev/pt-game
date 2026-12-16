@@ -1,6 +1,6 @@
 import type { Board } from './board';
 import { TABLE_SIZE } from './math';
-import type { Store } from './state';
+import { tapTwins, type Store } from './state';
 
 /** Movement (px) that turns a press on a cell into a drag instead of a tap. */
 const DRAG_THRESHOLD = 8;
@@ -44,7 +44,8 @@ function indexAt(position: number, start: number, size: number): number {
  *   Enter/Space select the focused cell.
  *
  * In 'paint' mode the guides are put away and the brush (src/brush.ts) takes
- * the board instead.
+ * the board instead. In 'twins' mode they are put away too: a tap (or Enter
+ * on the focused cell) looks for the twin, and the arrows only move the focus.
  */
 export function attachGuides(board: Board, store: Store): void {
   const el = board.element;
@@ -58,10 +59,12 @@ export function attachGuides(board: Board, store: Store): void {
 
   el.addEventListener('pointerdown', (event) => {
     if (drag || (event.pointerType === 'mouse' && event.button !== 0)) return;
-    if (store.get().mode === 'paint') return;
+    const { mode } = store.get();
+    if (mode === 'paint') return;
     const area = board.dataArea();
     const zx = zoneAt(event.clientX, area.left, area.cellWidth);
     const zy = zoneAt(event.clientY, area.top, area.cellHeight);
+    if (mode === 'twins' && (zx.kind !== 'data' || zy.kind !== 'data')) return;
 
     let axis: Axis | null;
     let startCell: Drag['startCell'] = null;
@@ -84,6 +87,7 @@ export function attachGuides(board: Board, store: Store): void {
 
   el.addEventListener('pointermove', (event) => {
     if (!drag || event.pointerId !== drag.pointerId) return;
+    if (store.get().mode === 'twins') return; // Only taps: nothing to drag.
     if (!drag.axis) {
       const dx = event.clientX - drag.startX;
       const dy = event.clientY - drag.startY;
@@ -99,7 +103,11 @@ export function attachGuides(board: Board, store: Store): void {
 
   function endDrag(event: PointerEvent, cancelled: boolean): void {
     if (!drag || event.pointerId !== drag.pointerId) return;
-    if (!cancelled && !drag.axis && drag.startCell) store.set(drag.startCell);
+    if (!cancelled && !drag.axis && drag.startCell) {
+      const state = store.get();
+      const { row, col } = drag.startCell;
+      store.set(state.mode === 'twins' ? tapTwins(state, row, col) : drag.startCell);
+    }
     drag = null;
   }
   el.addEventListener('pointerup', (event) => endDrag(event, false));
@@ -107,9 +115,24 @@ export function attachGuides(board: Board, store: Store): void {
   el.addEventListener('contextmenu', (event) => event.preventDefault());
 
   el.addEventListener('keydown', (event) => {
-    const { row, col, mode } = store.get();
+    const state = store.get();
+    const { row, col, mode } = state;
     if (mode === 'paint') return;
     const focused = (event.target as HTMLElement).dataset;
+    if (mode === 'twins') {
+      const at = { row: Number(focused.row), col: Number(focused.col) };
+      if (!at.row || !at.col) return;
+      const step: Record<string, [number, number]> = {
+        ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1],
+      };
+      if (event.key === 'Enter' || event.key === ' ') store.set(tapTwins(state, at.row, at.col));
+      else if (step[event.key]) {
+        const clamp = (n: number) => Math.min(TABLE_SIZE, Math.max(1, n));
+        board.focusCell(clamp(at.row + step[event.key][0]), clamp(at.col + step[event.key][1]));
+      } else return;
+      event.preventDefault();
+      return;
+    }
     let next: { row: number; col: number } | null = null;
 
     if (!row || !col) {

@@ -755,6 +755,104 @@ button:focus-visible {
   text-align: center;
 }
 
+/* --- Twins mode (a curiosity, GDD §4) --- */
+
+/* The twin, once shown: the question's frame, dashed (shape, not only color). */
+.cell[data-twin] {
+  z-index: 2;
+  font-weight: 800;
+  font-size: 1.1em;
+  outline: 0.14em dashed var(--accent);
+  outline-offset: -0.22em;
+}
+
+/* Cells tapped while searching: a dotted ring, quieter than the frames. */
+.cell[data-tried] {
+  outline: 0.08em dotted var(--muted);
+  outline-offset: -0.25em;
+}
+
+/* The diagonal, once shown: a line through the cells from corner to corner,
+   so together they draw the mirror's axis across the table. */
+.cell[data-diagonal] {
+  /* "to top right": the gradient runs across, so its band lies along the
+     cell's diagonal from top left to bottom right. */
+  background-image: linear-gradient(
+    to top right,
+    transparent calc(50% - 0.07em),
+    var(--accent-b) calc(50% - 0.07em),
+    var(--accent-b) calc(50% + 0.07em),
+    transparent calc(50% + 0.07em)
+  );
+}
+
+.twins {
+  width: min(100%, 30rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 1rem;
+  background: var(--header-bg);
+  text-align: center;
+}
+
+.twins-question {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+/* Once shown: the answer first, where "Show" was; the next question below. */
+.twins[data-shown] .twins-question {
+  order: 3;
+  font-size: 1rem;
+}
+
+.twins-answer {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.twins-text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.twins-actions {
+  order: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.2rem;
+}
+
+/* Like Cover: the step the child is on, filled; the next question, outlined. */
+.twins-show,
+.twins-next {
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.twins-show {
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.twins-next {
+  border: 0.1rem solid var(--accent);
+  background: var(--bg);
+  color: var(--accent);
+}
+
 /* --- Menu and settings: dialogs near the top, where the menu button is --- */
 
 .sheet {
@@ -1240,6 +1338,7 @@ button:focus-visible {
 .sum,
 .cover,
 .swap,
+.twins,
 .paint {
   width: 100%;
   border-radius: 1rem 1rem 0 0;
@@ -1256,6 +1355,7 @@ button:focus-visible {
   .sum,
   .cover,
   .swap,
+  .twins,
   .paint {
     border-top-right-radius: 0;
     border-top-left-radius: 1rem;

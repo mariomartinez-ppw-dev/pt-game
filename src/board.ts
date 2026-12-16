@@ -181,6 +181,8 @@ export function createBoard(el: HTMLElement): Board {
       lastStrings = t;
     }
     el.dataset.mode = state.mode;
+    // Paint and Twins put the guides away: a touch paints, or looks for a twin.
+    const guides = paint === null && state.mode !== 'twins';
     for (const row of factors()) {
       for (const col of factors()) {
         const view = cellView(state, row, col);
@@ -190,6 +192,8 @@ export function createBoard(el: HTMLElement): Board {
         if (color) cell.dataset.paint = String(color);
         else delete cell.dataset.paint;
         let label = view.hidden ? t.cellHidden(row, col) : t.cellLabel(row, col, view.text);
+        if (view.twin) label = t.twinCell(label);
+        if (view.tried) label = t.triedCell(label);
         if (color) label = t.paintedCell(label, t.colorName(color));
         if (cell.getAttribute('aria-label') !== label) cell.setAttribute('aria-label', label);
         cell.toggleAttribute('data-selected', view.selected && !state.rolling);
@@ -201,20 +205,23 @@ export function createBoard(el: HTMLElement): Board {
         cell.toggleAttribute('data-square', view.square);
         if (view.swapPath) cell.dataset.path = view.swapPath;
         else delete cell.dataset.path;
+        cell.toggleAttribute('data-twin', view.twin);
+        cell.toggleAttribute('data-tried', view.tried);
+        cell.toggleAttribute('data-diagonal', view.diagonal);
         cell.setAttribute('aria-selected', String(view.selected));
       }
-      rowHeaders[row].toggleAttribute('data-active', !paint && state.row === row && !state.rolling);
+      rowHeaders[row].toggleAttribute('data-active', guides && state.row === row && !state.rolling);
     }
     for (const col of factors()) {
-      colHeaders[col].toggleAttribute('data-active', !paint && state.col === col && !state.rolling);
+      colHeaders[col].toggleAttribute('data-active', guides && state.col === col && !state.rolling);
     }
     el.toggleAttribute('data-rolling', state.rolling);
 
-    // Paint puts the guides away: a touch paints there.
-    rowBand.hidden = state.row === 0 || paint !== null;
-    colBand.hidden = state.col === 0 || paint !== null;
-    rowHandle.hidden = paint !== null;
-    colHandle.hidden = paint !== null;
+    // No guides in Paint (a touch paints) nor in Twins (a touch looks for a twin).
+    rowBand.hidden = state.row === 0 || !guides;
+    colBand.hidden = state.col === 0 || !guides;
+    rowHandle.hidden = !guides;
+    colHandle.hidden = !guides;
     mirrorAxis.hidden = !paint?.mirror;
     rowBand.style.gridRow = String(state.row + LINE_OFFSET);
     colBand.style.gridColumn = String(state.col + LINE_OFFSET);
@@ -234,8 +241,8 @@ export function createBoard(el: HTMLElement): Board {
     last = { row: state.row, col: state.col, rolling: state.rolling };
 
     // Roving tabindex: Tab enters the grid at the current crossing. In
-    // 'paint' mode it stays where the keyboard left it (headers included).
-    if (!paint) setFocusable(cells[state.row || 1][state.col || 1]);
+    // 'paint' and 'twins' it stays where the keyboard left it.
+    if (guides) setFocusable(cells[state.row || 1][state.col || 1]);
   }
 
   function dataArea(): DataArea {

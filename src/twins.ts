@@ -1,0 +1,92 @@
+import type { Strings } from './i18n';
+import { fadeIn } from './motion';
+import { onPress } from './press';
+import { showTwin, twinQuestion, twinsView, type State, type Store } from './state';
+
+export interface TwinsPanel {
+  render(state: State, t: Strings): void;
+  /** Puts the focus on "Show", for when the mode has just been chosen. */
+  focus(): void;
+}
+
+/**
+ * The 'twins' curiosity panel (GDD §4, curiosity model): "the table is a
+ * mirror", discovered rather than shown.
+ *
+ * 1. Question: "3 × 7 = 21. Is there another 21 in the table?", with the
+ *    question's cell framed on the board.
+ * 2. Search: each tapped cell is marked; nothing says "wrong".
+ * 3. Check: "Show" marks the twin (7 × 3) and the diagonal.
+ * 4. Generalize: "Does it happen with other numbers?": any tapped cell
+ *    shows its twin at once, as many times as the child wants.
+ * "Another question" starts again. No score, no rounds, no "Close".
+ */
+export function createTwinsPanel(panel: HTMLElement, store: Store): TwinsPanel {
+  const question = document.createElement('p');
+  question.className = 'twins-question';
+  const answer = document.createElement('p');
+  answer.className = 'twins-answer';
+  const text = document.createElement('p');
+  text.className = 'twins-text';
+  const showButton = document.createElement('button');
+  showButton.type = 'button';
+  showButton.className = 'twins-show';
+  const nextButton = document.createElement('button');
+  nextButton.type = 'button';
+  nextButton.className = 'twins-next';
+  const actions = document.createElement('div');
+  actions.className = 'twins-actions';
+  actions.append(showButton, nextButton);
+  const live = document.createElement('p');
+  live.className = 'visually-hidden';
+  live.setAttribute('aria-live', 'polite');
+  panel.append(question, answer, text, actions, live);
+
+  onPress(showButton, () => {
+    store.set(showTwin());
+    fadeIn(answer);
+    nextButton.focus();
+  });
+  onPress(nextButton, () => {
+    store.set(twinQuestion(store.get()));
+    showButton.focus();
+  });
+
+  let lastKey = '';
+
+  return {
+    render(state, t) {
+      panel.hidden = state.mode !== 'twins';
+      const view = twinsView(state);
+      if (panel.hidden || !view) {
+        lastKey = '';
+        return;
+      }
+      const key = JSON.stringify([view, t.twinsShow]);
+      if (key === lastKey) return;
+      const moved = lastKey !== '' && view.shown;
+      lastKey = key;
+
+      showButton.textContent = t.twinsShow;
+      nextButton.textContent = t.twinsNext;
+      showButton.hidden = view.shown;
+      panel.toggleAttribute('data-shown', view.shown);
+      answer.hidden = !view.shown;
+      if (!view.shown) {
+        question.textContent = t.twinsQuestion(view.row, view.col, view.text);
+        text.textContent = t.twinsSearch;
+        live.textContent = question.textContent;
+        return;
+      }
+      // Once shown, the question is the general one; the answer is about the tapped cell.
+      question.textContent = t.twinsMore;
+      answer.textContent = view.onDiagonal
+        ? t.operation(view.row, view.col, view.text)
+        : `${t.operation(view.row, view.col, view.text)} · ${t.operation(view.col, view.row, view.twinText)}`;
+      text.textContent = view.onDiagonal ? t.twinsOnDiagonal : t.twinsAcross;
+      if (moved) fadeIn(answer);
+      live.textContent = `${answer.textContent}. ${text.textContent}`;
+    },
+    focus: () => showButton.focus(),
+  };
+}

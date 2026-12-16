@@ -12,7 +12,12 @@ import {
   reveal,
   setMode,
   setSumShape,
+  showTwin,
+  startTwins,
   summarize,
+  tapTwins,
+  twinQuestion,
+  twinsView,
   sumView,
   swapView,
   type State,
@@ -24,7 +29,7 @@ const at = (
   col: number,
   sum: number | null = null,
   mode: State['mode'] = sum === null ? 'table' : 'sum',
-): State => ({ mode, row, col, sum, sumShape: 'numbers', revealed: false, rolling: false });
+): State => ({ mode, row, col, sum, sumShape: 'numbers', revealed: false, rolling: false, twinShown: false, tried: [] });
 
 describe('store', () => {
   it('starts in the plain table: guides parked, sum closed', () => {
@@ -536,3 +541,89 @@ it('never invents a factor: with one guide or none there is nothing to show', ()
     expect(swapView(store.get())).toMatchObject({ a: { terms: [3, 3, 3, 3, 3, 3], total: '18' }, b: { terms: [6, 6, 6], total: '18' } });
   });
 });
+
+describe('twins mode', () => {
+  function twinsOn(row: number, col: number) {
+    const store = createStore();
+    store.set({ row, col });
+    store.set(setMode('twins'));
+    store.set(startTwins(store.get(), () => 0));
+    return store;
+  }
+  const marked = (state: State, key: 'selected' | 'twin' | 'tried' | 'diagonal') => {
+    const found: string[] = [];
+    for (let r = 1; r <= 10; r++) for (let c = 1; c <= 10; c++) if (cellView(state, r, c)[key]) found.push(`${r}×${c}`);
+    return found;
+  };
+
+  it('keeps an operation with a single twin as the question, guides put away', () => {
+    const state = twinsOn(3, 7).get();
+    expect(twinsView(state)).toMatchObject({ row: 3, col: 7, text: '21', twinText: '21', shown: false });
+    expect(marked(state, 'selected')).toEqual(['3×7']);
+    expect(marked(state, 'twin')).toEqual([]);
+    expect(marked(state, 'diagonal')).toEqual([]);
+    for (let r = 1; r <= 10; r++) expect(cellView(state, r, 7).inCol).toBe(false);
+  });
+
+  it('asks another question when the operation has no single twin', () => {
+    for (const [row, col] of [[0, 0], [3, 8], [5, 5]]) {
+      const view = twinsView(twinsOn(row, col).get())!;
+      expect(view.row).not.toBe(view.col);
+      expect(`${view.row}×${view.col}`).not.toBe(`${row}×${col}`);
+    }
+  });
+
+  it('marks each searched cell, never the question, and says nothing is wrong', () => {
+    const store = twinsOn(3, 7);
+    store.set(tapTwins(store.get(), 2, 2));
+    store.set(tapTwins(store.get(), 3, 7));
+    store.set(tapTwins(store.get(), 2, 2));
+    store.set(tapTwins(store.get(), 7, 3));
+    expect(marked(store.get(), 'tried')).toEqual(['2×2', '7×3']);
+    expect(twinsView(store.get())!.shown).toBe(false);
+  });
+
+  it('"Show" marks the twin and the diagonal, and clears the search', () => {
+    const store = twinsOn(3, 7);
+    store.set(tapTwins(store.get(), 2, 2));
+    store.set(showTwin());
+    const state = store.get();
+    expect(marked(state, 'twin')).toEqual(['7×3']);
+    expect(marked(state, 'diagonal')).toEqual(factors10().map((n) => `${n}×${n}`));
+    expect(marked(state, 'tried')).toEqual([]);
+  });
+
+  it('once shown, any tapped cell shows its twin at once', () => {
+    const store = twinsOn(3, 7);
+    store.set(showTwin());
+    store.set(tapTwins(store.get(), 4, 6));
+    expect(twinsView(store.get())).toMatchObject({ row: 4, col: 6, text: '24', shown: true });
+    expect(marked(store.get(), 'twin')).toEqual(['6×4']);
+    store.set(tapTwins(store.get(), 5, 5));
+    expect(twinsView(store.get())).toMatchObject({ onDiagonal: true, shown: true });
+    expect(marked(store.get(), 'twin')).toEqual([]);
+  });
+
+  it('"Another question" starts again with a new product', () => {
+    const store = twinsOn(3, 7);
+    store.set(showTwin());
+    store.set(twinQuestion(store.get(), () => 0.5));
+    const view = twinsView(store.get())!;
+    expect(view.shown).toBe(false);
+    expect(view.text).not.toBe('21');
+  });
+
+  it('leaves nothing behind in other modes', () => {
+    const store = twinsOn(3, 7);
+    store.set(tapTwins(store.get(), 2, 2));
+    store.set(setMode('table'));
+    const state = store.get();
+    expect(state).toMatchObject({ row: 3, col: 7, twinShown: false, tried: [] });
+    expect(marked(state, 'tried')).toEqual([]);
+    expect(cellView(state, 3, 1).inRow).toBe(true);
+  });
+});
+
+function factors10(): number[] {
+  return Array.from({ length: 10 }, (_, i) => i + 1);
+}
