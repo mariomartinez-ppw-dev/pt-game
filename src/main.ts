@@ -16,6 +16,7 @@ import { createStore, startTwins } from './state';
 import { createSumCard } from './sum';
 import { createSwapPanel } from './swap';
 import { createTwinsPanel } from './twins';
+import { createFoldDialog } from './fold';
 import { createWorkshop } from './workshop';
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
@@ -63,7 +64,8 @@ const cover = createCoverPanel($('#cover'), store, () =>
   board.focusCell(store.get().row, store.get().col),
 );
 const swap = createSwapPanel($('#swap'));
-const twins = createTwinsPanel($('#twins'), store);
+const foldDialog = createFoldDialog($<HTMLDialogElement>('#fold'), $('#print-root'));
+const twins = createTwinsPanel($('#twins'), store, () => foldDialog.open(store.get().row, store.get().col));
 const gallery = createGallery($<HTMLDialogElement>('#gallery'), workshop);
 const printDialog = createPrintDialog($<HTMLDialogElement>('#print'), $('#print-root'), workshop, {
   get: () => prefs.printName ?? '',
@@ -112,6 +114,7 @@ function render(): void {
   paint.render(state, t);
   gallery.render(t);
   printDialog.render(t);
+  foldDialog.render(t);
   menu.render(state, t);
   settings.render(t, langChoice);
 }

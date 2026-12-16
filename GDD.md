@@ -1,6 +1,6 @@
 # Tabla pitagórica · Laboratorio de multiplicación
 
-Documento de diseño (GDD) · Borrador 0.10 · 16 de diciembre de 2026 · Nombre provisional  
+Documento de diseño (GDD) · Borrador 0.10.1 · 16 de diciembre de 2026 · Nombre provisional  
 PWA para teléfonos y tabletas · Español e inglés · Tema claro y oscuro · Uso individual o acompañado
 
 > **Cómo leer este documento.** Es un documento vivo. Las decisiones tienen tres estados: **acordada** (confirmada), **propuesta** (recomendada, a la espera de confirmación) y **pendiente** (abierta). Cada estado se indica en el lugar donde aplica y se resume en la sección 9. La evidencia de uso real (sección 1.1) tiene prioridad sobre las suposiciones del resto del documento.
@@ -269,6 +269,13 @@ Muestra que 4 × 6 y 6 × 4 dan lo mismo (conmutatividad). Recoge lo acordado en
 - **«Otra pregunta»** vuelve a empezar con otro producto, nunca el mismo. No hay puntos, rondas ni «Cerrar».
 - Teclado: las flechas mueven el foco por las casillas y Enter o Espacio equivalen a tocar. Lo marcado también se lee: «…, gemela» y «…, ya buscada».
 - Al salir, la casilla de la pregunta queda como operación para las demás modalidades.
+- **Imprimir para doblar** *(acordado, 0.10.1)*: después de «Mostrar», a continuación de «Otra pregunta», un botón redondo con el icono de imprimir (nombre accesible «Imprimir para doblar»). Abre un diálogo con la vista previa y «Imprimir», sin nada que elegir. La hoja carta, siempre en claro, lleva:
+  - una tabla grande, sin colores, con las casillas cuadradas y los productos;
+  - la casilla de la pregunta con un círculo grueso y oscuro (la gemela no se marca);
+  - la línea de doblez discontinua sobre la diagonal. Los márgenes de arriba y de la izquierda son iguales, así que la línea sale de la esquina del papel, pasa por la esquina de la tabla (también los encabezados son simétricos) y llega al borde derecho. Se dobla la hoja entera: **no hay que recortar**;
+  - una instrucción: «Doblar por la línea punteada y mirar contra una ventana. ¿Sobre qué número cae el 21 marcado?».
+
+  A contraluz, el círculo se ve a través del papel y cae sobre la gemela. Pinchar con un lápiz o calcar con crayón también sirven; los explica el adulto. Se descartó una hoja más chica: las casillas serían más pequeñas y habría que recortar igual.
 - *Más adelante:* «Pintarlo yo» y el espejo diagonal en Pintar (sección 4.5).
 - *Nombre:* «Gemelas», y no «Espejo», porque Pintar ya tiene un interruptor «Espejo» (izquierda-derecha). Se revisa si el niño lo llama de otra forma.
 
@@ -488,7 +495,8 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.8.2 | Respuestas del padre (observación 4) en el GDD; Intercambiar alineado con la Suma por la fila: los dos recorridos llegan al mismo cruce (sección 4.1) | Entregada |
 | 0.8.3 | Solo documento: patrones candidatos a curiosidades (sección 4.5), actividades de pintar (sección 6.1) y guía de observación (sección 6.2) | Entregada |
 | 0.9 | Prueba en familia con la guía de la sección 6.2 y ajustes según lo observado | Aprobada (sin observaciones nuevas registradas) |
-| 0.10 | **Gemelas**: primera curiosidad con el modelo (pregunta, buscar, «Mostrar», otra pregunta), sección 4.1.1 | En prueba |
+| 0.10 | **Gemelas**: primera curiosidad con el modelo (pregunta, buscar, «Mostrar», otra pregunta), sección 4.1.1 | Entregada |
+| 0.10.1 | Gemelas: «Imprimir para doblar», una hoja con la tabla grande, la pregunta marcada y la línea de doblez, para comprobar el espejo a contraluz (sección 4.1.1) | En prueba |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
 *Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
@@ -584,6 +592,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Lectura escolar: «7 × 6» es «7 grupos de 6»; así lo dicen las etiquetas de accesibilidad | 0.8.2, observación 4 |
 | Intercambiar por la fila: la fila (●) y la columna (◆) llegan al mismo cruce, con títulos «4 sumado 6 veces» y «6 sumado 4 veces»; sin reflejo | 0.8.2 (sección 4.1) |
 | Ganar espacio para la tabla solo si no aparece scroll | 0.8.2, observación 4 |
+| Gemelas: «Imprimir para doblar» después de «Mostrar», junto a «Otra pregunta»; hoja carta con una tabla grande, la pregunta marcada y la línea de doblez hasta el borde (sin recortar); comprobar a contraluz | 0.10.1 (sección 4.1.1) |
 | **Modelo de curiosidad:** pregunta → buscar → comprobar («Mostrar») → otra pregunta → pintarlo. Una pregunta a la vez, con una casilla de referencia; el patrón lo revela el niño; sin error ni puntaje | 0.8.3 (sección 4) |
 | En horizontal, la tabla va a la izquierda y el resultado y la tarjeta a la derecha | 0.3 |
 | Actualizaciones: se descargan en segundo plano y se aplican solo cuando la app pasa a segundo plano | 0.2 |
@@ -632,6 +641,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.10.1, imprimir para doblar:** en Gemelas, después de «Mostrar», un botón imprime una hoja con la tabla grande, la casilla de la pregunta marcada con un círculo y la línea de doblez sobre la diagonal, desde la esquina del papel. Se dobla la hoja entera y se mira a contraluz.
 - **0.10, Gemelas:** primera curiosidad con el modelo. Pregunta con un producto que aparece dos veces, búsqueda con anillos punteados, «Mostrar» con la gemela y la diagonal, y después cualquier casilla muestra su gemela al instante; «Otra pregunta». Las guías se guardan en esta modalidad.
 - **0.8.3, modelo de curiosidad:** una curiosidad no muestra el patrón ya marcado, sino que lo hace descubrir con guía: pregunta, buscar, comprobar, otra pregunta y pintarlo (sección 4). Se propone revisar Intercambiar con este modelo después de la prueba en familia.
 - **Borrador 0.8.3, patrones y guía de observación:** nueve patrones candidatos a curiosidades, con lo que se descubre y si se puede hacer con el pincel (sección 4.5). Se explica «la tabla es un espejo» y se reconsidera el espejo descartado en el borrador 0.5. Se agregan actividades de pintar guiadas (sección 6.1), la idea «De la curiosidad al pincel» (sección 6) y la guía de observación para la 0.9 (sección 6.2). Queda abierto si Intercambiar pasa a Entender.

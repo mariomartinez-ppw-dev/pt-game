@@ -1,4 +1,5 @@
 import type { Strings } from './i18n';
+import { icons } from './icons';
 import { fadeIn } from './motion';
 import { onPress } from './press';
 import { showTwin, twinQuestion, twinsView, type State, type Store } from './state';
@@ -20,8 +21,10 @@ export interface TwinsPanel {
  * 4. Generalize: "Does it happen with other numbers?": any tapped cell
  *    shows its twin at once, as many times as the child wants.
  * "Another question" starts again. No score, no rounds, no "Close".
+ * Once shown, "Print to fold" (an icon, after "Another question") prepares a
+ * sheet to check the mirror on paper, against a window (src/fold.ts).
  */
-export function createTwinsPanel(panel: HTMLElement, store: Store): TwinsPanel {
+export function createTwinsPanel(panel: HTMLElement, store: Store, onFold: () => void): TwinsPanel {
   const question = document.createElement('p');
   question.className = 'twins-question';
   const answer = document.createElement('p');
@@ -34,9 +37,15 @@ export function createTwinsPanel(panel: HTMLElement, store: Store): TwinsPanel {
   const nextButton = document.createElement('button');
   nextButton.type = 'button';
   nextButton.className = 'twins-next';
+  const foldButton = document.createElement('button');
+  foldButton.type = 'button';
+  foldButton.className = 'twins-fold';
+  foldButton.innerHTML = icons.print;
+  foldButton.setAttribute('aria-haspopup', 'dialog');
+  foldButton.addEventListener('click', onFold);
   const actions = document.createElement('div');
   actions.className = 'twins-actions';
-  actions.append(showButton, nextButton);
+  actions.append(showButton, nextButton, foldButton);
   const live = document.createElement('p');
   live.className = 'visually-hidden';
   live.setAttribute('aria-live', 'polite');
@@ -62,6 +71,8 @@ export function createTwinsPanel(panel: HTMLElement, store: Store): TwinsPanel {
         lastKey = '';
         return;
       }
+      foldButton.setAttribute('aria-label', t.foldPrint);
+      foldButton.title = t.foldPrint;
       const key = JSON.stringify([view, t.twinsShow]);
       if (key === lastKey) return;
       const moved = lastKey !== '' && view.shown;
@@ -70,6 +81,7 @@ export function createTwinsPanel(panel: HTMLElement, store: Store): TwinsPanel {
       showButton.textContent = t.twinsShow;
       nextButton.textContent = t.twinsNext;
       showButton.hidden = view.shown;
+      foldButton.hidden = !view.shown;
       panel.toggleAttribute('data-shown', view.shown);
       answer.hidden = !view.shown;
       if (!view.shown) {

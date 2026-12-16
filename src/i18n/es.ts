@@ -52,6 +52,12 @@ export const es = {
   twinsMore: '¿Pasa con otros números? Tocar una casilla',
   twinCell: (label: string) => `${label}, gemela`,
   triedCell: (label: string) => `${label}, ya buscada`,
+  foldPrint: 'Imprimir para doblar',
+  foldTitle: 'Imprimir para doblar',
+  foldText: (result: string) =>
+    `Doblar por la línea punteada y mirar contra una ventana. ¿Sobre qué número cae el ${result} marcado?`,
+  foldTip: 'A contraluz se ve mejor con papel delgado y una ventana con luz.',
+  foldPreview: (row: number, col: number) => `Vista previa de la hoja para doblar, con ${row} × ${col} marcado`,
   modePaint: 'Pintar',
   modePaintHint: 'Decorar la tabla con colores',
   sectionUnderstand: 'Entender el resultado',

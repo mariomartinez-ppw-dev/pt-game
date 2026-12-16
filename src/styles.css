@@ -853,6 +853,25 @@ button:focus-visible {
   color: var(--accent);
 }
 
+/* "Print to fold": round and outlined, with the print icon, like Paint's. */
+.twins-fold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0.1rem solid var(--accent);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--accent);
+}
+
+.twins-fold .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
 /* --- Menu and settings: dialogs near the top, where the menu button is --- */
 
 .sheet {
@@ -1559,6 +1578,63 @@ button:focus-visible {
 .print-cell[data-paint] {
   background: var(--paint);
   color: var(--paint-fg);
+}
+
+/* The sheet to fold (Twins): one large table with equal top and left
+   margins, so the fold line from the page's corner crosses the table's
+   corner. Below the table, the one-line instruction. */
+.fold-page {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 7cqw;
+  color-scheme: light;
+  color: var(--fg);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.fold-table {
+  font-size: 3.2cqw;
+}
+
+/* The question's cell: a thick dark circle, visible through the paper. */
+.print-cell[data-question] {
+  position: relative;
+  font-weight: 800;
+}
+
+.print-cell[data-question]::after {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border: 0.7cqw solid var(--fg);
+  border-radius: 50%;
+}
+
+/* The fold: the diagonal of a square as wide as the page, from its corner. */
+.fold-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100cqw;
+  height: 100cqw;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.fold-line line {
+  stroke: var(--fg);
+  stroke-width: 0.3;
+  stroke-dasharray: 1.6 1.2;
+}
+
+.fold-text {
+  margin: 8cqw 0 0;
+  font-size: 3cqw;
+  line-height: 1.35;
+  text-align: center;
 }
 
 /* On screen the page to print does not exist. */
