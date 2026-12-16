@@ -5,6 +5,9 @@ const groupsOf = (groups: number, size: number) =>
 const addedTimes = (term: number, times: number) =>
   `${term} sumado ${times} ${times === 1 ? 'vez' : 'veces'}`;
 
+/** The palette's colors (GDD §5.1), in order: color 1 is red. */
+const COLORS = ['rojo', 'naranja', 'amarillo', 'verde', 'azul', 'morado', 'rosa', 'café'];
+
 const columnsOf = (columns: number, size: number) =>
   `${columns} ${columns === 1 ? 'columna' : 'columnas'} de ${size} ${size === 1 ? 'cuadrado' : 'cuadrados'}`;
 
@@ -39,9 +42,6 @@ export const es = {
   swapSameCell: 'Al cambiar el orden, es la misma casilla',
   modePaint: 'Pintar',
   modePaintHint: 'Decorar la tabla con colores',
-  modePrint: 'Imprimir',
-  modePrintHint: 'Llevarse la tabla en papel',
-  comingSoon: 'Próximamente',
   sectionUnderstand: 'Entender el resultado',
   sectionCuriosities: 'Curiosidades',
   sectionWorkshop: 'Taller',
@@ -61,6 +61,28 @@ export const es = {
   squaresLabel: (columns: number, size: number, total: string) => `${columnsOf(columns, size)}: ${total}`,
   addColumn: (size: number) => `Agregar otra columna de ${size}`,
   removeColumn: (size: number) => `Quitar una columna de ${size}`,
+  colors: 'Colores',
+  colorName: (color: number) => COLORS[color - 1] ?? COLORS[0],
+  eraser: 'Goma',
+  painting: (color: string) => `Pintando de ${color}`,
+  erasing: 'Borrando',
+  paintedCell: (label: string, color: string) => `${label}, ${color}`,
+  paintAll: 'Pintar toda la tabla',
+  eraseAll: 'Borrar toda la tabla',
+  paintRow: (row: number) => `Pintar la fila del ${row}`,
+  eraseRow: (row: number) => `Borrar la fila del ${row}`,
+  paintCol: (col: number) => `Pintar la columna del ${col}`,
+  eraseCol: (col: number) => `Borrar la columna del ${col}`,
+  undo: 'Deshacer',
+  myTables: 'Mis tablas',
+  newTable: 'Nueva tabla',
+  tableNumber: (n: number, total: number) => `Tabla ${n} de ${total}`,
+  duplicateTable: (n: number) => `Duplicar la tabla ${n}`,
+  deleteTable: (n: number) => `Eliminar la tabla ${n}`,
+  deleteQuestion: '¿Eliminar esta tabla?',
+  deleteWarning: 'No se podrá recuperar.',
+  cancel: 'Cancelar',
+  delete: 'Eliminar',
 };
 
 export type Strings = typeof es;

@@ -12,9 +12,13 @@ export function resultText(state: State, t: Strings): string {
   }
 }
 
-export function renderResult(el: HTMLElement, state: State, t: Strings): void {
-  const text = resultText(state, t);
-  el.dataset.state = summarize(state).kind;
+/**
+ * `status` replaces the operation in modes without guides: in 'paint' it
+ * says what the finger will do ("Painting in green").
+ */
+export function renderResult(el: HTMLElement, state: State, t: Strings, status?: string): void {
+  const text = status ?? resultText(state, t);
+  el.dataset.state = status === undefined ? summarize(state).kind : 'status';
   // While the guides jump to a random question, only the final one is announced.
   el.setAttribute('aria-busy', String(state.rolling));
   // Only touch the live region when the message really changes.

@@ -6,7 +6,7 @@ import type { Store } from './state';
 const DRAG_THRESHOLD = 8;
 
 type Axis = 'row' | 'col';
-type Zone = { kind: 'margin' } | { kind: 'header' } | { kind: 'data'; index: number };
+export type Zone = { kind: 'margin' } | { kind: 'header' } | { kind: 'data'; index: number };
 
 interface Drag {
   pointerId: number;
@@ -19,7 +19,7 @@ interface Drag {
 }
 
 /** Classifies a coordinate along one axis: margin, header or a data index. */
-function zoneAt(position: number, start: number, size: number): Zone {
+export function zoneAt(position: number, start: number, size: number): Zone {
   const index = Math.floor((position - start) / size) + 1;
   if (index >= 1) return { kind: 'data', index: Math.min(TABLE_SIZE, index) };
   if (index === 0) return { kind: 'header' };
@@ -42,6 +42,9 @@ function indexAt(position: number, start: number, size: number): number {
  *   the ruler. A parked orthogonal guide is placed on the starting cell.
  * - Keyboard: arrows move the crossing, Home/End jump within the row,
  *   Enter/Space select the focused cell.
+ *
+ * In 'paint' mode the guides are put away and the brush (src/brush.ts) takes
+ * the board instead.
  */
 export function attachGuides(board: Board, store: Store): void {
   const el = board.element;
@@ -55,6 +58,7 @@ export function attachGuides(board: Board, store: Store): void {
 
   el.addEventListener('pointerdown', (event) => {
     if (drag || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    if (store.get().mode === 'paint') return;
     const area = board.dataArea();
     const zx = zoneAt(event.clientX, area.left, area.cellWidth);
     const zy = zoneAt(event.clientY, area.top, area.cellHeight);
@@ -103,7 +107,8 @@ export function attachGuides(board: Board, store: Store): void {
   el.addEventListener('contextmenu', (event) => event.preventDefault());
 
   el.addEventListener('keydown', (event) => {
-    const { row, col } = store.get();
+    const { row, col, mode } = store.get();
+    if (mode === 'paint') return;
     const focused = (event.target as HTMLElement).dataset;
     let next: { row: number; col: number } | null = null;
 

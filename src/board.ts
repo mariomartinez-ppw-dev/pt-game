@@ -2,6 +2,8 @@ import type { Strings } from './i18n';
 import { TABLE_SIZE, factors } from './math';
 import { cellView, type State } from './state';
 import { fadeIn, glideFrom } from './motion';
+import { icons } from './icons';
+import { cellIndex, ERASER, type Cells, type Tool } from './workshop';
 
 /**
  * CSS grid layout of the board (1-based grid lines):
@@ -19,13 +21,28 @@ export interface DataArea {
   cellHeight: number;
 }
 
+/** What 'paint' mode shows on the board: the open drawing and the tool. */
+export interface Paint {
+  cells: Cells;
+  tool: Tool;
+}
+
 export interface Board {
   element: HTMLElement;
-  /** Texts come with every update so the language can change at any time. */
-  update(state: State, t: Strings): void;
+  /**
+   * Texts come with every update so the language can change at any time.
+   * `paint` is given only in 'paint' mode.
+   */
+  update(state: State, t: Strings, paint: Paint | null): void;
   /** Screen geometry of the data cells, measured on demand. */
   dataArea(): DataArea;
+  /**
+   * Moves the focus (and the grid's single tab stop) to a cell. In 'paint'
+   * mode headers can be focused too: row or col 0 is a header, both 0 the corner.
+   */
   focusCell(row: number, col: number): void;
+  /** Where an element of the board sits (row or col 0 for headers), or null. */
+  spotOf(el: Element): { row: number; col: number } | null;
 }
 
 function place(el: HTMLElement, row: number | string, col: number | string): void {
@@ -62,6 +79,7 @@ export function createBoard(el: HTMLElement): Board {
   const corner = make('div', 'corner', headerRow);
   corner.setAttribute('role', 'columnheader');
   corner.textContent = '×';
+  corner.tabIndex = -1;
   place(corner, LINE_OFFSET, LINE_OFFSET);
 
   const colHeaders: HTMLElement[] = [];
@@ -69,6 +87,7 @@ export function createBoard(el: HTMLElement): Board {
     const header = make('div', 'header header-col', headerRow);
     header.setAttribute('role', 'columnheader');
     header.textContent = String(col);
+    header.tabIndex = -1;
     place(header, LINE_OFFSET, col + LINE_OFFSET);
     colHeaders[col] = header;
   }
@@ -81,6 +100,7 @@ export function createBoard(el: HTMLElement): Board {
     const header = make('div', 'header header-row', rowEl);
     header.setAttribute('role', 'rowheader');
     header.textContent = String(row);
+    header.tabIndex = -1;
     place(header, row + LINE_OFFSET, LINE_OFFSET);
     rowHeaders[row] = header;
 
@@ -99,26 +119,71 @@ export function createBoard(el: HTMLElement): Board {
   let focusable = cells[1][1];
   focusable.tabIndex = 0;
 
+  /** A data cell, a header (row or col 0) or the corner (both 0). */
+  function target(row: number, col: number): HTMLElement | undefined {
+    if (row === 0 && col === 0) return corner;
+    if (row === 0) return colHeaders[col];
+    if (col === 0) return rowHeaders[row];
+    return cells[row]?.[col];
+  }
+
+  function setFocusable(next: HTMLElement): void {
+    if (next === focusable) return;
+    focusable.tabIndex = -1;
+    next.tabIndex = 0;
+    focusable = next;
+  }
+
   let lastStrings: Strings | null = null;
   let last = { row: 0, col: 0, rolling: false };
+  let lastPaintKey = '';
 
-  function update(state: State, t: Strings): void {
+  /** Corner and headers: in 'paint' mode they paint (or erase) the whole table, a row, a column. */
+  function updateHeaders(t: Strings, paint: Paint | null): void {
+    const erasing = paint?.tool === ERASER;
+    const key = paint ? `${erasing}` : '';
+    if (key === lastPaintKey && t === lastStrings) return;
+    lastPaintKey = key;
+    if (paint) {
+      corner.innerHTML = icons.bucket;
+      corner.setAttribute('aria-label', erasing ? t.eraseAll : t.paintAll);
+    } else {
+      corner.textContent = '×';
+      corner.setAttribute('aria-label', t.cornerLabel);
+    }
+    for (const n of factors()) {
+      if (paint) {
+        rowHeaders[n].setAttribute('aria-label', erasing ? t.eraseRow(n) : t.paintRow(n));
+        colHeaders[n].setAttribute('aria-label', erasing ? t.eraseCol(n) : t.paintCol(n));
+      } else {
+        rowHeaders[n].removeAttribute('aria-label');
+        colHeaders[n].removeAttribute('aria-label');
+      }
+    }
+  }
+
+  function update(state: State, t: Strings, paint: Paint | null): void {
     // During a random roll (and on its last jump) the guides glide instead of
     // jumping, and the crossing's frame and "?" wait until they come to rest.
     const gliding = state.rolling || last.rolling;
     const stopped = last.rolling && !state.rolling;
     const area = gliding ? dataArea() : null;
+    updateHeaders(t, paint);
     if (t !== lastStrings) {
       el.setAttribute('aria-label', t.boardLabel);
-      corner.setAttribute('aria-label', t.cornerLabel);
       lastStrings = t;
     }
+    el.dataset.mode = state.mode;
     for (const row of factors()) {
       for (const col of factors()) {
         const view = cellView(state, row, col);
         const cell = cells[row][col];
         if (cell.textContent !== view.text) cell.textContent = view.text;
-        const label = view.hidden ? t.cellHidden(row, col) : t.cellLabel(row, col, view.text);
+        const color = paint?.cells[cellIndex(row, col)] ?? 0;
+        if (color) cell.dataset.paint = String(color);
+        else delete cell.dataset.paint;
+        let label = view.hidden ? t.cellHidden(row, col) : t.cellLabel(row, col, view.text);
+        if (color) label = t.paintedCell(label, t.colorName(color));
         if (cell.getAttribute('aria-label') !== label) cell.setAttribute('aria-label', label);
         cell.toggleAttribute('data-selected', view.selected && !state.rolling);
         if (stopped && view.selected) fadeIn(cell);
@@ -132,15 +197,18 @@ export function createBoard(el: HTMLElement): Board {
         cell.toggleAttribute('data-reflection', view.reflection);
         cell.setAttribute('aria-selected', String(view.selected));
       }
-      rowHeaders[row].toggleAttribute('data-active', state.row === row && !state.rolling);
+      rowHeaders[row].toggleAttribute('data-active', !paint && state.row === row && !state.rolling);
     }
     for (const col of factors()) {
-      colHeaders[col].toggleAttribute('data-active', state.col === col && !state.rolling);
+      colHeaders[col].toggleAttribute('data-active', !paint && state.col === col && !state.rolling);
     }
     el.toggleAttribute('data-rolling', state.rolling);
 
-    rowBand.hidden = state.row === 0;
-    colBand.hidden = state.col === 0;
+    // Paint puts the guides away: a touch paints there.
+    rowBand.hidden = state.row === 0 || paint !== null;
+    colBand.hidden = state.col === 0 || paint !== null;
+    rowHandle.hidden = paint !== null;
+    colHandle.hidden = paint !== null;
     rowBand.style.gridRow = String(state.row + LINE_OFFSET);
     colBand.style.gridColumn = String(state.col + LINE_OFFSET);
     place(rowHandle, state.row + LINE_OFFSET, 1);
@@ -158,13 +226,9 @@ export function createBoard(el: HTMLElement): Board {
     }
     last = { row: state.row, col: state.col, rolling: state.rolling };
 
-    // Roving tabindex: Tab enters the grid at the current crossing.
-    const next = cells[state.row || 1][state.col || 1];
-    if (next !== focusable) {
-      focusable.tabIndex = -1;
-      next.tabIndex = 0;
-      focusable = next;
-    }
+    // Roving tabindex: Tab enters the grid at the current crossing. In
+    // 'paint' mode it stays where the keyboard left it (headers included).
+    if (!paint) setFocusable(cells[state.row || 1][state.col || 1]);
   }
 
   function dataArea(): DataArea {
@@ -179,8 +243,21 @@ export function createBoard(el: HTMLElement): Board {
   }
 
   function focusCell(row: number, col: number): void {
-    cells[row]?.[col]?.focus();
+    const next = target(row, col);
+    if (!next) return;
+    setFocusable(next);
+    next.focus();
   }
 
-  return { element: el, update, dataArea, focusCell };
+  function spotOf(target: Element): { row: number; col: number } | null {
+    if (target === corner) return { row: 0, col: 0 };
+    const rowHeader = rowHeaders.indexOf(target as HTMLElement);
+    if (rowHeader > 0) return { row: rowHeader, col: 0 };
+    const colHeader = colHeaders.indexOf(target as HTMLElement);
+    if (colHeader > 0) return { row: 0, col: colHeader };
+    const { row, col } = (target as HTMLElement).dataset ?? {};
+    return row && col ? { row: Number(row), col: Number(col) } : null;
+  }
+
+  return { element: el, update, dataArea, focusCell, spotOf };
 }

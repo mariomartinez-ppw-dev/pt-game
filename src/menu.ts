@@ -7,31 +7,23 @@ export interface Menu {
   render(state: State, t: Strings): void;
 }
 
-/** Workshop entries shown ahead of time: visible, not yet available. */
-type Upcoming = 'paint' | 'print';
-type Entry = Mode | Upcoming;
-
 /**
- * The menu as data: three sections, in this order (GDD §1). Every section
- * is shown, even before its modes exist, so the whole plan can be seen.
+ * The menu as data: three sections, in this order (GDD §1). The workshop
+ * has a single mode, Paint: printing is a button of its panel (GDD §5).
  */
-const SECTIONS: readonly { title: (t: Strings) => string; entries: readonly Entry[] }[] = [
+const SECTIONS: readonly { title: (t: Strings) => string; entries: readonly Mode[] }[] = [
   { title: (t) => t.sectionUnderstand, entries: ['table', 'sum', 'cover'] },
   { title: (t) => t.sectionCuriosities, entries: ['swap'] },
-  { title: (t) => t.sectionWorkshop, entries: ['paint', 'print'] },
+  { title: (t) => t.sectionWorkshop, entries: ['paint'] },
 ];
 
-const UPCOMING: readonly Entry[] = ['paint', 'print'];
-const isMode = (entry: Entry): entry is Mode => !UPCOMING.includes(entry);
-
-function entryTexts(entry: Entry, t: Strings): { name: string; hint: string } {
+function entryTexts(entry: Mode, t: Strings): { name: string; hint: string } {
   return {
     table: { name: t.modeTable, hint: t.modeTableHint },
     sum: { name: t.modeSum, hint: t.modeSumHint },
     cover: { name: t.modeCover, hint: t.modeCoverHint },
     swap: { name: t.modeSwap, hint: t.modeSwapHint },
     paint: { name: t.modePaint, hint: t.modePaintHint },
-    print: { name: t.modePrint, hint: t.modePrintHint },
   }[entry];
 }
 
@@ -39,7 +31,6 @@ interface Option {
   button: HTMLButtonElement;
   name: HTMLElement;
   hint: HTMLElement;
-  soon: HTMLElement | null;
 }
 
 /**
@@ -63,7 +54,7 @@ export function createMenu(
   const { title, close } = createSheetHead(dialog, 'menu-title');
   title.classList.add('visually-hidden');
 
-  const options = new Map<Entry, Option>();
+  const options = new Map<Mode, Option>();
   const sectionTitles: HTMLElement[] = [];
   SECTIONS.forEach((section, index) => {
     const heading = document.createElement('h3');
@@ -80,26 +71,17 @@ export function createMenu(
       option.type = 'button';
       option.className = 'mode-option';
       option.innerHTML = `${icons[entry]}<span class="mode-text"><span class="mode-name"></span><span class="mode-hint"></span></span>`;
-      let soon: HTMLElement | null = null;
-      if (isMode(entry)) {
-        option.addEventListener('click', () => {
-          store.set(setMode(entry));
-          dialog.close();
-          onChoose(entry);
-        });
-      } else {
-        option.disabled = true;
-        soon = document.createElement('span');
-        soon.className = 'mode-soon';
-        option.append(soon);
-      }
+      option.addEventListener('click', () => {
+        store.set(setMode(entry));
+        dialog.close();
+        onChoose(entry);
+      });
       item.append(option);
       list.append(item);
       options.set(entry, {
         button: option,
         name: option.querySelector<HTMLElement>('.mode-name')!,
         hint: option.querySelector<HTMLElement>('.mode-hint')!,
-        soon,
       });
     }
     dialog.append(heading, list);
@@ -137,7 +119,6 @@ export function createMenu(
         const texts = entryTexts(entry, t);
         option.name.textContent = texts.name;
         option.hint.textContent = texts.hint;
-        if (option.soon) option.soon.textContent = t.comingSoon;
         if (entry === state.mode) option.button.setAttribute('aria-current', 'true');
         else option.button.removeAttribute('aria-current');
       }

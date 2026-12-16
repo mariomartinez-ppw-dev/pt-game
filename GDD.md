@@ -1,6 +1,6 @@
 # Tabla pitagórica · Laboratorio de multiplicación
 
-Documento de diseño (GDD) · Borrador 0.7 · 15 de diciembre de 2026 · Nombre provisional  
+Documento de diseño (GDD) · Borrador 0.8 · 15 de diciembre de 2026 · Nombre provisional  
 PWA para teléfonos y tabletas · Español e inglés · Tema claro y oscuro · Uso individual o acompañado
 
 > **Cómo leer este documento.** Es un documento vivo. Las decisiones tienen tres estados: **acordada** (confirmada), **propuesta** (recomendada, a la espera de confirmación) y **pendiente** (abierta). Cada estado se indica en el lugar donde aplica y se resume en la sección 9. La evidencia de uso real (sección 1.1) tiene prioridad sobre las suposiciones del resto del documento.
@@ -21,7 +21,7 @@ Las modalidades del menú se organizan en tres secciones, en este orden:
 |---|---|---|
 | **Entender el resultado** | Resolver la operación y ver de otra forma cómo se obtiene | Tabla, Suma (pestañas Números y Cuadrados), Tapar, División |
 | **Curiosidades** | Propiedades y regularidades de la tabla: interesantes, pero no responden «¿cómo se obtiene?» | Intercambiar (conmutatividad), Mismo resultado, Múltiplos, Comparar filas y columnas, Diagonal |
-| **Taller** | Decorar la tabla con colores y llevársela impresa | Pintar, Imprimir |
+| **Taller** | Decorar la tabla con colores y llevársela impresa | Pintar (con «Mis tablas» e «Imprimir» en su panel) |
 
 Criterio para clasificar una idea nueva: si ayuda a obtener o explicar **un** resultado concreto, va en Entender. Si muestra una propiedad de **muchos** resultados, va en Curiosidades. Si el niño la transforma a su gusto, va en Taller. Las ideas que no encajan se discuten antes de hacerlas.
 
@@ -90,7 +90,7 @@ No hay barra permanente de herramientas. El mismo tablero sirve para el niño y 
 10. **Convención para todo diálogo (menú, ajustes y los que vengan):** se cierra con un botón «×» en la cabecera, a la derecha del título (su nombre accesible es «Cerrar»), con Escape o tocando fuera.
 11. *(Acordado en 0.7.)* **Convención para toda píldora** (selector de opciones con una píldora bajo la elegida, como Números | Cuadrados y los que vengan): la píldora **se desliza** entre opciones (unos 200 ms) y **se puede arrastrar con el dedo**, como un interruptor. Al soltarla se queda en la opción más cercana; mientras se arrastra, la etiqueta sobre la que quedaría se resalta. Un arrastre corto cuenta como toque. Alternativas: tocar la opción y las flechas del teclado. Opciones de igual ancho; la elegida también va en negrita, para no depender del color. Con movimiento reducido, se mueve sin transición. Se implementa una sola vez (`src/segmented.ts`).
 
-*Acordado (borrador 0.5):* el menú se divide en las **tres secciones** de la sección 1 (Entender el resultado, Curiosidades, Taller), cada una con su título. Tabla va primero, dentro de Entender. *Acordado (0.6):* las tres secciones se muestran siempre, aunque alguna todavía no tenga modalidades disponibles. Las modalidades futuras ya planificadas aparecen desactivadas, con la etiqueta «Próximamente» (por ahora, Pintar e Imprimir en el Taller), para ver desde ya la estructura completa. Las secciones se muestran siempre desplegadas; si no caben en la pantalla, el menú se desplaza.
+*Acordado (borrador 0.5):* el menú se divide en las **tres secciones** de la sección 1 (Entender el resultado, Curiosidades, Taller), cada una con su título. Tabla va primero, dentro de Entender. *Acordado (0.6):* las tres secciones se muestran siempre, aunque alguna todavía no tenga modalidades disponibles. Las modalidades futuras ya planificadas aparecían desactivadas, con la etiqueta «Próximamente» (Pintar e Imprimir en el Taller), para ver desde ya la estructura completa. *Acordado en el borrador 0.8:* Imprimir deja de ser una entrada del menú y pasa al panel de Pintar (sección 5); con Pintar entregada, ya no queda ninguna entrada «Próximamente», y el aviso se retiró del código hasta que vuelva a hacer falta. Las secciones se muestran siempre desplegadas; si no caben en la pantalla, el menú se desplaza.
 
 Descartado en el borrador 0.5: la galería de siete modalidades del borrador 0.2 (Clásica, Reglas, Comparar, Patrones, Fichas, Áreas, Dedos). Clásica y Reglas son hoy la Tabla con guías; Áreas pasa a ser Grupos (hoy la pestaña Cuadrados de Suma, sección 3.4); Dedos es redundante con las guías; Patrones se reparte en Curiosidades; Fichas espera (sección 6). También se descarta el carrusel «Ver de otra forma» con «Anterior» y «Siguiente»: cada representación es una modalidad de Entender y se elige en el menú. *(Matiz acordado en 0.7: las pestañas Números y Cuadrados de Suma no reviven el carrusel. Son dos vistas del **mismo recorrido**, comparten el paso y se eligen directamente, sin «Anterior» ni «Siguiente»; sección 3.4.)*
 
@@ -98,7 +98,7 @@ Descartado en el borrador 0.5: la galería de siete modalidades del borrador 0.2
 
 - La operación seleccionada (las dos guías) se conserva siempre.
 - Lo propio de cada modalidad (la suma construida, el «Revelar», la comparación) vuelve a empezar al elegirla de nuevo.
-- En el Taller, el dibujo es independiente de la selección. *(Pendiente: si se conserva al salir y volver, ver sección 5.)*
+- En el Taller, el dibujo es independiente de la selección. *Acordado (borrador 0.8):* el dibujo se guarda en el dispositivo y al volver a Pintar se abre el último en el que trabajó (sección 5.2). Es la única excepción a «la exploración no se guarda».
 
 ### 2.4 Rutas y enlaces *(diseño acordado, aplazado)*
 
@@ -253,29 +253,85 @@ Se conservan algunas series y se atenúan las demás para ver relaciones entre t
 
 ## 5. Taller: pintar e imprimir
 
-> El niño hace suya la tabla: la decora a su gusto y se la lleva en papel.
+> El niño hace suya la tabla: la decora a su gusto y se la lleva en papel, como un recurso que puede usar (por ejemplo, plastificada).
 
 Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño. La tabla base, fuera del Taller, sigue siendo neutra.
 
-### 5.1 Pintar
+*Acordado (borrador 0.8):* el Taller tiene **una sola modalidad, Pintar**. «Imprimir» no es una modalidad sino una acción, y va como botón en el panel de Pintar, junto a «Mis tablas». Así no hay que pasar por el menú para imprimir lo que se acaba de pintar.
 
-- Una paleta corta de colores (alrededor de ocho) en un panel debajo de la tabla, más una goma y «Borrar todo».
-- Tocar una casilla la pinta con el color elegido. Tocar un encabezado pinta toda la fila o columna. Arrastrar pinta varias casillas seguidas.
-- En el Taller las guías se ocultan, porque tocar significa pintar.
-- Los números siguen legibles sobre cualquier color de la paleta, en los dos temas y en papel. El dibujo no depende de que se distingan los colores: es un juego, no una explicación.
+### 5.1 Pintar *(acordado, entrega 0.8)*
+
+**Pantalla.** En vertical, la tabla arriba y el panel debajo; en horizontal, la tabla a la izquierda y el panel a la derecha (colores en una cuadrícula de 3 × 3). En la franja de arriba se lee qué hará el dedo: «Pintando de verde» o «Borrando». Así no depende del color de la muestra, y el lector de pantalla lo anuncia. Las guías no aparecen, porque en Pintar tocar significa pintar.
+
+```
+┌─────────────────────────────────────┐
+│ Pintar                          ☰   │
+│        Pintando de verde            │
+│  🪣 │ 1  2  3  4  5  6  7  8  9  10 │  ← la esquina pinta todo
+│  1  │ 1  2  3  …                    │
+│  …  │      (la tabla)               │
+│  ● ● ● ● [✓] ● ● ●  goma            │  ← 8 colores + goma
+│  ↶ Deshacer      ▦ Mis tablas       │  (+ Imprimir desde la 0.8.1)
+└─────────────────────────────────────┘
+```
+
+**Paleta.** Ocho colores fijos que un niño nombra sin dudar: **rojo, naranja, amarillo, verde, azul, morado, rosa y café**, más una **goma** al final. Sin selector libre de color por ahora. Sin blanco (es lo mismo que «sin color», la goma) ni negro o gris oscuro (el número no se leería).
+
+- Tonos **claros**, para que los números se lean encima en pantalla y en papel. En tema oscuro se usa una versión más profunda del mismo color; en papel, siempre la clara.
+- La muestra elegida lleva un **borde grueso y una ✓**. *(En el menú la modalidad actual no lleva ✓; en una paleta sí es lo convencional y no depende del color.)* Cada muestra se nombra para el lector de pantalla («Verde», «Goma»).
+- Nueve muestras caben en una fila de un teléfono de 360 px (unos 34 px cada una). Si resultan apretadas, se pasan a dos filas.
+
+**Qué se puede hacer sobre la tabla:**
+
+| Acción | Cómo |
+|---|---|
+| Pintar una casilla | Tocarla |
+| Pintar varias | Arrastrar en cualquier dirección (sirve para dibujar un sprite) |
+| Pintar una fila o una columna | Tocar su encabezado |
+| Pintar toda la tabla (el fondo) | Tocar la esquina, con el icono del bote de pintura |
+| Borrar | Elegir la goma y usar cualquiera de las acciones anteriores |
+| Revertir un error | «Deshacer» |
+
+- Pintar sobre una casilla pintada reemplaza su color.
+- **«Deshacer»** revierte la última acción completa: un toque, un arrastre entero, una fila o la tabla entera. Varios toques deshacen varios pasos. Se ve apagado cuando no hay nada que deshacer. El historial no se guarda. Con teclado, también Ctrl+Z.
+- **Los encabezados no se pintan:** siempre quedan neutros. Son la referencia para leer la tabla y le dan unidad a cualquier diseño.
+- **Sin «Borrar todo»:** destruiría el dibujo de un toque. Para empezar de nuevo está «Nueva tabla», y el dibujo anterior queda en «Mis tablas».
+- Teclado: las flechas recorren casillas, encabezados y esquina; Enter o Espacio pinta.
+- El lienzo es la tabla: 10 × 10 casillas. Da para dibujos sencillos (un corazón, una cara, una casa).
 - Así pueden surgir patrones propios: pintar la tabla del 5, o todos los 12. Si el niño inventa y explica sus patrones, eso sustituye a muchas curiosidades.
+- *Más adelante, si se observa que hace falta:* un bote que rellene solo una zona del mismo color (para cambiar el fondo después de dibujar). Si llega, la esquina cambiaría de icono.
 
-### 5.2 Imprimir
+**Iconos.** Los convencionales para cada propósito, en el estilo de línea de la app: pincel (Pintar), bote de pintura (esquina), goma, flecha curva a la izquierda (Deshacer), cuadrícula de cuatro cuadrados (Mis tablas), impresora (Imprimir), más (Nueva tabla), dos hojas superpuestas (Duplicar) y bote de basura (Eliminar).
 
-- Un botón «Imprimir» en el panel abre el diálogo de impresión del sistema (`window.print()`). Funciona sin conexión y no necesita ninguna librería.
-- Una hoja de impresión propia (`@media print`): solo la tabla, grande y centrada, siempre con fondo claro, con los colores pintados y sin botones.
-- *(Propuesta: ofrecer también «Imprimir en blanco», la tabla con los encabezados y sin productos, para completarla a mano.)*
+### 5.2 Mis tablas *(acordado, entrega 0.8)*
 
-### 5.3 Decisiones abiertas del Taller
+*Acordado (borrador 0.8):* **las obras del Taller se guardan** en el dispositivo (`localStorage`, con versión). Es una excepción explícita a «la exploración no se guarda»: un dibujo es obra del niño, y perderlo al cerrar la app frustra. Nunca sale del dispositivo. Se guarda solo, sin botón «Guardar». La modalidad sigue sin guardarse: la app siempre abre en Tabla.
 
-- *(Pendiente)* ¿Se guarda el dibujo en el dispositivo? La regla actual es que la exploración no se guarda, pero un dibujo es una obra del niño, y perderla al cerrar puede frustrar. Propuesta: guardar **un** dibujo en `localStorage`, solo en el dispositivo, con «Borrar todo» para empezar otro.
-- *(Pendiente)* Colores: paleta fija o también un selector libre de color. Propuesta: empezar con la paleta fija.
-- *(Pendiente)* ¿Un título o el nombre del niño en la hoja impresa? Si se agrega, nunca sale del dispositivo.
+- **Al entrar a Pintar** se abre la tabla en la que trabajó más recientemente. La primera vez, la tabla sencilla (sin colores).
+- **«Mis tablas»** abre un diálogo, como el menú (con «×», Escape o tocando fuera).
+- El primer recuadro es siempre **«Nueva tabla»** (borde discontinuo y un +): empieza desde la tabla sencilla. *Más adelante, quizá plantillas; si llegan, decorativas (bordes, marcos), nunca patrones matemáticos, para no darle hecho el descubrimiento.*
+- Después, sus tablas **de la más reciente a la más antigua**, como **miniaturas** de 10 × 10 con solo los colores (sin números, encabezados, nombres ni fechas: la reconoce por cómo se ve). La abierta lleva un borde grueso, como la modalidad actual en el menú.
+- Dos columnas en el teléfono en vertical; más en horizontal o en tableta. Si hay muchas, el diálogo se desplaza.
+- **Tocar una miniatura** la abre y cierra el diálogo.
+- Debajo de cada miniatura, a la vista (no en un menú «⋮»): **Duplicar** crea una copia, la pone primera y la abre (para hacer una variante sin tocar el original); **Eliminar** pide confirmación, con la miniatura: «¿Eliminar esta tabla? No se podrá recuperar», «Cancelar» y «Eliminar».
+- Una tabla nueva **no entra en la galería hasta tener al menos una casilla pintada**, para no llenarla de tablas en blanco.
+- Al eliminar la tabla abierta se abre la siguiente más reciente; si era la única, queda una tabla sencilla nueva.
+- Sin límite: cada tabla pesa menos de 1 KB.
+- Riesgo conocido: un navegador puede borrar lo guardado si el sitio se usa sin instalar y pasa mucho tiempo sin abrirse. Instalada, el riesgo casi desaparece. No se resuelve por ahora.
+
+### 5.3 Imprimir *(acordado, entregas 0.8.1 y 0.8.2)*
+
+*Acordado (borrador 0.8):* imprimir es **fabricar un recurso**, no imprimir la pantalla. Se imprime una hoja que la app arma solo para eso; nada más de la página sale en el papel.
+
+- «Imprimir», en el panel de Pintar, abre un **diálogo de preparación**, no la impresión directa:
+  - **Título** sugerido en el idioma de la app: «Tabla pitagórica de ___». El niño o el adulto escribe el nombre si quiere; si queda vacío, sale «Tabla pitagórica». Se guarda **solo el nombre** (uno para todas las tablas, en el dispositivo), y aparece ya escrito la próxima vez; se puede cambiar. La frase sale de las traducciones, así que el título sigue al idioma.
+  - **Cuántas por hoja:** 1 (grande) o 4 copias del **mismo diseño** (para recortar), en la 0.8.2.
+  - **Vista previa** dentro del diálogo, porque la del sistema cambia mucho entre dispositivos.
+  - «Imprimir» abre el diálogo del sistema (`window.print()`); desde ahí también se puede guardar como PDF. Sin conexión y sin librerías.
+- La tabla se imprime **siempre con los productos y con su diseño**: tal como él la hizo, para usarla. *Descartado (borrador 0.8):* «Imprimir en blanco» (sin productos).
+- **Tamaño carta** por ahora. Con 4 por hoja, cada tabla mide unos 10.8 × 14 cm (casillas de unos 8–9 mm), con **líneas de corte** discontinuas y margen alrededor para recortar y plastificar.
+- La hoja siempre en claro, con los colores pintados forzados (`print-color-adjust: exact`); aun así, algunos diálogos tienen la casilla «Gráficos de fondo».
+- Se prueba desde el teléfono (la app instalada) y desde la computadora.
 
 ## 6. Ideas para después de la primera prueba
 
@@ -318,7 +374,9 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.7 | **Suma con pestañas Números y Cuadrados** (el rectángulo sobre la tabla, sección 3.4) | Entregada |
 | 0.7.1 | Tapar: al revelar, la operación con su resultado aparece donde estaba «Revelar»; pulsación larga en los botones (sección 3.3) | Entregada |
 | 0.7.2 | Tapar: «Otra al azar», con las asas deslizándose de forma irregular hasta una pregunta tapada (sección 3.3) | Entregada |
-| 0.8 | **Taller: Pintar e Imprimir** (sección 5) | Propuesta |
+| 0.8 | **Taller: Pintar y Mis tablas.** Paleta de 8 colores y goma, esquina que pinta todo, Deshacer, galería con miniaturas, duplicar y eliminar; los dibujos se guardan en el dispositivo (secciones 5.1 y 5.2) | En prueba |
+| 0.8.1 | Imprimir: diálogo de preparación con título «Tabla pitagórica de ___» y vista previa, 1 por hoja carta (sección 5.3) | Acordada |
+| 0.8.2 | Imprimir 4 copias del mismo diseño por hoja carta, con líneas de corte (sección 5.3) | Acordada |
 | 0.9 | Prueba en familia con las actividades de la sección 6.1 y ajustes según lo observado | Propuesta |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
@@ -368,7 +426,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 5. Probar en vertical y horizontal, con teclado y con un solo dedo, en español e inglés, con tema claro y oscuro.
 6. Cambiar entre las modalidades con 4 × 6. Comprobar que hay una sola modalidad activa y que la selección sigue en 4 × 6.
 7. Elegir una modalidad, consultar otro producto y reabrir la aplicación sin conexión. Confirmar que empieza en Tabla y que conserva el idioma elegido.
-8. Desde el Taller: vista previa de impresión en claro y en oscuro; la hoja muestra solo la tabla.
+8. En Pintar: cerrar y reabrir la app (también sin conexión) y confirmar que se abre el último dibujo; Deshacer, Duplicar y Eliminar. Desde la 0.8.1: vista previa de impresión en claro y en oscuro; la hoja muestra solo el título y la tabla; probar desde el teléfono y desde la computadora.
 
 **Criterio para ampliar el proyecto.** Si el niño encuentra el resultado pero no logra explicar cómo se obtiene, revisar primero Entender antes de agregar curiosidades. Si dos modalidades producen la misma experiencia, conservar la más sencilla.
 
@@ -420,6 +478,14 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Orientación principal: vertical | 14/12/2026 |
 | Guías siempre visibles: las asas descansan en el margen hasta que se usan | 14/12/2026 |
 | `vitest` como dependencia de desarrollo | 14/12/2026 |
+| Taller con una sola modalidad, **Pintar**; «Imprimir» y «Mis tablas» son botones de su panel | Borrador 0.8 (sección 5) |
+| Paleta fija de 8 colores claros (rojo, naranja, amarillo, verde, azul, morado, rosa y café) y una goma; sin selector libre; la elegida con borde grueso y ✓ | Borrador 0.8 (sección 5.1) |
+| Pintar: tocar, arrastrar en cualquier dirección, encabezado (fila o columna) y esquina (toda la tabla); «Deshacer» por acción completa; encabezados siempre neutros; sin «Borrar todo»; el bote por zonas, más adelante si se observa | Borrador 0.8 (sección 5.1) |
+| Las obras del Taller se guardan en el dispositivo (excepción a «la exploración no se guarda»); al entrar a Pintar se abre la última | Borrador 0.8 (sección 5.2) |
+| «Mis tablas»: diálogo con «Nueva tabla» y miniaturas sin nombre, de la más reciente a la más antigua; abrir, duplicar y eliminar (con confirmación); una tabla en blanco no entra en la galería | Borrador 0.8 (sección 5.2) |
+| Imprimir fabrica un recurso: diálogo con título «Tabla pitagórica de ___» (se recuerda un solo nombre), vista previa, siempre con productos, tamaño carta, 1 por hoja o 4 copias con líneas de corte. Se descarta «Imprimir en blanco» | Borrador 0.8 (sección 5.3) |
+| Iconos: los convencionales para cada propósito, en el estilo de línea de la app | Borrador 0.8 |
+| Plan del Taller: 0.8 Pintar y Mis tablas, 0.8.1 Imprimir 1 por hoja, 0.8.2 Imprimir 4 por hoja | Borrador 0.8 |
 | Rutas con almohadilla (`#sum/7x6`): modalidad y operación en la dirección; «atrás» vuelve a la modalidad anterior; mover las guías no crea entradas en el historial. **Diseño acordado e implementación aplazada** hasta que la prueba en familia o un caso real de compartir lo pida | 0.6, tras probarla (sección 2.4) |
 
 ### Propuestas (a la espera de confirmación)
@@ -428,7 +494,6 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 |---|---|
 | **La suma recorre la fila** como se recita la tabla: 3 × 4 = 3 + 3 + 3 + 3 (3, 6, 9, 12), «3 sumado 4 veces». Ya aplicada en el código; falta confirmarla con el niño | 3.2 |
 | Intercambiar, en consecuencia: los dos recorridos llegan al mismo cruce (la fila del 3 hasta el 12: 3 + 3 + 3 + 3; la columna del 4 hasta el 12: 4 + 4 + 4), sin reflejo. Hoy sigue con dos columnas y «grupos de», y no coincide con la nueva Suma | 4.1 |
-| Taller: paleta fija de unos ocho colores; guardar un dibujo en el dispositivo; «Imprimir en blanco» | 5 |
 | Fuera del Taller, la tabla no lleva color decorativo | 5 |
 | Tabla siempre completa en pantalla, sin zoom, en la primera versión | 2.1 |
 | Comparar: Atenuar primero; Contraer después, si hace falta | 4.4 |
@@ -440,12 +505,12 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 |---|---|
 | Lectura escolar de «7 × 6»: confirmar con el niño la convención de la suma | 2, 3.2 |
 | Posición vertical del tablero en pantallas altas (arriba, centrado o abajo, al alcance del pulgar) | 2.1 |
-| ¿Se guarda el dibujo del Taller? ¿Selector libre de color? ¿Título en la hoja impresa? | 5.3 |
 | Cuándo implementar las rutas (diseño ya acordado) | 2.4 |
 | ¿«Otra al azar» se queda en Tapar o pasa a una sección propia de juegos? Se decide tras observarlo y si aparecen otros juegos | 3.3 |
 
 ### Historial
 
+- **Borrador 0.8, Taller:** una sola modalidad (Pintar) con «Mis tablas» e «Imprimir» en su panel; paleta de 8 colores y goma; la esquina pinta toda la tabla; «Deshacer»; encabezados neutros; sin «Borrar todo»; las obras se guardan en el dispositivo y se abre la última; galería con miniaturas, duplicar y eliminar; imprimir como recurso, con título, vista previa, tamaño carta y 1 o 4 por hoja; se descarta «Imprimir en blanco»; entregas 0.8, 0.8.1 y 0.8.2.
 - **0.7.2, Tapar:** «Otra al azar»: las asas se deslizan de forma irregular y frenan en una pregunta tapada; sin puntaje ni rondas; se puede dejar en cualquier momento.
 - **0.7.1, Tapar:** el resultado revelado aparece donde estaba «Revelar», con la indicación debajo (observación 3); una pulsación larga sobre «Revelar», «−» o «+» cuenta como toque, y los botones no seleccionan su texto.
 - **0.7, revisión de Suma:** Suma se queda con dos pestañas; Saltos se descarta (Cuadrados ya lo explica, y la recta no cabe en la tabla); «Contar de n en n» queda resuelta por la pestaña Números; se descarta sumar con el total tapado.

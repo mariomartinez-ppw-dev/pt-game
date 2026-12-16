@@ -26,4 +26,31 @@ export const icons = {
   // A brush: handle, ferrule and a rounded tip.
   paint: svg('<path d="M19 3l-8 8"/><path d="M11 11l2 2"/><path d="M10 12c-2.5-.5-4.5 1-5 3.5L4 20c2.5-.2 5-.8 6.5-2.2 1.3-1.3 1.3-3.4 0-4.8"/>'),
   print: svg('<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/>'),
+  // A tilted paint bucket with a drop: fills the whole table.
+  bucket: svg(
+    '<path d="M11 3L3.6 10.4a2 2 0 0 0 0 2.8l5.2 5.2a2 2 0 0 0 2.8 0L19 11z"/><path d="M6.5 2l4.5 4.5"/>' +
+      '<path d="M3 12h15"/><path d="M21.5 18.5a2 2 0 0 1-4 0c0-1.5 2-3.5 2-3.5s2 2 2 3.5z"/>',
+  ),
+  // A tilted rubber eraser on its line.
+  eraser: svg(
+    '<path d="M8 20l-4.3-4.3a1.5 1.5 0 0 1 0-2.1l9.9-9.9a1.5 1.5 0 0 1 2.1 0l4.6 4.6a1.5 1.5 0 0 1 0 2.1L12 20z"/>' +
+      '<path d="M12 20h8"/><path d="M8.6 9.6l5.8 5.8"/>',
+  ),
+  // An arrow turning back to the left.
+  undo: svg('<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'),
+  // Four tiles: a gallery of tables.
+  gallery: svg(
+    '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/>' +
+      '<rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  ),
+  plus: svg('<path d="M12 5v14M5 12h14"/>'),
+  // Two overlapping sheets: copy.
+  copy: svg(
+    '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/>',
+  ),
+  trash: svg(
+    '<path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5L18 7"/>' +
+      '<path d="M10 11v6M14 11v6"/>',
+  ),
+  check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
 };

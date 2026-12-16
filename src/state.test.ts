@@ -83,6 +83,21 @@ describe('cellView', () => {
     expect(cellView(at(4, 6, 0), 4, 1).visited).toBe(false);
     expect(cellView(at(4, 6), 4, 1).visited).toBe(false);
   });
+
+  it('marks no guide or crossing in paint mode, but still shows every product', () => {
+    const state = at(7, 6, null, 'paint');
+    for (let row = 1; row <= 10; row++) {
+      for (let col = 1; col <= 10; col++) {
+        expect(cellView(state, row, col)).toMatchObject({
+          text: String(product(row, col)),
+          inRow: false,
+          inCol: false,
+          selected: false,
+          hidden: false,
+        });
+      }
+    }
+  });
 });
 
 describe('summarize and result text', () => {
@@ -157,7 +172,7 @@ describe('modes', () => {
   it('keeps 4 × 6 across every mode, with one mode at a time', () => {
     const store = createStore();
     store.set({ row: 4, col: 6 });
-    for (const mode of ['sum', 'cover', 'swap', 'table'] as const) {
+    for (const mode of ['sum', 'cover', 'swap', 'paint', 'table'] as const) {
       store.set(setMode(mode));
       expect(store.get()).toMatchObject({ mode, row: 4, col: 6 });
     }

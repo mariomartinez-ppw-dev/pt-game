@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { resolveLanguage, strings } from '.';
+import { PAINT_COLORS } from '../workshop';
 
 describe('resolveLanguage', () => {
   it('prefers the language chosen in settings', () => {
@@ -29,5 +30,16 @@ describe('strings', () => {
         expect(text.trim()).not.toBe('');
       }
     }
+  });
+});
+
+describe('palette names', () => {
+  it('names every color of the palette, each one differently', () => {
+    for (const table of Object.values(strings)) {
+      const names = PAINT_COLORS.map((_, i) => table.colorName(i + 1));
+      expect(new Set(names).size).toBe(PAINT_COLORS.length);
+    }
+    expect(strings.en.colorName(4)).toBe(PAINT_COLORS[3]);
+    expect(strings.es.colorName(4)).toBe('verde');
   });
 });

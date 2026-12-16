@@ -1,9 +1,12 @@
 import './styles.css';
 import { createBoard } from './board';
+import { attachBrush } from './brush';
 import { createCoverPanel } from './cover';
+import { createGallery } from './gallery';
 import { attachGuides } from './guides';
 import { resolveLanguage, strings, type LangChoice, type Strings } from './i18n';
 import { createMenu } from './menu';
+import { createPaintPanel, paintStatus } from './paint';
 import { loadPrefs, savePrefs } from './prefs';
 import { registerServiceWorker } from './pwa';
 import { renderResult } from './result';
@@ -11,8 +14,29 @@ import { createSettings } from './settings';
 import { createStore } from './state';
 import { createSumCard } from './sum';
 import { createSwapPanel } from './swap';
+import { createWorkshop } from './workshop';
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+
+// The workshop's drawings are the child's work: unlike exploration, they are
+// kept on the device (GDD §5.2). They never leave it.
+const DRAWINGS_KEY = 'pt-game:drawings';
+const workshop = createWorkshop({
+  load() {
+    try {
+      return localStorage.getItem(DRAWINGS_KEY);
+    } catch {
+      return null;
+    }
+  },
+  save(text) {
+    try {
+      localStorage.setItem(DRAWINGS_KEY, text);
+    } catch {
+      // Storage unavailable (private mode, quota): drawings last until the app closes.
+    }
+  },
+});
 
 // Language: the choice from settings ('auto' follows the device). Only the
 // choice is remembered; the app always starts in the plain table.
@@ -36,6 +60,8 @@ const cover = createCoverPanel($('#cover'), store, () =>
   board.focusCell(store.get().row, store.get().col),
 );
 const swap = createSwapPanel($('#swap'));
+const gallery = createGallery($<HTMLDialogElement>('#gallery'), $<HTMLDialogElement>('#delete-table'), workshop);
+const paint = createPaintPanel($('#paint'), workshop, () => gallery.open());
 const settings = createSettings($<HTMLDialogElement>('#settings'), (choice) => {
   langChoice = choice;
   savePrefs(choice === 'auto' ? {} : { lang: choice });
@@ -57,18 +83,23 @@ const menu = createMenu(
 
 function render(): void {
   const state = store.get();
-  board.update(state, t);
-  renderResult(resultEl, state, t);
+  const drawing = state.mode === 'paint' ? workshop.view() : null;
+  board.update(state, t, drawing && { cells: drawing.current.cells, tool: drawing.tool });
+  renderResult(resultEl, state, t, drawing ? paintStatus(drawing.tool, t) : undefined);
   sum.render(state, t);
   cover.render(state, t);
   swap.render(state, t);
+  paint.render(state, t);
+  gallery.render(t);
   menu.render(state, t);
   settings.render(t, langChoice);
 }
 
 applyLanguage();
 attachGuides(board, store);
+attachBrush(board, store, workshop);
 store.subscribe(render);
+workshop.subscribe(render);
 render();
 
 // Shown once, only after every essential file is cached. Tap or wait to dismiss.

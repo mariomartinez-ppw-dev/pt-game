@@ -2,9 +2,11 @@ import { TABLE_SIZE, product, repeatedSum } from './math';
 
 /**
  * Modes chosen in the menu, one at a time. The app always starts in 'table':
- * the board with its guides and nothing else.
+ * the board with its guides and nothing else. In 'paint' (the workshop) a
+ * touch paints, so the guides are put away; the operation is kept for the
+ * other modes. What is painted lives in src/workshop.ts, not here.
  */
-export type Mode = 'table' | 'sum' | 'cover' | 'swap';
+export type Mode = 'table' | 'sum' | 'cover' | 'swap' | 'paint';
 
 /**
  * The two tabs of the sum card: the same walk seen as numbers (3 + 3 + 3)
@@ -173,8 +175,10 @@ export const HIDDEN_TEXT = '?';
  * strip, ARIA, explanations) must read products through this selector.
  */
 export function cellView(state: State, row: number, col: number): CellView {
-  const inRow = state.row === row;
-  const inCol = state.col === col;
+  // Paint puts the guides away: no row, column or crossing is marked.
+  const guides = state.mode !== 'paint';
+  const inRow = guides && state.row === row;
+  const inCol = guides && state.col === col;
   const visited = state.sum !== null && inRow && col >= 1 && col <= state.sum;
   const square =
     state.sum !== null &&

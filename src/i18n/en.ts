@@ -6,6 +6,8 @@ const groupsOf = (groups: number, size: number) =>
 const addedTimes = (term: number, times: number) =>
   `${term} added ${times} ${times === 1 ? 'time' : 'times'}`;
 
+const COLORS = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink', 'brown'];
+
 const columnsOf = (columns: number, size: number) =>
   `${columns} ${columns === 1 ? 'column' : 'columns'} of ${size} ${size === 1 ? 'square' : 'squares'}`;
 
@@ -40,9 +42,6 @@ export const en: Strings = {
   swapSameCell: 'Swapping the order gives the same cell',
   modePaint: 'Paint',
   modePaintHint: 'Decorate the table with colors',
-  modePrint: 'Print',
-  modePrintHint: 'Take the table home on paper',
-  comingSoon: 'Coming soon',
   sectionUnderstand: 'Understand the result',
   sectionCuriosities: 'Curiosities',
   sectionWorkshop: 'Workshop',
@@ -62,4 +61,26 @@ export const en: Strings = {
   squaresLabel: (columns, size, total) => `${columnsOf(columns, size)}: ${total}`,
   addColumn: (size) => `Add another column of ${size}`,
   removeColumn: (size) => `Remove a column of ${size}`,
+  colors: 'Colors',
+  colorName: (color) => COLORS[color - 1] ?? COLORS[0],
+  eraser: 'Eraser',
+  painting: (color) => `Painting in ${color}`,
+  erasing: 'Erasing',
+  paintedCell: (label, color) => `${label}, ${color}`,
+  paintAll: 'Paint the whole table',
+  eraseAll: 'Erase the whole table',
+  paintRow: (row) => `Paint row ${row}`,
+  eraseRow: (row) => `Erase row ${row}`,
+  paintCol: (col) => `Paint column ${col}`,
+  eraseCol: (col) => `Erase column ${col}`,
+  undo: 'Undo',
+  myTables: 'My tables',
+  newTable: 'New table',
+  tableNumber: (n, total) => `Table ${n} of ${total}`,
+  duplicateTable: (n) => `Duplicate table ${n}`,
+  deleteTable: (n) => `Delete table ${n}`,
+  deleteQuestion: 'Delete this table?',
+  deleteWarning: 'It cannot be recovered.',
+  cancel: 'Cancel',
+  delete: 'Delete',
 };
