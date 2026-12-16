@@ -116,7 +116,6 @@ export function createBoard(el: HTMLElement): Board {
         cell.toggleAttribute('data-selected', view.selected);
         cell.toggleAttribute('data-hidden', view.hidden);
         cell.toggleAttribute('data-visited', view.visited);
-        cell.toggleAttribute('data-current', view.current);
         if (view.swapPath) cell.dataset.path = view.swapPath;
         else delete cell.dataset.path;
         cell.toggleAttribute('data-reflection', view.reflection);

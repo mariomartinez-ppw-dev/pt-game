@@ -3,12 +3,12 @@ import { strings } from './i18n';
 import { resultText } from './result';
 import { product } from './math';
 import {
-  addGroup,
+  addStep,
   cellView,
   clampIndex,
   createStore,
   initialState,
-  removeGroup,
+  removeStep,
   reveal,
   setMode,
   summarize,
@@ -72,14 +72,15 @@ describe('cellView', () => {
     for (let col = 1; col <= 10; col++) expect(cellView(state, 7, col).selected).toBe(false);
   });
 
-  it('marks the column cells reached by the sum, and the last one as current', () => {
+  it('marks the row cells reached by the sum', () => {
     const state = at(4, 6, 2);
-    expect(cellView(state, 1, 6)).toMatchObject({ visited: true, current: false });
-    expect(cellView(state, 2, 6)).toMatchObject({ visited: true, current: true });
-    expect(cellView(state, 3, 6)).toMatchObject({ visited: false, current: false });
-    expect(cellView(state, 2, 5).visited).toBe(false);
-    expect(cellView(at(4, 6, 0), 1, 6).visited).toBe(false);
-    expect(cellView(at(4, 6), 1, 6).visited).toBe(false);
+    expect(cellView(state, 4, 1).visited).toBe(true);
+    expect(cellView(state, 4, 2).visited).toBe(true);
+    expect(cellView(state, 4, 3).visited).toBe(false);
+    expect(cellView(state, 2, 6).visited).toBe(false);
+    expect(cellView(state, 3, 2).visited).toBe(false);
+    expect(cellView(at(4, 6, 0), 4, 1).visited).toBe(false);
+    expect(cellView(at(4, 6), 4, 1).visited).toBe(false);
   });
 });
 
@@ -138,7 +139,7 @@ describe('modes', () => {
     const store = createStore();
     store.set({ row: 4, col: 6 });
     store.set(setMode('sum'));
-    store.set(addGroup(store.get()));
+    store.set(addStep(store.get()));
     store.set(setMode('table'));
     expect(store.get()).toEqual(at(4, 6));
   });
@@ -147,7 +148,7 @@ describe('modes', () => {
     const store = createStore();
     store.set({ row: 4, col: 6 });
     store.set(setMode('sum'));
-    store.set(addGroup(store.get()));
+    store.set(addStep(store.get()));
     store.set(setMode('sum'));
     expect(store.get()).toEqual(at(4, 6, 0));
   });
@@ -170,34 +171,46 @@ describe('sum card', () => {
     store.set(setMode('sum'));
     return store;
   }
-  const add = (store: ReturnType<typeof createStore>) => store.set(addGroup(store.get()));
-  const remove = (store: ReturnType<typeof createStore>) => store.set(removeGroup(store.get()));
+  const add = (store: ReturnType<typeof createStore>) => store.set(addStep(store.get()));
+  const remove = (store: ReturnType<typeof createStore>) => store.set(removeStep(store.get()));
 
-  it('opens at zero groups', () => {
-    const view = sumView(sumOn(4, 6).get());
-    expect(view).toMatchObject({ added: 0, groups: 4, size: 6, terms: [], total: '0', canAdd: true, canRemove: false });
+  it('opens at zero steps', () => {
+    const view = sumView(sumOn(3, 4).get());
+    expect(view).toMatchObject({ added: 0, steps: 4, term: 3, terms: [], total: '0', canAdd: true, canRemove: false });
   });
 
-  it('builds 4 × 6 as 6 + 6 + 6 + 6, one group at a time, then stops', () => {
-    const store = sumOn(4, 6);
+  it('builds 3 × 4 along the row as 3 + 3 + 3 + 3 (3, 6, 9, 12), then stops', () => {
+    const store = sumOn(3, 4);
     const totals: string[] = [];
     for (let i = 0; i < 6; i++) {
       add(store);
       totals.push(sumView(store.get())!.total);
     }
-    expect(totals).toEqual(['6', '12', '18', '24', '24', '24']);
-    expect(sumView(store.get())).toMatchObject({ added: 4, terms: [6, 6, 6, 6], canAdd: false, canRemove: true });
+    expect(totals).toEqual(['3', '6', '9', '12', '12', '12']);
+    expect(sumView(store.get())).toMatchObject({ added: 4, terms: [3, 3, 3, 3], canAdd: false, canRemove: true });
+  });
+
+  it('reads every running total from the row: row × 1, row × 2, …', () => {
+    for (let row = 1; row <= 10; row++) {
+      for (let col = 1; col <= 10; col++) {
+        const store = sumOn(row, col);
+        for (let step = 1; step <= col; step++) {
+          add(store);
+          expect(sumView(store.get())!.total).toBe(String(row * step));
+        }
+      }
+    }
   });
 
   it('walks back down to zero and no further', () => {
-    const store = sumOn(4, 6);
+    const store = sumOn(3, 4);
     for (let i = 0; i < 4; i++) add(store);
     const totals: string[] = [];
     for (let i = 0; i < 5; i++) {
       remove(store);
       totals.push(sumView(store.get())!.total);
     }
-    expect(totals).toEqual(['18', '12', '6', '0', '0']);
+    expect(totals).toEqual(['9', '6', '3', '0', '0']);
   });
 
   it('handles the edges: 1 × 1 and 10 × 10', () => {
@@ -225,7 +238,7 @@ describe('sum card', () => {
 
   it('has no swap: the card is the sum alone', () => {
     expect(Object.keys(sumView(sumOn(4, 6).get())!).sort()).toEqual(
-      ['added', 'canAdd', 'canRemove', 'groups', 'size', 'terms', 'total'],
+      ['added', 'canAdd', 'canRemove', 'steps', 'term', 'terms', 'total'],
     );
   });
 });

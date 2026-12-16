@@ -15,7 +15,8 @@ export type Mode = 'table' | 'sum' | 'cover' | 'swap';
  * `col` is the vertical guide (second factor, size of each group).
  * 0 means the guide is parked in the margin and marks no factor.
  * `sum` is the "view as sum" card: null when closed, otherwise how many
- * groups have been added so far (0..row).
+ * times the row's factor has been added so far (0..col). The sum walks the
+ * row, like reciting its table: 3 × 4 is 3 + 3 + 3 + 3 (3, 6, 9, 12).
  * `revealed` is for 'cover' mode, where the crossing's product stays hidden
  * until revealed. Moving a guide asks a new question, hidden again.
  */
@@ -53,7 +54,7 @@ export function clampIndex(value: number): number {
  * Applies a patch and enforces the invariants:
  * - moving a guide is a new question: an open sum restarts at zero groups;
  * - the sum only exists in 'sum' mode with both guides placed, within
- *   0..row groups, and it opens at zero as soon as both guides are placed;
+ *   0..col steps, and it opens at zero as soon as both guides are placed;
  * - a product is only revealed in 'cover' mode, for the current crossing.
  */
 export function applyPatch(state: State, patch: Partial<State>): State {
@@ -64,7 +65,7 @@ export function applyPatch(state: State, patch: Partial<State>): State {
   const guidesMoved = row !== state.row || col !== state.col;
   if (guidesMoved && patch.sum === undefined && sum !== null) sum = 0;
   if (sum !== null) {
-    sum = row && col ? Math.min(row, Math.max(0, Math.trunc(sum) || 0)) : null;
+    sum = row && col ? Math.min(col, Math.max(0, Math.trunc(sum) || 0)) : null;
   }
   if (mode !== 'sum') sum = null;
   else if (sum === null && row && col) sum = 0;
@@ -107,8 +108,9 @@ export const setMode = (mode: Mode): Partial<State> => ({
 });
 /** 'cover' mode: shows the hidden product of the crossing. */
 export const reveal = (): Partial<State> => ({ revealed: true });
-export const addGroup = (state: State): Partial<State> => ({ sum: (state.sum ?? 0) + 1 });
-export const removeGroup = (state: State): Partial<State> => ({ sum: (state.sum ?? 0) - 1 });
+/** 'sum' mode: one step right along the row (adds the row's factor once more). */
+export const addStep = (state: State): Partial<State> => ({ sum: (state.sum ?? 0) + 1 });
+export const removeStep = (state: State): Partial<State> => ({ sum: (state.sum ?? 0) - 1 });
 
 export interface CellView {
   /** Text shown in the cell: the product, or "?" while it is hidden. */
@@ -118,10 +120,8 @@ export interface CellView {
   inRow: boolean;
   inCol: boolean;
   selected: boolean;
-  /** Reached by the sum so far (cells 1..sum of the guide's column). */
+  /** Reached by the sum so far (cells 1..sum of the ruler's row). */
   visited: boolean;
-  /** The last group added. */
-  current: boolean;
   /**
    * 'swap' mode: on the walk of `row` groups of `col` (path 'a', down column
    * col) or of `col` groups of `row` (path 'b', down column row).
@@ -143,7 +143,7 @@ export const HIDDEN_TEXT = '?';
 export function cellView(state: State, row: number, col: number): CellView {
   const inRow = state.row === row;
   const inCol = state.col === col;
-  const visited = state.sum !== null && inCol && row >= 1 && row <= state.sum;
+  const visited = state.sum !== null && inRow && col >= 1 && col <= state.sum;
   const selected = inRow && inCol;
   const hidden = state.mode === 'cover' && selected && !state.revealed;
   const swapping = state.mode === 'swap' && state.row > 0 && state.col > 0;
@@ -158,7 +158,6 @@ export function cellView(state: State, row: number, col: number): CellView {
     inCol,
     selected,
     visited,
-    current: visited && row === state.sum,
     swapPath,
     reflection: swapping && distinct && row === state.col && col === state.row,
   };
@@ -188,10 +187,12 @@ export interface SumLine {
 }
 
 export interface SumView {
-  /** Groups added so far, out of `groups`. */
+  /** Times the term has been added so far, out of `steps`. */
   added: number;
-  groups: number;
-  size: number;
+  /** How many times the term is added in all: the column's factor. */
+  steps: number;
+  /** The number added each time: the row's factor. */
+  term: number;
   terms: number[];
   /** Running total, read from the table through cellView ("0" before any group). */
   total: string;
@@ -205,11 +206,11 @@ export function sumView(state: State): SumView | null {
   const added = state.sum;
   return {
     added,
-    groups: state.row,
-    size: state.col,
-    terms: repeatedSum(added, state.col).terms,
-    total: added ? cellView(state, added, state.col).text : '0',
-    canAdd: added < state.row,
+    steps: state.col,
+    term: state.row,
+    terms: repeatedSum(added, state.row).terms,
+    total: added ? cellView(state, state.row, added).text : '0',
+    canAdd: added < state.col,
     canRemove: added > 0,
   };
 }

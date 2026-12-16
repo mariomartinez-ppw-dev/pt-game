@@ -41,7 +41,7 @@ Una PWA educativa basada en la tabla pitagórica de multiplicación: un laborato
 - `src/i18n/es.ts` es la referencia. `src/i18n/en.ts` se tipa contra ella para que TypeScript avise si falta una clave.
 - Los textos que llevan valores son funciones: ``(a, b, p) => `${a} × ${b} = ${p}` ``. Sin librería de i18n.
 - El idioma inicial es el del dispositivo (`navigator.language` que empieza por `es` → español; cualquier otro → inglés). Se actualiza `<html lang>`. En los ajustes (engranaje) se elige Español, English o «Según el dispositivo»; la elección se guarda como preferencia y se aplica al instante, sin recargar. Por eso los componentes reciben los textos (`t`) en cada `render`/`update` y no los fijan al crearse. Cada idioma se nombra en sí mismo («Español», «English»).
-- La convención «fila = grupos» se mantiene en los dos idiomas («4 grupos de 6», «4 groups of 6»).
+- La convención «fila = grupos» se mantiene en los dos idiomas («4 grupos de 6», «4 groups of 6»), salvo en Suma, que recorre la fila (GDD §3.2).
 - Registro del español: **infinitivo impersonal** («Tocar una casilla»), sin tú ni vos.
 
 ## Tema claro y oscuro
@@ -75,7 +75,7 @@ Evita la sobreingeniería. No crees abstracciones (registros, plugins, jerarquí
 
 - Factores del 1 al 10 (`SIZE` es una constante).
 - **Primer factor = fila, segundo factor = columna.** La fila indica cuántos grupos hay y la columna cuántos elementos tiene cada grupo. Se respeta en explicaciones, recorridos y ARIA. (Falta confirmar la lectura que usa la escuela; ver GDD §1.1.)
-- Ver como suma (GDD §3.2): es la modalidad `'sum'` del menú. La suma baja por la columna (fila = grupos) y empieza en cero. Mover una guía la reinicia a cero, porque es una pregunta nueva. La tarjeta no tiene «Intercambiar»: es una curiosidad aparte. Las casillas recorridas las marca `cellView` (`visited` y `current`). El total se lee de la tabla a través de `cellView`, no se calcula aparte.
+- Ver como suma (GDD §3.2): es la modalidad `'sum'` del menú. La suma **recorre la fila**, como se recita la tabla: 3 × 4 = 3 + 3 + 3 + 3 (3, 6, 9, 12), «3 sumado 4 veces». `sum` cuenta los pasos (0..`col`). Empieza en cero. Mover una guía la reinicia a cero, porque es una pregunta nueva. La tarjeta no tiene «Intercambiar»: es una curiosidad aparte. Las casillas recorridas las marca `cellView` (`visited`: fondo, negrita y punto). El total se lee de la tabla a través de `cellView`, no se calcula aparte.
 - Tapar (GDD §3.3): modalidad `'cover'`. Solo se tapa el cruce de las guías hasta «Revelar» (`revealed` en el estado); mover una guía vuelve a taparlo. `cellView` devuelve `hidden` y el texto «?», así que la tabla, la franja y ARIA nunca ven el producto. Su panel no tiene «Cerrar».
 - Intercambiar (GDD §4.1): modalidad `'swap'`, en Curiosidades. Muestra las dos sumas completas (`swapView`). `cellView` marca dos columnas: `swapPath` `'a'` (columna `col` hasta el cruce, marca ●) y `'b'` (columna `row` hasta el reflejo, marca ◆), y `reflection`. Con factores iguales hay un solo recorrido.
 - El menú muestra siempre las tres secciones; las modalidades planificadas que aún no existen aparecen desactivadas con «Próximamente».

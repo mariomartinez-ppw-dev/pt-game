@@ -57,8 +57,9 @@ body {
     max(0.25rem, env(safe-area-inset-left));
 }
 
-/* Result strip: at the top in portrait, away from the finger. Its fixed
-   height holds the sum title too, so opening the sum does not move it.
+/* Result strip: at the top in portrait, away from the finger. Its height
+   fits the tallest thing it can hold (the hint on two lines, or a result),
+   so the board never moves when the text changes.
    The current mode's name sits at its left end and the menu button at its
    right end, so the board loses no height to them; equal side tracks keep
    short results centered. */
@@ -69,7 +70,12 @@ body {
   grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
   align-items: center;
   column-gap: 0.25rem;
-  min-height: 3.5rem;
+  /* Button, two lines of hint, or one result line; font sizes as in .result. */
+  min-height: max(
+    2.75rem,
+    calc(2.8 * clamp(1rem, 4.4vmin, 1.3rem)),
+    calc(1.4 * clamp(1.25rem, 5.6vmin, 2.4rem))
+  );
 }
 
 .mode-label {
@@ -331,9 +337,10 @@ button:focus-visible {
   background: var(--header-bg);
 }
 
-/* "4 groups of 6", under the result strip while the sum is open. */
+/* "3 added 4 times", right above the sum it describes. */
 .sum-title {
   margin: 0;
+  text-align: center;
   font-size: 1rem;
   font-weight: 600;
   color: var(--muted);
@@ -442,12 +449,6 @@ button:focus-visible {
   height: 0.3em;
   border-radius: 50%;
   background: var(--accent);
-}
-
-/* The group just added, unless it is already the framed crossing. */
-.cell[data-current]:not([data-selected]) {
-  outline: 0.1em dashed var(--accent);
-  outline-offset: -0.22em;
 }
 
 /* --- Swap mode (a curiosity) --- */

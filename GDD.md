@@ -53,7 +53,7 @@ Pendiente de observar:
 
 - Con 6 × 7, ¿fija la fila 6 y cuenta 7? ¿Reconoce que da lo mismo que 7 × 6?
 - ¿Sabe que los encabezados de arriba también indican la columna? ¿Puede encontrar el resultado sin contar?
-- ¿Cómo lee «7 × 6» su escuela: «7 grupos de 6» o «6 repetido 7 veces»?
+- ¿Cómo lee «7 × 6» su escuela: «7 grupos de 6» o «6 repetido 7 veces»? ¿Y con sumas: «7 + 7 + … (6 veces)» o «6 + 6 + … (7 veces)»? La Suma recorre la fila (§3.2) porque así se recita la tabla.
 - En Tapar, ¿usa las casillas vecinas como pista?
 - Tamaño de las casillas. En las pruebas del adulto se sentían «un poco pequeñas, pero usables». Tras probar la 0.3 se ajustó: casillas de unos 31 px en un teléfono de 360 px, números de unos 15 px, y suma y resultado de unos 21 px. Falta la prueba con el niño.
 
@@ -138,21 +138,23 @@ El instrumento digitaliza el método real del niño: apoyar una regla sobre una 
 
 > Multiplicar nos ayuda a sumar más rápido cuando repetimos la misma cantidad.
 
-Al elegir Suma con 4 × 6, una tarjeta debajo de la tabla **empieza en cero grupos**, para que el niño construya la suma. Cada toque en **«+»** agrega un grupo y marca la siguiente casilla de la columna 6 (fondo más intenso, número en negrita y un punto; la última casilla agregada lleva además un borde discontinuo). Las guías no se mueven. Sin operación elegida se lee «Tocar una casilla para verla como suma».
+*Propuesta (0.6, tras probarla), ya aplicada:* la suma **recorre la fila**, como se recita la tabla. Al elegir Suma con 3 × 4, una tarjeta debajo de la tabla **empieza en cero**, para que el niño construya la suma. Cada toque en **«+»** («Sumar otro 3») suma una vez más el 3 y marca la siguiente casilla de la fila 3, de izquierda a derecha (fondo más intenso, número en negrita y un punto). *(Ajuste 0.6: se quitó el borde discontinuo de la última casilla, porque en la fila la última sumada es siempre la de más a la derecha.)*. Las guías no se mueven. Sin operación elegida se lee «Tocar una casilla para verla como suma».
 
 | Paso | Suma construida | Total | Casilla |
 |---|---|---:|---|
-| 0 | Ningún grupo | 0 | Ninguna |
-| 1 | 6 | 6 | 1 × 6 |
-| 2 | 6 + 6 | 12 | 2 × 6 |
-| 3 | 6 + 6 + 6 | 18 | 3 × 6 |
-| 4 | 6 + 6 + 6 + 6 | 24 | 4 × 6 |
+| 0 | Nada sumado | 0 | Ninguna |
+| 1 | 3 | 3 | 3 × 1 |
+| 2 | 3 + 3 | 6 | 3 × 2 |
+| 3 | 3 + 3 + 3 | 9 | 3 × 3 |
+| 4 | 3 + 3 + 3 + 3 | 12 | 3 × 4 |
 
-- «−» retira un grupo, hasta llegar a cero. Empezar en cero cumple la función de «Paso a paso», y bajar hasta cero la de «Reiniciar».
+**Por qué la fila.** Al recitar «la tabla del 3» (3 × 1 = 3, 3 × 2 = 6, 3 × 3 = 9, 3 × 4 = 12), el niño recorre exactamente la fila 3. Bajar por la columna 4 (4, 8, 12) le mostraba la tabla del 4, que no es la que dice. Además es el mismo camino de su gesto (sección 1.1): fija la fila con la regla y avanza hasta la columna. Cada paso se apoya en un resultado que puede ver en la tabla.
+
+- «−» quita un 3, hasta llegar a cero. Empezar en cero cumple la función de «Paso a paso», y bajar hasta cero la de «Reiniciar».
 - Mover una guía es una pregunta nueva: la suma vuelve a cero.
-- Dirección *(acordado, 0.3)*: la suma sigue la convención «fila = grupos»: 7 × 6 baja por la **columna** 6 (6, 12… 42). Hay que confirmarlo con el niño y con la lectura de su escuela.
-- La tarjeta es compacta para que la tabla no pierda protagonismo: el título («4 grupos de 6») aparece bajo la franja de resultado. Los botones «−» y «+» miden 52 px.
-- Para 1 × 6 se muestra un solo grupo de seis. Las expresiones largas se distribuyen en varias líneas sin reducir la letra.
+- Dirección: *(propuesta, 0.6)* 7 × 6 recorre la **fila** 7 (7, 14… 42) y se lee «7 sumado 6 veces». Reemplaza a la dirección acordada en 0.3 («fila = grupos», bajando por la columna 6: 6, 12… 42). Falta confirmarlo con el niño (pedirle la tabla del 3 y luego «3 × 4 con sumas») y con la lectura de su escuela.
+- La tarjeta es compacta para que la tabla no pierda protagonismo. Su título («3 sumado 4 veces») va dentro de la tarjeta, justo encima de la suma que describe, y mantiene el orden de los factores de «3 × 4». *(Ajuste 0.6: antes iba bajo la franja de resultado, lejos de la suma. La franja se ajusta ahora a lo más alto que puede mostrar —la indicación en dos líneas o un resultado—, así que es algo más baja y la tabla no se mueve al cambiar el texto.)* Los botones «−» y «+» miden 52 px.
+- Para 6 × 1 se muestra un solo 6. Las expresiones largas se distribuyen en varias líneas sin reducir la letra.
 
 *Acordado (borrador 0.5, hecho en 0.6):* **«Intercambiar» sale de la tarjeta** y pasa a Curiosidades (sección 4.1), porque muestra una propiedad, no cómo se obtiene este resultado. La tarjeta queda con el título, la suma, «−» y «+».
 
@@ -355,7 +357,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | `vite-plugin-pwa` como dependencia de desarrollo; registro del service worker escrito a mano | 0.2 |
 | Suma: tarjeta que empieza en cero, con «+» y «−»; sin carrusel | 0.3 |
 | La tabla manda en tamaño: casillas más grandes, y suma y resultado a unas 1.4 veces los números de la tabla; tarjeta de la suma compacta | 0.3, tras probarla |
-| Dirección de la suma: convención «fila = grupos» (baja por la columna) | 0.3 |
+| ~~Dirección de la suma: convención «fila = grupos» (baja por la columna)~~ Reemplazada por la propuesta de 0.6: la suma recorre la fila | 0.3 |
 | La pantalla principal es solo la tabla con las guías; toda función es una modalidad opcional del menú | Borrador 0.4 |
 | Menú: una modalidad a la vez; la app siempre empieza en Tabla, sin recordar la última modalidad | Borrador 0.4 |
 | Ajustes con un engranaje, aparte del menú; por ahora solo el idioma (Español, English, Según el dispositivo), aplicado al instante sin recargar | Borrador 0.4 |
@@ -390,6 +392,8 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Propuesta | Sección |
 |---|---|
 | Grupos sobre la propia tabla (rectángulo desde 1 × 1 con puntos), no en un panel aparte | 3.4 |
+| **La suma recorre la fila** como se recita la tabla: 3 × 4 = 3 + 3 + 3 + 3 (3, 6, 9, 12), «3 sumado 4 veces». Ya aplicada en el código; falta confirmarla con el niño | 3.2 |
+| Intercambiar, en consecuencia: los dos recorridos llegan al mismo cruce (la fila del 3 hasta el 12: 3 + 3 + 3 + 3; la columna del 4 hasta el 12: 4 + 4 + 4), sin reflejo. Hoy sigue con dos columnas y «grupos de», y no coincide con la nueva Suma | 4.1 |
 | Taller: paleta fija de unos ocho colores; guardar un dibujo en el dispositivo; «Imprimir en blanco» | 5 |
 | Fuera del Taller, la tabla no lleva color decorativo | 5 |
 | Tabla siempre completa en pantalla, sin zoom, en la primera versión | 2.1 |
@@ -408,6 +412,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.6, suma por la fila (propuesta, aplicada):** la Suma recorre la fila, como se recita la tabla; título «3 sumado 4 veces»; «+» es «Sumar otro 3»; el título va dentro de la tarjeta, sobre la suma; sin borde discontinuo en la última casilla. Intercambiar queda pendiente de alinearse.
 - **0.6, rutas:** diseño de rutas con almohadilla acordado y aplazado (sección 2.4).
 - **0.6, ajustes tras probarla:** un solo botón (menú, a la derecha) y el nombre de la modalidad a la izquierda; ajustes dentro del menú con engranaje; diálogos con «×» y esquinas de 8 px; el menú sin título visible; sin ✓ en la modalidad actual.
 - **0.6 (entrega 0.6 del código):** menú en tres secciones, con el Taller visible como «Próximamente»; Intercambiar como curiosidad (dos columnas, dos sumas); la tarjeta de Suma queda sin intercambio; Tapar confirmado en Entender.

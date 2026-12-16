@@ -3,6 +3,9 @@ import type { Strings } from './es';
 const groupsOf = (groups: number, size: number) =>
   `${groups} ${groups === 1 ? 'group' : 'groups'} of ${size}`;
 
+const addedTimes = (term: number, times: number) =>
+  `${term} added ${times} ${times === 1 ? 'time' : 'times'}`;
+
 export const en: Strings = {
   appTitle: 'Multiplication table',
   boardLabel: 'Multiplication table from 1 to 10',
@@ -20,7 +23,7 @@ export const en: Strings = {
   modeTable: 'Table',
   modeTableHint: 'Find a result with the guides',
   modeSum: 'Sum',
-  modeSumHint: 'Build the result by adding groups',
+  modeSumHint: 'Reach the result by adding along the row',
   sumEmpty: 'Tap a cell to see it as a sum',
   modeCover: 'Cover',
   modeCoverHint: 'Think of the result before seeing it',
@@ -42,8 +45,10 @@ export const en: Strings = {
   settings: 'Settings',
   language: 'Language',
   languageAuto: 'Device language',
-  addGroup: 'Add a group',
-  removeGroup: 'Remove a group',
+  addedTimes,
+  sumLabel: (term, times, total) => `${addedTimes(term, times)}: ${total}`,
+  addTerm: (term) => `Add another ${term}`,
+  removeTerm: (term) => `Remove a ${term}`,
   close: 'Close',
-  sumProgress: (added, groups) => `${added} of ${groups}`,
+  sumProgress: (added, steps) => `${added} of ${steps}`,
 };

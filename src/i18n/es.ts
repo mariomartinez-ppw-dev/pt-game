@@ -2,6 +2,9 @@
 const groupsOf = (groups: number, size: number) =>
   `${groups} ${groups === 1 ? 'grupo' : 'grupos'} de ${size}`;
 
+const addedTimes = (term: number, times: number) =>
+  `${term} sumado ${times} ${times === 1 ? 'vez' : 'veces'}`;
+
 export const es = {
   appTitle: 'Tabla pitagórica',
   boardLabel: 'Tabla de multiplicar del 1 al 10',
@@ -19,7 +22,7 @@ export const es = {
   modeTable: 'Tabla',
   modeTableHint: 'Buscar un resultado con las guías',
   modeSum: 'Suma',
-  modeSumHint: 'Construir el resultado sumando grupos',
+  modeSumHint: 'Llegar al resultado sumando por la fila',
   sumEmpty: 'Tocar una casilla para verla como suma',
   modeCover: 'Tapar',
   modeCoverHint: 'Pensar el resultado antes de verlo',
@@ -41,10 +44,12 @@ export const es = {
   settings: 'Ajustes',
   language: 'Idioma',
   languageAuto: 'Según el dispositivo',
-  addGroup: 'Agregar un grupo',
-  removeGroup: 'Quitar un grupo',
+  addedTimes,
+  sumLabel: (term: number, times: number, total: string) => `${addedTimes(term, times)}: ${total}`,
+  addTerm: (term: number) => `Sumar otro ${term}`,
+  removeTerm: (term: number) => `Quitar un ${term}`,
   close: 'Cerrar',
-  sumProgress: (added: number, groups: number) => `${added} de ${groups}`,
+  sumProgress: (added: number, steps: number) => `${added} de ${steps}`,
 };
 
 export type Strings = typeof es;
