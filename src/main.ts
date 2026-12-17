@@ -11,8 +11,9 @@ import { createPrintDialog } from './print';
 import { loadPrefs, savePrefs } from './prefs';
 import { registerServiceWorker } from './pwa';
 import { renderResult } from './result';
+import { formatRoute, openRoute, parseRoute } from './route';
 import { createSettings } from './settings';
-import { createStore, startDiagonal, startTwins } from './state';
+import { createStore, startDiagonal, startTwins, type State } from './state';
 import { createSumCard } from './sum';
 import { createSwapPanel } from './swap';
 import { createTwinsPanel } from './twins';
@@ -126,11 +127,45 @@ function render(): void {
   settings.render(t, langChoice);
 }
 
+// Routes (GDD §2.4): the address follows the mode and the guides. Changing
+// mode adds a history entry, so "back" returns to the previous mode; moving
+// the guides only rewrites the address. A roll in progress is not written:
+// only where it stops. The installed app opens at its start URL, without a
+// route, so it always starts in the plain table.
+let routedMode = store.get().mode;
+let followingAddress = false;
+
+function writeRoute(state: State): void {
+  if (state.rolling) return;
+  const route = formatRoute(state);
+  const changedMode = state.mode !== routedMode;
+  routedMode = state.mode;
+  if (route === location.hash) return;
+  const url = route || location.pathname + location.search;
+  if (changedMode && !followingAddress) history.pushState(null, '', url);
+  else history.replaceState(null, '', url);
+}
+
+/** Opens the address's route; an invalid one opens the plain table and is cleaned up. */
+function followAddress(): void {
+  const state = store.get();
+  if (location.hash === formatRoute(state)) return;
+  const route = parseRoute(location.hash) ?? { mode: 'table' as const, row: 0, col: 0 };
+  followingAddress = true;
+  store.set(openRoute(state, route));
+  writeRoute(store.get());
+  followingAddress = false;
+}
+
 applyLanguage();
 attachGuides(board, store);
 attachBrush(board, store, workshop);
+followAddress();
 store.subscribe(render);
+store.subscribe(writeRoute);
 workshop.subscribe(render);
+window.addEventListener('popstate', followAddress);
+window.addEventListener('hashchange', followAddress);
 render();
 document.querySelector<HTMLElement>('.app')!.hidden = false;
 

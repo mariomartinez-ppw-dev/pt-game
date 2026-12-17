@@ -1,6 +1,6 @@
 # Tabla pitagórica · Laboratorio de multiplicación
 
-Documento de diseño (GDD) · Borrador 0.11 · 16 de diciembre de 2026 · Nombre provisional  
+Documento de diseño (GDD) · Borrador 0.12 · 16 de diciembre de 2026 · Nombre provisional  
 PWA para teléfonos y tabletas · Español e inglés · Tema claro y oscuro · Uso individual o acompañado
 
 > **Cómo leer este documento.** Es un documento vivo. Las decisiones tienen tres estados: **acordada** (confirmada), **propuesta** (recomendada, a la espera de confirmación) y **pendiente** (abierta). Cada estado se indica en el lugar donde aplica y se resume en la sección 9. La evidencia de uso real (sección 1.1) tiene prioridad sobre las suposiciones del resto del documento.
@@ -84,7 +84,7 @@ No hay barra permanente de herramientas. El mismo tablero sirve para el niño y 
 *Acordado (borrador 0.4), tras probar la 0.3:* cada iteración agregaba algo visible a la pantalla principal, y la app se iba llenando de funciones sin que nadie lo decidiera. El menú fija estas reglas:
 
 1. **Una modalidad a la vez.** Al elegirla, la pantalla muestra solo lo que esa modalidad necesita.
-2. **Cada vez que se abre, la app empieza en Tabla.** No recuerda la última modalidad. El idioma sí se recuerda, porque es una preferencia y no un modo de uso.
+2. **Cada vez que se abre, la app empieza en Tabla.** No recuerda la última modalidad. *(Matiz de la 0.12, sección 2.4: la app instalada abre en Tabla; un enlace, o refrescar la página, abre la modalidad y la operación de la dirección. La modalidad sigue sin guardarse en el dispositivo.)* El idioma sí se recuerda, porque es una preferencia y no un modo de uso.
 3. **Cada función nueva entra como modalidad del menú**, no como un botón más en la pantalla principal. Si no encaja como modalidad, se discute antes de hacerla.
 4. **En la pantalla principal solo está el botón del menú.**
 5. **Los ajustes** no son una modalidad: son la última entrada del menú, después de un separador, con un engranaje. Abren su propio diálogo. Por ahora solo contienen el idioma. *(Ajuste tras probar la 0.6.)*
@@ -107,17 +107,21 @@ Descartado en el borrador 0.5: la galería de siete modalidades del borrador 0.2
 - Lo propio de cada modalidad (la suma construida, el «Revelar», la comparación) vuelve a empezar al elegirla de nuevo.
 - En el Taller, el dibujo es independiente de la selección. *Acordado (borrador 0.8):* el dibujo se guarda en el dispositivo y al volver a Pintar se abre el último en el que trabajó (sección 5.2). Es la única excepción a «la exploración no se guarda».
 
-### 2.4 Rutas y enlaces *(diseño acordado, aplazado)*
+### 2.4 Rutas y enlaces *(acordado en la 0.6, entregado en la 0.12)*
 
-Hoy no hay rutas: al refrescar se vuelve a Tabla y no se puede compartir un enlace a una modalidad u operación. El diseño quedó acordado, pero **no se implementa todavía**. Al niño no le aporta nada, porque usa la app instalada, que abre en Tabla. Compartir enlaces entre padres o docentes es por ahora una suposición sin evidencia de uso real, y lo pendiente en Entender responde mejor a la inquietud original. Se retoma cuando la prueba en familia (0.9) o un caso real de compartir lo pida.
+La modalidad y la operación viajan en la dirección. Así, refrescar la página no pierde lo que se estaba mirando, y se puede compartir un enlace a algo concreto, por ejemplo «Tapar 7 × 8». Se aplazó en la 0.6 por falta de un caso real; ese caso llegó al querer mostrar la app a más gente y recibir sus opiniones.
 
 1. **Ruta con almohadilla (`#`)**, sin librería: funciona en GitHub Pages y sin conexión, porque lo que va después de `#` nunca llega al servidor. Así no hay errores 404 y el service worker no cambia.
-2. **Formato:** `#<modalidad>/<fila>x<columna>`, por ejemplo `#sum/7x6`. Con una sola guía colocada: `#sum/7x` (fila 7) o `#sum/x6` (columna 6). Solo la modalidad también vale: `#cover`. Los nombres van en inglés (`table`, `sum`, `cover`, `swap`) para que el mismo enlace sirva en los dos idiomas. El idioma no viaja en la ruta.
-3. **Una ruta inválida o fuera de rango se ignora:** la app abre en Tabla, sin mensaje de error.
-4. **Historial:** cambiar de modalidad crea una entrada, así que «atrás» vuelve a la modalidad anterior. Mover las guías solo actualiza la dirección, sin crear entradas.
-5. **Lo que no va en la ruta:** el avance de la suma (un enlace a Suma empieza en cero) y el «Revelar» (un enlace a Tapar siempre abre tapado).
-6. **La app instalada sigue abriendo en Tabla,** porque su dirección de inicio no lleva ruta. Al implementarlo, la regla «la app siempre empieza en Tabla y no recuerda la última modalidad» (sección 2.2) pasa a ser «la app instalada abre en Tabla; un enlace puede abrir una modalidad y una operación». La modalidad sigue sin guardarse en `localStorage`.
-7. **Arquitectura prevista:** funciones puras con pruebas en `src/route.ts` para leer la ruta (texto a estado) y escribirla (estado a texto); la conexión con `location` e `history`, en una capa delgada.
+2. **Formato:** `#<modalidad>/<fila>x<columna>`, por ejemplo `#sum/7x6`. Con una sola guía colocada: `#sum/7x` (fila 7) o `#sum/x6` (columna 6). Solo la modalidad también vale: `#cover`. La Tabla sin guías no lleva ruta (dirección limpia). Los nombres van en inglés (`table`, `sum`, `cover`, `swap`, `twins`, `diagonal`, `paint`) para que el mismo enlace sirva en los dos idiomas. El idioma no viaja en la ruta.
+3. **Una ruta inválida o fuera de rango se ignora:** la app abre en Tabla, sin mensaje de error, y la dirección se limpia.
+4. **Historial:** cambiar de modalidad crea una entrada, así que «atrás» vuelve a la modalidad anterior. Mover las guías solo actualiza la dirección, sin crear entradas. Mientras «Otra al azar» hace saltar las guías no se escribe nada: solo la casilla donde frena.
+5. **Un enlace abre la pregunta, nunca la respuesta.** No viajan el avance de la suma (Suma empieza en cero), el «Revelar» (Tapar abre tapado) ni el «Mostrar» de las curiosidades. Refrescar tampoco los conserva. Si un enlace abriera Diagonal ya mostrada, arruinaría el descubrimiento de quien lo recibe.
+6. **Curiosidades** *(0.12)*: en `#twins/3x7` y `#diagonal/4x4` la casilla es la pregunta. Gemelas solo pregunta productos que aparecen dos veces: con otra casilla, o sin ella, sortea una pregunta, como al elegirla en el menú. Diagonal acepta cualquier casilla, porque tocar una también la convierte en la pregunta; sin casilla, sortea un cuadrado.
+7. **Pintar** *(0.12)*: la ruta es solo `#paint`, porque en Pintar las guías se guardan. Se abre la última tabla, como siempre. Lo pintado no viaja: está en el dispositivo. *(Más adelante, si interesa: una tabla pintada cabe en unos 100 caracteres y podría compartirse en el enlace, sin servidor.)*
+8. **La app instalada sigue abriendo en Tabla,** porque su dirección de inicio no lleva ruta. La regla «la app siempre empieza en Tabla» (sección 2.2) pasa a ser «la app instalada abre en Tabla; un enlace puede abrir una modalidad y una operación». La modalidad sigue sin guardarse en `localStorage`.
+9. **Arquitectura:** funciones puras con pruebas en `src/route.ts` (`parseRoute`, `formatRoute` y `openRoute`, que abre la modalidad como el menú). La conexión con `location` e `history` es una capa delgada en `src/main.ts`.
+
+*Propuesta (0.12.1):* una entrada «Compartir» en el menú, junto a los ajustes, con la hoja de compartir del sistema (`navigator.share`) o, si no existe, copiando el enlace. Sin ella, la app instalada no tiene manera de compartir, porque no muestra la barra de direcciones.
 
 ## 3. Entender el resultado
 
@@ -514,6 +518,7 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.10 | **Gemelas**: primera curiosidad con el modelo (pregunta, buscar, «Mostrar», otra pregunta), sección 4.1.1 | Entregada |
 | 0.10.1 | Gemelas: «Imprimir para doblar», una hoja con la tabla grande, la pregunta marcada y la línea de doblez, para comprobar el espejo a contraluz (sección 4.1.1) | Entregada |
 | 0.11 | **Diagonal**: los números cuadrados, con el modelo de curiosidad; «Crecer» agrega la L (saltos impares) y fuera de la diagonal se ve un rectángulo (sección 4.1.2) | En prueba |
+| 0.12 | **Rutas**: la modalidad y la operación en la dirección (`#sum/7x6`); refrescar las conserva, un enlace las abre y «atrás» vuelve a la modalidad anterior (sección 2.4) | En prueba |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
 *Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
@@ -635,12 +640,15 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Pintar: interruptor «Espejo» (simetría izquierda-derecha entre las columnas 5 y 6, en los dos sentidos); activo, botón relleno y eje discontinuo en la tabla; apagado al abrir la app | 0.8 (sección 5.1) |
 | Plan del Taller: 0.8 Pintar y Mis tablas, 0.8.1 Imprimir (de 1 a 4 copias por hoja; absorbe la antigua 0.8.2) | Borrador 0.8; revisión de la 0.8.1 |
 | Panel de Pintar: paleta, goma y espejo arriba; debajo, ↶ ▦ 🖨 solo con iconos, centrados | Revisión de la 0.8.1 (sección 5.3) |
-| Rutas con almohadilla (`#sum/7x6`): modalidad y operación en la dirección; «atrás» vuelve a la modalidad anterior; mover las guías no crea entradas en el historial. **Diseño acordado e implementación aplazada** hasta que la prueba en familia o un caso real de compartir lo pida | 0.6, tras probarla (sección 2.4) |
+| Rutas con almohadilla (`#sum/7x6`): modalidad y operación en la dirección; «atrás» vuelve a la modalidad anterior; mover las guías no crea entradas en el historial. Diseño acordado en la 0.6; **implementado en la 0.12** para mostrar la app a más gente y recibir opiniones | 0.6, tras probarla; 0.12 (sección 2.4) |
+| Un enlace abre la pregunta, nunca la respuesta: no viajan el paso de la suma, «Revelar» ni «Mostrar». En Gemelas la casilla tiene que ser una pregunta válida; en Diagonal vale cualquiera; Pintar es solo `#paint` | 0.12 (sección 2.4) |
 
 ### Propuestas (a la espera de confirmación)
 
 | Propuesta | Sección |
 |---|---|
+| «Compartir» en el menú, junto a los ajustes: hoja de compartir del sistema o copiar el enlace (0.12.1) | 2.4 |
+| Página de presentación aparte (fuera de la app, que sigue abriendo en la tabla) y medios para presentarla: vista previa al compartir, README, videos cortos, capturas, QR | — |
 | Revisar Intercambiar según el modelo de curiosidad (la segunda suma tapada hasta revelarla), después de la prueba en familia | 4, 4.1 |
 | Los patrones candidatos (espejo, tabla del 9, del 5 y del 10, ciclos de la última cifra, impares, vecinos del cuadrado, saltos entre cuadrados, números que no están) se prueban primero pintando, guiados por el adulto. Pasan a ser modalidad solo si despiertan preguntas y el pincel no alcanza | 4.5, 6.1 |
 | Reconsiderar el espejo, ahora como forma de toda la tabla (la diagonal), no como resultado; quizá como espejo diagonal en Pintar | 4.5 |
@@ -656,11 +664,11 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Pregunta | Afecta a |
 |---|---|
 | Posición vertical del tablero en pantallas altas (arriba, centrado o abajo, al alcance del pulgar) | 2.1 |
-| Cuándo implementar las rutas (diseño ya acordado) | 2.4 |
 | ¿«Otra al azar» se queda en Tapar o pasa a una sección propia de juegos? Se decide tras observarlo y si aparecen otros juegos | 3.3 |
 
 ### Historial
 
+- **0.12, rutas:** la modalidad y la operación viajan en la dirección con almohadilla (`#sum/7x6`). Refrescar las conserva, un enlace las abre, «atrás» vuelve a la modalidad anterior y una ruta inválida abre la Tabla. Un enlace nunca revela una respuesta. La app instalada sigue abriendo en la Tabla. Motivo: mostrar la app a más gente y recibir opiniones; se proponen «Compartir» (0.12.1) y una página de presentación aparte.
 - **0.11, Diagonal:** segunda curiosidad con el modelo. «Mostrar» llena con cuadrados desde 1 × 1 hasta la casilla y revela la diagonal (ajuste tras probarla); «Crecer» agrega la L (16 + 9 = 25), hasta 10 × 10; fuera de la diagonal se ve un rectángulo. Gemelas y Diagonal comparten el panel y el estado `shown`. Se aplazan Dobles y Mismo resultado (este último, replanteado como «Rectángulos de 24»).
 - **0.10.1, imprimir para doblar:** en Gemelas, después de «Mostrar», un botón imprime una hoja con la tabla grande, la casilla de la pregunta marcada con un círculo y la línea de doblez sobre la diagonal, desde la esquina del papel. Se dobla la hoja entera y se mira a contraluz.
 - **0.10, Gemelas:** primera curiosidad con el modelo. Pregunta con un producto que aparece dos veces, búsqueda con anillos punteados, «Mostrar» con la gemela y la diagonal, y después cualquier casilla muestra su gemela al instante; «Otra pregunta». Las guías se guardan en esta modalidad.
