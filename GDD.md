@@ -187,7 +187,7 @@ El instrumento digitaliza el método real del niño: apoyar una regla sobre una 
 
 Solo se tapa **el cruce de las guías**: la casilla muestra «?», la franja «7 × 8 = ?» y el lector de pantalla «7 grupos de 8: tapado». Todas las demás casillas siguen visibles como pistas (7 × 7 = 49, entonces 7 × 8 es 7 más). Debajo de la tabla aparece «Revelar». *(Ajuste 0.7.1, por la observación 3 de §1.1):* al revelar, en el lugar del botón aparece la operación con su resultado («7 × 8 = 56», del tamaño de la suma y con un fundido breve), y debajo, más pequeña, la indicación «Mover una guía para otra pregunta». Se descartó reemplazar la indicación: sin ella, el niño no sabe cómo seguir. *(También en 0.7.1):* a veces el niño deja el dedo apoyado sobre «Revelar» mientras piensa. En una pantalla táctil, eso es una pulsación larga: el navegador seleccionaba el texto y, al levantar el dedo, no revelaba. Ahora ningún botón selecciona su texto, y en «Revelar», «−» y «+» (Suma) una pulsación larga que termina sobre el botón también cuenta como toque. Mantener apretado «+» no repite la suma: un paso por cada vez que se levanta el dedo. Mover una guía plantea una pregunta nueva, otra vez tapada. No se recuerda qué casillas se revelaron. El panel no tiene «Cerrar». El reflejo (8 × 7) queda visible a propósito.
 
-**Otra al azar** *(acordado, 0.7.2)*. Junto a «Revelar» hay un segundo botón, «Otra al azar». Al tocarlo, las asas se deslizan de forma irregular por la tabla, cada vez más despacio, durante alrededor de un segundo y medio (seis movimientos), y se detienen en una pregunta nueva, tapada, que nunca es la anterior. Es la pregunta que el niño no eligió: obliga a recordar o deducir, con las vecinas como pista.
+**Otra al azar** *(acordado, 0.7.2; se queda en Tapar, 16/12/2026)*. Junto a «Revelar» hay un segundo botón, «Otra al azar». Al tocarlo, las asas se deslizan de forma irregular por la tabla, cada vez más despacio, durante alrededor de un segundo y medio (seis movimientos), y se detienen en una pregunta nueva, tapada, que nunca es la anterior. Es la pregunta que el niño no eligió: obliga a recordar o deducir, con las vecinas como pista.
 
 - *Ajuste tras probarla (0.7.2):* los saltos bruscos se veían caóticos, así que cada movimiento es un deslizamiento breve (unos 140 ms) de casilla a casilla. Mientras se deslizan, el marco, el «?» y los encabezados activos esperan; aparecen con un fundido cuando las asas se detienen.
 - Cada movimiento es una posición real de las guías, así que el cruce siempre está tapado.
@@ -525,9 +525,9 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.9 | Prueba en familia con la guía de la sección 6.2 y ajustes según lo observado | Aprobada (sin observaciones nuevas registradas) |
 | 0.10 | **Gemelas**: primera curiosidad con el modelo (pregunta, buscar, «Mostrar», otra pregunta), sección 4.1.1 | Entregada |
 | 0.10.1 | Gemelas: «Imprimir para doblar», una hoja con la tabla grande, la pregunta marcada y la línea de doblez, para comprobar el espejo a contraluz (sección 4.1.1) | Entregada |
-| 0.11 | **Diagonal**: los números cuadrados, con el modelo de curiosidad; «Crecer» agrega la L (saltos impares) y fuera de la diagonal se ve un rectángulo (sección 4.1.2) | En prueba |
-| 0.12 | **Rutas**: la modalidad y la operación en la dirección (`#sum/7x6`); refrescar las conserva, un enlace las abre y «atrás» vuelve a la modalidad anterior (sección 2.4) | En prueba |
-| 0.12.1 | **Compartir** en el menú: hoja de compartir del sistema o copiar el enlace; los avisos breves ya no tapan el panel (sección 2.4) | En prueba |
+| 0.11 | **Diagonal**: los números cuadrados, con el modelo de curiosidad; «Crecer» agrega la L (saltos impares) y fuera de la diagonal se ve un rectángulo (sección 4.1.2) | Entregada |
+| 0.12 | **Rutas**: la modalidad y la operación en la dirección (`#sum/7x6`); refrescar las conserva, un enlace las abre y «atrás» vuelve a la modalidad anterior (sección 2.4) | Entregada |
+| 0.12.1 | **Compartir** en el menú: hoja de compartir del sistema o copiar el enlace; los avisos breves ya no tapan el panel (sección 2.4) | Entregada |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
 *Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
@@ -651,6 +651,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Panel de Pintar: paleta, goma y espejo arriba; debajo, ↶ ▦ 🖨 solo con iconos, centrados | Revisión de la 0.8.1 (sección 5.3) |
 | Rutas con almohadilla (`#sum/7x6`): modalidad y operación en la dirección; «atrás» vuelve a la modalidad anterior; mover las guías no crea entradas en el historial. Diseño acordado en la 0.6; **implementado en la 0.12** para mostrar la app a más gente y recibir opiniones | 0.6, tras probarla; 0.12 (sección 2.4) |
 | «Compartir» en el menú: botón redondo con icono, junto al de «Ajustes» (último) en una fila centrada debajo del separador; hoja de compartir del sistema o, si no existe, copiar el enlace; solo el título y el enlace, nunca la operación con su resultado; icono de tres puntos unidos | 0.12.1 (sección 2.4) |
+| «Otra al azar» se queda en Tapar; no hay sección propia de juegos | 16/12/2026 (sección 3.3) |
 | Un enlace abre la pregunta, nunca la respuesta: no viajan el paso de la suma, «Revelar» ni «Mostrar». En Gemelas la casilla tiene que ser una pregunta válida; en Diagonal vale cualquiera; Pintar es solo `#paint` | 0.12 (sección 2.4) |
 
 ### Propuestas (a la espera de confirmación)
@@ -673,10 +674,10 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Pregunta | Afecta a |
 |---|---|
 | Posición vertical del tablero en pantallas altas (arriba, centrado o abajo, al alcance del pulgar) | 2.1 |
-| ¿«Otra al azar» se queda en Tapar o pasa a una sección propia de juegos? Se decide tras observarlo y si aparecen otros juegos | 3.3 |
 
 ### Historial
 
+- **Cierre de 0.11, 0.12 y 0.12.1 (16/12/2026):** Diagonal, Rutas y Compartir quedan validadas tras probarlas, incluido Compartir como botón redondo con icono. «Otra al azar» se queda en Tapar.
 - **0.12.1, compartir:** botón «Compartir» en el menú; tras probarlo, Compartir y Ajustes pasan a ser dos botones redondos con icono en una fila centrada, para no confundirse con las modalidades. Abre la hoja de compartir del sistema o copia el enlace con el aviso «Enlace copiado». Solo viajan el título y el enlace. Los avisos breves se muestran por encima del panel abierto y centrados en su columna, para no tapar sus botones ni la tabla.
 - **0.12, rutas:** la modalidad y la operación viajan en la dirección con almohadilla (`#sum/7x6`). Refrescar las conserva, un enlace las abre, «atrás» vuelve a la modalidad anterior y una ruta inválida abre la Tabla. Un enlace nunca revela una respuesta. La app instalada sigue abriendo en la Tabla. Motivo: mostrar la app a más gente y recibir opiniones; se proponen «Compartir» (0.12.1) y una página de presentación aparte.
 - **0.11, Diagonal:** segunda curiosidad con el modelo. «Mostrar» llena con cuadrados desde 1 × 1 hasta la casilla y revela la diagonal (ajuste tras probarla); «Crecer» agrega la L (16 + 9 = 25), hasta 10 × 10; fuera de la diagonal se ve un rectángulo. Gemelas y Diagonal comparten el panel y el estado `shown`. Se aplazan Dobles y Mismo resultado (este último, replanteado como «Rectángulos de 24»).
