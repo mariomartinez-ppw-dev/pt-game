@@ -39,7 +39,9 @@ interface Option {
  * The current mode's name (left of the strip), the menu button (right) and
  * its dialog: one option per
  * mode, grouped in sections, one mode at a time. Choosing closes the dialog.
- * Settings is the last entry, after a separator: it is not a mode.
+ * After a separator, one centered row of round icon buttons: Share (the link
+ * of what is on screen) and Settings, always the last. Neither is a mode, so
+ * they do not look like one; each carries its accessible name.
  */
 export function createMenu(
   modeLabel: HTMLElement,
@@ -47,6 +49,7 @@ export function createMenu(
   dialog: HTMLDialogElement,
   store: Store,
   onChoose: (mode: Mode) => void,
+  onShare: () => void,
   onSettings: () => void,
 ): Menu {
   button.innerHTML = icons.menu;
@@ -91,16 +94,23 @@ export function createMenu(
 
   const separator = document.createElement('hr');
   separator.className = 'menu-separator';
-  const settings = document.createElement('button');
-  settings.type = 'button';
-  settings.className = 'mode-option menu-settings';
-  settings.innerHTML = `${icons.settings}<span class="mode-text"><span class="mode-name"></span></span>`;
-  const settingsName = settings.querySelector<HTMLElement>('.mode-name')!;
-  settings.addEventListener('click', () => {
-    dialog.close();
-    onSettings();
-  });
-  dialog.append(separator, settings);
+  const tool = (icon: string, action: () => void): HTMLButtonElement => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'menu-tool';
+    button.innerHTML = icon;
+    button.addEventListener('click', () => {
+      dialog.close();
+      action();
+    });
+    return button;
+  };
+  const share = tool(icons.share, onShare);
+  const settings = tool(icons.settings, onSettings);
+  const tools = document.createElement('div');
+  tools.className = 'menu-tools';
+  tools.append(share, settings);
+  dialog.append(separator, tools);
 
   button.addEventListener('click', () => {
     dialog.showModal();
@@ -115,7 +125,8 @@ export function createMenu(
       button.setAttribute('aria-label', t.menuLabel(current));
       title.textContent = t.menu;
       close.setAttribute('aria-label', t.close);
-      settingsName.textContent = t.settings;
+      share.setAttribute('aria-label', t.share);
+      settings.setAttribute('aria-label', t.settings);
       SECTIONS.forEach((section, index) => (sectionTitles[index].textContent = section.title(t)));
       for (const [entry, option] of options) {
         const texts = entryTexts(entry, t);

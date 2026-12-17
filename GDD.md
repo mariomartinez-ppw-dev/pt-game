@@ -87,7 +87,7 @@ No hay barra permanente de herramientas. El mismo tablero sirve para el niño y 
 2. **Cada vez que se abre, la app empieza en Tabla.** No recuerda la última modalidad. *(Matiz de la 0.12, sección 2.4: la app instalada abre en Tabla; un enlace, o refrescar la página, abre la modalidad y la operación de la dirección. La modalidad sigue sin guardarse en el dispositivo.)* El idioma sí se recuerda, porque es una preferencia y no un modo de uso.
 3. **Cada función nueva entra como modalidad del menú**, no como un botón más en la pantalla principal. Si no encaja como modalidad, se discute antes de hacerla.
 4. **En la pantalla principal solo está el botón del menú.**
-5. **Los ajustes** no son una modalidad: son la última entrada del menú, después de un separador, con un engranaje. Abren su propio diálogo. Por ahora solo contienen el idioma. *(Ajuste tras probar la 0.6.)*
+5. **Los ajustes** no son una modalidad: son la última entrada del menú, después de un separador, con un engranaje. *(Desde la 0.12.1, Compartir y Ajustes son botones redondos con icono, en una fila centrada debajo del separador, para no parecer modalidades.)* Abren su propio diálogo. Por ahora solo contienen el idioma. *(Ajuste tras probar la 0.6.)*
 6. **Lista con un icono, un nombre y una pista por modalidad.** Las miniaturas de la tabla se considerarán si la lista crece.
 7. Al cambiar de modalidad se conserva la operación seleccionada.
 8. *(Ajuste tras probar la 0.5.)* Ninguna modalidad tiene «Cerrar» en su panel: se cambia de modalidad solo desde el menú.
@@ -121,7 +121,15 @@ La modalidad y la operación viajan en la dirección. Así, refrescar la página
 8. **La app instalada sigue abriendo en Tabla,** porque su dirección de inicio no lleva ruta. La regla «la app siempre empieza en Tabla» (sección 2.2) pasa a ser «la app instalada abre en Tabla; un enlace puede abrir una modalidad y una operación». La modalidad sigue sin guardarse en `localStorage`.
 9. **Arquitectura:** funciones puras con pruebas en `src/route.ts` (`parseRoute`, `formatRoute` y `openRoute`, que abre la modalidad como el menú). La conexión con `location` e `history` es una capa delgada en `src/main.ts`.
 
-*Propuesta (0.12.1):* una entrada «Compartir» en el menú, junto a los ajustes, con la hoja de compartir del sistema (`navigator.share`) o, si no existe, copiando el enlace. Sin ella, la app instalada no tiene manera de compartir, porque no muestra la barra de direcciones.
+**Compartir** *(acordado, entrega 0.12.1)*: un botón del menú, después del separador. *(Ajuste tras probarla: Compartir y Ajustes son dos botones redondos, solo con icono y de 3rem para el dedo, en una fila centrada. Como entradas de texto se confundían con las modalidades. Cada uno tiene su nombre accesible, y Ajustes sigue siendo el último.)* La app instalada no muestra la barra de direcciones, así que sin ella no habría manera de compartir un enlace.
+
+- En el teléfono abre la **hoja de compartir del sistema** (`navigator.share`). Cerrarla sin elegir no hace nada.
+- Donde no existe, **copia el enlace** y muestra «Enlace copiado». Si tampoco se puede copiar, dice «No se pudo compartir el enlace», sin la marca ✓.
+- Se envían solo el título de la app y el enlace. Nunca va un texto con la operación: «7 × 8 = 56» revelaría la respuesta (punto 5).
+- La app no envía nada a ningún servidor: comparte la persona, con la aplicación que elija.
+- Desde Pintar se comparte `#paint`, y quien lo abre ve su propia última tabla (punto 7).
+- Solo funciona en conexiones seguras (HTTPS o `localhost`): no en `npm run dev -- --host` desde el teléfono.
+- Los avisos breves («Disponible sin conexión», «Enlace copiado») aparecen centrados en la columna del panel y por encima del panel abierto, así nunca tapan sus botones ni la tabla. *(Ajuste 0.12.1: antes podían tapar los botones de la barra inferior.)*
 
 ## 3. Entender el resultado
 
@@ -519,6 +527,7 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.10.1 | Gemelas: «Imprimir para doblar», una hoja con la tabla grande, la pregunta marcada y la línea de doblez, para comprobar el espejo a contraluz (sección 4.1.1) | Entregada |
 | 0.11 | **Diagonal**: los números cuadrados, con el modelo de curiosidad; «Crecer» agrega la L (saltos impares) y fuera de la diagonal se ve un rectángulo (sección 4.1.2) | En prueba |
 | 0.12 | **Rutas**: la modalidad y la operación en la dirección (`#sum/7x6`); refrescar las conserva, un enlace las abre y «atrás» vuelve a la modalidad anterior (sección 2.4) | En prueba |
+| 0.12.1 | **Compartir** en el menú: hoja de compartir del sistema o copiar el enlace; los avisos breves ya no tapan el panel (sección 2.4) | En prueba |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
 *Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
@@ -641,13 +650,13 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Plan del Taller: 0.8 Pintar y Mis tablas, 0.8.1 Imprimir (de 1 a 4 copias por hoja; absorbe la antigua 0.8.2) | Borrador 0.8; revisión de la 0.8.1 |
 | Panel de Pintar: paleta, goma y espejo arriba; debajo, ↶ ▦ 🖨 solo con iconos, centrados | Revisión de la 0.8.1 (sección 5.3) |
 | Rutas con almohadilla (`#sum/7x6`): modalidad y operación en la dirección; «atrás» vuelve a la modalidad anterior; mover las guías no crea entradas en el historial. Diseño acordado en la 0.6; **implementado en la 0.12** para mostrar la app a más gente y recibir opiniones | 0.6, tras probarla; 0.12 (sección 2.4) |
+| «Compartir» en el menú: botón redondo con icono, junto al de «Ajustes» (último) en una fila centrada debajo del separador; hoja de compartir del sistema o, si no existe, copiar el enlace; solo el título y el enlace, nunca la operación con su resultado; icono de tres puntos unidos | 0.12.1 (sección 2.4) |
 | Un enlace abre la pregunta, nunca la respuesta: no viajan el paso de la suma, «Revelar» ni «Mostrar». En Gemelas la casilla tiene que ser una pregunta válida; en Diagonal vale cualquiera; Pintar es solo `#paint` | 0.12 (sección 2.4) |
 
 ### Propuestas (a la espera de confirmación)
 
 | Propuesta | Sección |
 |---|---|
-| «Compartir» en el menú, junto a los ajustes: hoja de compartir del sistema o copiar el enlace (0.12.1) | 2.4 |
 | Página de presentación aparte (fuera de la app, que sigue abriendo en la tabla) y medios para presentarla: vista previa al compartir, README, videos cortos, capturas, QR | — |
 | Revisar Intercambiar según el modelo de curiosidad (la segunda suma tapada hasta revelarla), después de la prueba en familia | 4, 4.1 |
 | Los patrones candidatos (espejo, tabla del 9, del 5 y del 10, ciclos de la última cifra, impares, vecinos del cuadrado, saltos entre cuadrados, números que no están) se prueban primero pintando, guiados por el adulto. Pasan a ser modalidad solo si despiertan preguntas y el pincel no alcanza | 4.5, 6.1 |
@@ -668,6 +677,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.12.1, compartir:** botón «Compartir» en el menú; tras probarlo, Compartir y Ajustes pasan a ser dos botones redondos con icono en una fila centrada, para no confundirse con las modalidades. Abre la hoja de compartir del sistema o copia el enlace con el aviso «Enlace copiado». Solo viajan el título y el enlace. Los avisos breves se muestran por encima del panel abierto y centrados en su columna, para no tapar sus botones ni la tabla.
 - **0.12, rutas:** la modalidad y la operación viajan en la dirección con almohadilla (`#sum/7x6`). Refrescar las conserva, un enlace las abre, «atrás» vuelve a la modalidad anterior y una ruta inválida abre la Tabla. Un enlace nunca revela una respuesta. La app instalada sigue abriendo en la Tabla. Motivo: mostrar la app a más gente y recibir opiniones; se proponen «Compartir» (0.12.1) y una página de presentación aparte.
 - **0.11, Diagonal:** segunda curiosidad con el modelo. «Mostrar» llena con cuadrados desde 1 × 1 hasta la casilla y revela la diagonal (ajuste tras probarla); «Crecer» agrega la L (16 + 9 = 25), hasta 10 × 10; fuera de la diagonal se ve un rectángulo. Gemelas y Diagonal comparten el panel y el estado `shown`. Se aplazan Dobles y Mismo resultado (este último, replanteado como «Rectángulos de 24»).
 - **0.10.1, imprimir para doblar:** en Gemelas, después de «Mostrar», un botón imprime una hoja con la tabla grande, la casilla de la pregunta marcada con un círculo y la línea de doblez sobre la diagonal, desde la esquina del papel. Se dobla la hoja entera y se mira a contraluz.

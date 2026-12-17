@@ -287,11 +287,13 @@ body {
   background: var(--parked);
 }
 
-/* One-time "available offline" note, in the empty space below the board. */
+/* Brief notes ("available offline", "link copied") below the board, above
+   the mode's panel when one is open, centered on the side column
+   (--status-above and --status-x, set when shown). */
 .status {
   position: fixed;
-  left: 50%;
-  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: var(--status-x, 50%);
+  bottom: max(1rem, env(safe-area-inset-bottom), calc(var(--status-above, 0px) + 0.75rem));
   transform: translateX(-50%);
   margin: 0;
   padding: 0.5rem 1rem;
@@ -306,6 +308,11 @@ body {
   content: '✓ ';
   color: var(--accent);
   font-weight: 700;
+}
+
+/* A failure says so in words: no check mark. */
+.status[data-failed]::before {
+  content: none;
 }
 
 .visually-hidden {
@@ -977,8 +984,30 @@ button:focus-visible {
   opacity: 0.4;
 }
 
-.menu-settings {
-  min-height: 3rem;
+/* Share and Settings: round icon buttons in one centered row, below the
+   modes and unlike them. Each is 3rem across, room for a finger. */
+.menu-tools {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.menu-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0.1rem solid transparent;
+  border-radius: 999px;
+  background: var(--header-bg);
+  color: var(--accent);
+}
+
+.menu-tool .icon {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .menu-section {

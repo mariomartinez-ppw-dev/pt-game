@@ -11,6 +11,7 @@ import { createPrintDialog } from './print';
 import { loadPrefs, savePrefs } from './prefs';
 import { registerServiceWorker } from './pwa';
 import { renderResult } from './result';
+import { shareLink } from './share';
 import { formatRoute, openRoute, parseRoute } from './route';
 import { createSettings } from './settings';
 import { createStore, startDiagonal, startTwins, type State } from './state';
@@ -105,6 +106,7 @@ const menu = createMenu(
       diagonal.focus();
     }
   },
+  () => share(),
   () => settings.open(),
 );
 
@@ -169,12 +171,36 @@ window.addEventListener('hashchange', followAddress);
 render();
 document.querySelector<HTMLElement>('.app')!.hidden = false;
 
-// Shown once, only after every essential file is cached. Tap or wait to dismiss.
+// Brief notes in the empty space below the board. Tap or wait to dismiss.
 const STATUS_DURATION_MS = 6000;
 const statusEl = $('#status');
+let statusTimer: ReturnType<typeof setTimeout> | undefined;
 statusEl.addEventListener('click', () => (statusEl.hidden = true));
-registerServiceWorker(() => {
-  statusEl.textContent = t.offlineReady;
+
+function showStatus(text: string, failed = false): void {
+  clearTimeout(statusTimer);
+  // Centered on the side column (the whole width in portrait, the right
+  // column in landscape) and above the mode's panel, if one is open: the note
+  // never covers the board or the panel's buttons.
+  const side = $('.explain').getBoundingClientRect();
+  const panel = [...document.querySelectorAll<HTMLElement>('.explain > section')].find(
+    (el) => !el.hidden && el.offsetHeight > 0,
+  );
+  const above = panel ? window.innerHeight - panel.getBoundingClientRect().top : 0;
+  statusEl.style.setProperty('--status-x', side.width ? `${side.left + side.width / 2}px` : '50%');
+  statusEl.style.setProperty('--status-above', `${Math.max(0, above)}px`);
+  statusEl.toggleAttribute('data-failed', failed);
   statusEl.hidden = false;
-  setTimeout(() => (statusEl.hidden = true), STATUS_DURATION_MS);
-});
+  statusEl.textContent = text;
+  statusTimer = setTimeout(() => (statusEl.hidden = true), STATUS_DURATION_MS);
+}
+
+// "Share" in the menu: the link of what is on screen, route included (GDD §2.4).
+async function share(): Promise<void> {
+  const outcome = await shareLink(t.appTitle, location.href, navigator);
+  if (outcome === 'copied') showStatus(t.linkCopied);
+  if (outcome === 'failed') showStatus(t.shareFailed, true);
+}
+
+// Shown once, only after every essential file is cached.
+registerServiceWorker(() => showStatus(t.offlineReady));
