@@ -19,7 +19,7 @@ Las modalidades del menú se organizan en tres secciones, en este orden:
 
 | Sección | Para qué sirve | Modalidades |
 |---|---|---|
-| **Entender el resultado** | Resolver la operación y ver de otra forma cómo se obtiene | Tabla, Suma (pestañas Números y Cuadrados), Tapar, División |
+| **Entender el resultado** | Resolver la operación y ver de otra forma cómo se obtiene | Tabla, Suma (pestañas Números y Cuadrados), Tapar, Construir, División |
 | **Curiosidades** | Propiedades y regularidades de la tabla: interesantes, pero no responden «¿cómo se obtiene?» | Intercambiar (conmutatividad), Gemelas (la tabla es un espejo), Diagonal (números cuadrados), Mismo resultado, Múltiplos, Comparar filas y columnas, Diagonal |
 | **Taller** | Decorar la tabla con colores y llevársela impresa | Pintar (con «Mis tablas» e «Imprimir» en su panel) |
 
@@ -128,7 +128,7 @@ No hay barra permanente de herramientas. El mismo tablero sirve para el niño y 
 
 *Acordado (borrador 0.5):* el menú se divide en las **tres secciones** de la sección 1 (Entender el resultado, Curiosidades, Taller), cada una con su título. Tabla va primero, dentro de Entender. *Acordado (0.6):* las tres secciones se muestran siempre, aunque alguna todavía no tenga modalidades disponibles. Las modalidades futuras ya planificadas aparecían desactivadas, con la etiqueta «Próximamente» (Pintar e Imprimir en el Taller), para ver desde ya la estructura completa. *Acordado en el borrador 0.8:* Imprimir deja de ser una entrada del menú y pasa al panel de Pintar (sección 5); con Pintar entregada, ya no queda ninguna entrada «Próximamente», y el aviso se retiró del código hasta que vuelva a hacer falta. Las secciones se muestran siempre desplegadas; si no caben en la pantalla, el menú se desplaza.
 
-Descartado en el borrador 0.5: la galería de siete modalidades del borrador 0.2 (Clásica, Reglas, Comparar, Patrones, Fichas, Áreas, Dedos). Clásica y Reglas son hoy la Tabla con guías; Áreas pasa a ser Grupos (hoy la pestaña Cuadrados de Suma, sección 3.4); Dedos es redundante con las guías; Patrones se reparte en Curiosidades; Fichas espera (sección 6). También se descarta el carrusel «Ver de otra forma» con «Anterior» y «Siguiente»: cada representación es una modalidad de Entender y se elige en el menú. *(Matiz acordado en 0.7: las pestañas Números y Cuadrados de Suma no reviven el carrusel. Son dos vistas del **mismo recorrido**, comparten el paso y se eligen directamente, sin «Anterior» ni «Siguiente»; sección 3.4.)*
+Descartado en el borrador 0.5: la galería de siete modalidades del borrador 0.2 (Clásica, Reglas, Comparar, Patrones, Fichas, Áreas, Dedos). Clásica y Reglas son hoy la Tabla con guías; Áreas pasa a ser Grupos (hoy la pestaña Cuadrados de Suma, sección 3.4); Dedos es redundante con las guías; Patrones se reparte en Curiosidades; Fichas espera (sección 6). *(0.15: Fichas vuelve como Construir, sección 3.5.)* También se descarta el carrusel «Ver de otra forma» con «Anterior» y «Siguiente»: cada representación es una modalidad de Entender y se elige en el menú. *(Matiz acordado en 0.7: las pestañas Números y Cuadrados de Suma no reviven el carrusel. Son dos vistas del **mismo recorrido**, comparten el paso y se eligen directamente, sin «Anterior» ni «Siguiente»; sección 3.4.)*
 
 *Acordado (0.8, tras probarla en el teléfono):* **los paneles de las modalidades (Suma, Tapar, Intercambiar y Pintar) van pegados al borde inferior**, de lado a lado, con las esquinas redondeadas solo arriba, como una barra de herramientas. Su relleno respeta la barra de gestos del teléfono, y en pantallas anchas el contenido se centra en unos 30rem. En horizontal, el panel ocupa la parte de abajo de la columna derecha, hasta el borde.
 
@@ -136,14 +136,14 @@ Descartado en el borrador 0.5: la galería de siete modalidades del borrador 0.2
 
 - La operación seleccionada (las dos guías) se conserva siempre.
 - Lo propio de cada modalidad (la suma construida, el «Revelar», la comparación) vuelve a empezar al elegirla de nuevo.
-- En el Taller, el dibujo es independiente de la selección. *Acordado (borrador 0.8):* el dibujo se guarda en el dispositivo y al volver a Pintar se abre el último en el que trabajó (sección 5.2). Es la única excepción a «la exploración no se guarda».
+- En el Taller, el dibujo es independiente de la selección. *Acordado (borrador 0.8):* el dibujo se guarda en el dispositivo y al volver a Pintar se abre el último en el que trabajó (sección 5.2). Es una excepción a «la exploración no se guarda». *(0.15: la otra es la construcción Libre de Construir, sección 3.5.)*
 
 ### 2.4 Rutas y enlaces *(acordado en la 0.6, entregado en la 0.12)*
 
 La modalidad y la operación viajan en la dirección. Así, refrescar la página no pierde lo que se estaba mirando, y se puede compartir un enlace a algo concreto, por ejemplo «Tapar 7 × 8». Se aplazó en la 0.6 por falta de un caso real; ese caso llegó al querer mostrar la app a más gente y recibir sus opiniones.
 
 1. **Ruta con almohadilla (`#`)**, sin librería: funciona en GitHub Pages y sin conexión, porque lo que va después de `#` nunca llega al servidor. Así no hay errores 404 y el service worker no cambia.
-2. **Formato:** `#<modalidad>/<fila>x<columna>`, por ejemplo `#sum/7x6`. Con una sola guía colocada: `#sum/7x` (fila 7) o `#sum/x6` (columna 6). Solo la modalidad también vale: `#cover`. La Tabla sin guías no lleva ruta (dirección limpia). Los nombres van en inglés (`table`, `sum`, `cover`, `swap`, `twins`, `diagonal`, `paint`) para que el mismo enlace sirva en los dos idiomas. El idioma no viaja en la ruta.
+2. **Formato:** `#<modalidad>/<fila>x<columna>`, por ejemplo `#sum/7x6`. Con una sola guía colocada: `#sum/7x` (fila 7) o `#sum/x6` (columna 6). Solo la modalidad también vale: `#cover`. La Tabla sin guías no lleva ruta (dirección limpia). Los nombres van en inglés (`table`, `sum`, `cover`, `build`, `swap`, `twins`, `diagonal`, `paint`) para que el mismo enlace sirva en los dos idiomas. El idioma no viaja en la ruta.
 3. **Una ruta inválida o fuera de rango se ignora:** la app abre en Tabla, sin mensaje de error, y la dirección se limpia.
 4. **Historial:** cambiar de modalidad crea una entrada, así que «atrás» vuelve a la modalidad anterior. Mover las guías solo actualiza la dirección, sin crear entradas. Mientras «Otra al azar» hace saltar las guías no se escribe nada: solo la casilla donde frena.
 5. **Un enlace abre la pregunta, nunca la respuesta.** No viajan el avance de la suma (Suma empieza en cero), el «Revelar» (Tapar abre tapado) ni el «Mostrar» de las curiosidades. Refrescar tampoco los conserva. Si un enlace abriera Diagonal ya mostrada, arruinaría el descubrimiento de quien lo recibe.
@@ -255,11 +255,53 @@ Descartado por ahora: tapar toda la tabla y que el adulto elija qué casillas ta
 
 Más adelante: contar uno a uno tocando los cuadrados, si la prueba lo pide. Al intercambiar factores el rectángulo gira; eso pertenece a la curiosidad Intercambiar.
 
-*Acordado (0.7):* Suma se queda con **dos pestañas**. Saltos no entra como tercera pestaña (sección 3.5).
+*Acordado (0.7):* Suma se queda con **dos pestañas**. Saltos no entra como tercera pestaña (sección 3.6).
 
 *Descartado en 0.7:* un panel con puntos debajo de la tabla (opción B), porque compite con la tabla por el espacio y con 10 × 10 los puntos son pequeños; y las dos vistas a la vez sin pestañas, para no saturar la tabla.
 
-### 3.5 Más adelante en Entender
+### 3.5 Construir *(acordado, entregas 0.15.x)*
+
+Inspirada en el tablero pitagórico Montessori: la tabla aparece **vacía** y el niño la reconstruye colocando fichas con los productos. Va en **Entender**, junto a Tapar, porque es lo mismo que Tapar con muchos huecos: obtener cada resultado antes de verlo. No es Taller (el niño no la transforma a su gusto) ni una curiosidad. Sin puntos, cronómetro ni partida: se deja cuando se quiere y se retoma después.
+
+**Pantalla.** Las casillas son huecos (los encabezados se ven siempre). Debajo de la tabla, el panel tiene una **bandeja** de fichas y los botones «Comprobar» y «Desarmar». Una píldora (sección 2.2, regla 11) elige **Libre | Tabla del…**.
+
+- **Bandeja.** Una **pila por valor distinto**: 42 pilas en orden ascendente (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12…), en 7 columnas en vertical y 9 en horizontal. Fichas de 44 px. Cada pila tiene tantas fichas como casillas con ese producto: ninguna pasa de 4 (el 24 tiene 4; el 49, 1). Una sola organización, sin agrupar por decenas; se revisa con el niño.
+- **Cuántas quedan.** Lo dice la **altura de la pila** (capas visibles), sin contador numérico por ahora. El lector de pantalla dice «24, quedan 3». Una pila agotada deja su **silueta discontinua** en el mismo lugar: nada se mueve, así el niño encuentra cada número siempre en el mismo sitio.
+- **Si no cabe** *(confirmado al empezar la 0.15)*: en un teléfono típico en vertical, cabecera, tabla, seis filas de bandeja y botones suman unos 790 px. En pantallas pequeñas las fichas bajan a 40 px y, si aun así no cabe, **solo la bandeja se desplaza por dentro**. La tabla nunca se desplaza (sección 2.1). Se revisa en el teléfono en la 0.15.2.
+
+**Colocar.**
+
+- **Validación por valor:** una ficha de 24 vale en **cualquier** hueco cuyo producto sea 24 (3 × 8, 4 × 6, 6 × 4 u 8 × 3). Reconocer posiciones equivalentes es parte del descubrimiento.
+- **Dos formas, sin interruptor:** arrastrar una ficha hasta un hueco, o tocar una pila y después un hueco. Teclado: las flechas recorren la bandeja y la tabla, y Enter toma o coloca. **Tocar una ficha puesta la devuelve a su pila.**
+- **Imán al arrastrar:** la ficha flota **por encima del dedo** (el dedo no la tapa) y la atrae el **hueco libre más cercano**, **nunca solo el correcto**: el imán ayuda a apuntar, no a responder. El hueco destino se marca con las guías (fila y columna) y la franja dice «4 × 6», sin el producto.
+- **Al colocar:** dos trazos de color salen de la esquina superior izquierda de la casilla, uno por el borde de arriba y otro por el de la izquierda, y se juntan en la esquina opuesta. El trazo recorre **solo los bordes de esa casilla** *(confirmado al empezar la 0.15)*. Después la ficha se asienta y la casilla queda como en la tabla original. Es igual para un acierto y para un error: colocar no dice nada sobre si está bien.
+- **Sin aviso inmediato** de acierto o error. Comprobar es una decisión del niño, como «Revelar» en Tapar.
+- Las guías no se mueven tocando: en Construir, tocar coloca o quita fichas (como en Pintar, las guías solo aparecen para marcar el hueco destino).
+
+**Comprobar.** Al tocar «Comprobar», **todas** las fichas puestas se levantan y tiemblan un instante (menos de 0,5 s). Las equivocadas **caen con física real** y vuelven a su pila; las demás se asientan. El hueco que queda vacío es la marca del error: **sin rojo ni ✕**, y sin decir cuántas estaban mal. Que tiemblen todas evita señalar las equivocadas antes de tiempo.
+
+**Desarmar.** No es «Deshacer»: vacía la tabla. Todas las fichas caen con física y vuelven a sus pilas. Pide **confirmación en el mismo lugar**, como «Eliminar» en Mis tablas (sección 5.2), sin un diálogo encima.
+
+**Movimiento reducido:** sin temblor ni física; las fichas se desvanecen y vuelven a su pila.
+
+**Sin sonido** en la primera versión *(confirmado al empezar la 0.15)*, tampoco al caer. Nada depende del sonido.
+
+**Modos de la píldora.**
+
+- **Libre:** toda la tabla vacía y las 100 fichas en la bandeja. Se guarda **una sola construcción** en el dispositivo, sola, sin versiones ni galería: al volver a Construir sigue como quedó.
+- **Tabla del n** *(entrega 0.15.6)*: se elige n (de 1 a 10). Solo la fila n tiene huecos, y en la bandeja solo están sus fichas. El resto de la tabla queda **vacío y sin huecos**, para que la columna n no dé las respuestas. **No se guarda** y no toca la construcción Libre: siempre empieza de cero *(confirmado al empezar la 0.15)*.
+
+**Regla de ocultación.** En Construir, `cellView` muestra un hueco o **el valor de la ficha puesta**, nunca el producto real: ni la casilla, ni la franja, ni ARIA revelan qué va en un hueco. Una ficha equivocada se lee con su propio valor.
+
+**Ruta:** solo `#build`, como Pintar: la construcción está en el dispositivo y un enlace no la lleva (sección 2.4).
+
+**Física.** Se usa **Matter.js**, incluida en la app (sin CDN), cargada solo al entrar en Construir y guardada por el service worker, así funciona sin conexión. Es la primera librería que se carga en la app publicada; se justifica porque una caída creíble escrita a mano costaría mucho más.
+
+*Descartado:* sacudir el teléfono para tirar fichas (depende de un gesto y de sensores, y se activa sin querer); el contador numérico en cada pila y la bandeja por decenas, por ahora.
+
+*Por observar en la prueba:* ¿lee cuántas quedan por la altura de la pila? (si no, contador); ¿busca mucho en la bandeja? (si sí, probar decenas); ¿pide un sonido de caída?
+
+### 3.6 Más adelante en Entender
 
 *Descartado (0.7):* **Saltos** (cuatro saltos de seis sobre una recta que empieza en cero). La pestaña Cuadrados ya explica la suma de forma muy intuitiva y sobre la propia tabla. La recta no cabe en la tabla: en un panel aparte competiría con ella por el espacio, como la opción B que se descartó. Se reconsidera solo si la escuela usa la recta numérica para multiplicar.
 
@@ -493,15 +535,14 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
 
 | Idea | Interacción propuesta | Sección probable | Qué conviene observar |
 |---|---|---|---|
-| Fichas inspiradas en Montessori | Retirar productos y reconstruir la tabla | Por decidir | Si reconoce posiciones equivalentes |
 | Preparar actividad | Aplicar con un toque la configuración de una actividad de la sección 6.1 | Por decidir | Si el adulto la usa |
 | De la curiosidad al pincel | La curiosidad muestra el patrón ya marcado, con su pregunta. Después, el niño lo **reproduce pintando** en el Taller, sin que se lo marquen. Por ejemplo, un botón «Pintarlo yo» que abre una tabla nueva en Pintar | Curiosidades → Taller | Si después de ver un patrón quiere reproducirlo, o si prefiere descubrirlo pintando desde el principio |
 
-Resueltas: **Contar de n en n** (mostrar los valores intermedios del recorrido) ya está en la pestaña Números de Suma (sección 3.2): cada «+» marca en la fila el siguiente subtotal (3, 6, 9, 12). La Tabla sigue sin mostrarlos (sección 3.1), así que Suma es el puente entre contar casillas y sumar. Falta observar si el niño la usa así.
+Resueltas: **Fichas inspiradas en Montessori** pasa a ser la modalidad Construir (sección 3.5, entregas 0.15.x). **Contar de n en n** (mostrar los valores intermedios del recorrido) ya está en la pestaña Números de Suma (sección 3.2): cada «+» marca en la fila el siguiente subtotal (3, 6, 9, 12). La Tabla sigue sin mostrarlos (sección 3.1), así que Suma es el puente entre contar casillas y sumar. Falta observar si el niño la usa así.
 
-Descartadas: **Saltos** (recta numérica, sección 3.5) y **Seguimiento con dos dedos** (redundante con las guías), **Ventanas reversibles** (redundante con Tapar) y **Lápices de colores** como instrumento aparte (es el Taller).
+Descartadas: **Saltos** (recta numérica, sección 3.6) y **Seguimiento con dos dedos** (redundante con las guías), **Ventanas reversibles** (redundante con Tapar) y **Lápices de colores** como instrumento aparte (es el Taller).
 
-**Fichas extraíbles.** El adulto elige qué casillas vaciar. Cada producto retirado genera una ficha en la bandeja. El niño arrastra una ficha o la toca y después toca su destino. Una ficha de 24 sirve en cualquier hueco cuyo producto sea 24. La validación se hace por valor.
+**Fichas extraíbles** *(resuelta en la 0.15 como Construir, sección 3.5)*. Se conservan la bandeja, arrastrar o tocar y después tocar el destino, y la validación por valor. No entra que el adulto elija qué casillas vaciar: «Tabla del n» cubre el caso de una fila, y se reconsidera si la prueba lo pide.
 
 ### 6.1 Actividades breves para hacer juntos
 
@@ -572,6 +613,13 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.14.2 | La línea de la diagonal se corta alrededor del número; la L de Diagonal un poco más rápida; panel de Pintar más grande en horizontal (secciones 4.1.1, 4.1.2 y 5.1) | Revisada (observación 9) |
 | 0.14.3 | Pintar: los botones vuelven a 44 px en horizontal; la tabla es la protagonista (sección 5.1) | Aprobada |
 | 0.14.4 | Diagonal: la L crece y se va con la misma transición que Cuadrados en Suma (sección 4.1.2) | Aprobada |
+| 0.15.0 | Solo documento: Construir en el GDD (secciones 3.5, 6 y 9) y en CLAUDE.md | Aprobada |
+| 0.15.1 | Construir: lógica pura y estado (`src/build.ts`: fichas por valor, colocar, quitar, comprobar, desarmar), `cellView` sin revelar el producto, guardado de la construcción Libre. Pruebas | — |
+| 0.15.2 | Construir: panel con la píldora «Libre \| Tabla del…», «Comprobar» y «Desarmar»; bandeja con pilas y siluetas; colocar por toque y teclado | — |
+| 0.15.3 | Construir: arrastre con imán al hueco libre más cercano | — |
+| 0.15.4 | Construir: animación al colocar (trazo por los bordes de la casilla) | — |
+| 0.15.5 | Construir: Comprobar y Desarmar con física (Matter.js, carga diferida) | — |
+| 0.15.6 | Construir: Tabla del n (solo la fila n tiene huecos) | — |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
 *Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
@@ -585,14 +633,14 @@ TypeScript sin framework, con pocas capas:
 - **Selector `cellView(state, r, c)`:** la única fuente de lo que muestra cada casilla (número o «?», marcas, recorrido, seleccionada). La tabla, la franja, las etiquetas ARIA y las explicaciones leen el producto **solo** a través de él. Así la regla de ocultación se garantiza en un único lugar.
 - **Presentación:** las celdas se crean una sola vez y después solo se actualizan sus atributos `data-*`. El aspecto lo resuelve el CSS.
 - **Instrumentos:** traducen Pointer Events y teclado en acciones.
-- **Preferencias:** separadas de la exploración, en `localStorage` con número de versión. Los dibujos del Taller se guardan aparte, también con versión (`pt-game:drawings`, sección 5.2).
+- **Preferencias:** separadas de la exploración, en `localStorage` con número de versión. Los dibujos del Taller se guardan aparte, también con versión (`pt-game:drawings`, sección 5.2), y la construcción Libre de Construir también (`pt-game:build`, sección 3.5).
 
 No se crean abstracciones (registros de modalidades, plugins) hasta que haya tres casos reales. Con las tres secciones, la lista del menú pasa a ser datos (sección y modalidades); sigue sin hacer falta un registro.
 
 ### Reglas técnicas
 
 - Separar los factores reales, la selección, la visibilidad de las casillas y la presentación. Calcular cada producto a partir de sus dos factores.
-- Incluir manifiesto, iconos y un service worker que guarde todos los recursos esenciales. Evitar fuentes, bibliotecas y servicios externos en tiempo de ejecución. Se usan fuentes del sistema. El service worker lo genera `vite-plugin-pwa` al compilar. El registro está escrito a mano (`src/pwa.ts`).
+- Incluir manifiesto, iconos y un service worker que guarde todos los recursos esenciales. Evitar fuentes y servicios externos en tiempo de ejecución. Se usan fuentes del sistema. *(0.15:)* una biblioteca solo entra si simplifica de verdad, se justifica y se acuerda, va incluida en la app (nunca desde un CDN) y se carga solo donde se usa; la primera es Matter.js en Construir (sección 3.5). El service worker lo genera `vite-plugin-pwa` al compilar. El registro está escrito a mano (`src/pwa.ts`).
 - Textos de la interfaz en `src/i18n/es.ts` y `src/i18n/en.ts`, con tipos que avisan si falta una clave. No hay textos visibles en el código y no se usa librería de traducción.
 - Colores como variables CSS con `light-dark()` y `color-scheme: light dark`. Cada elemento visual se comprueba en los dos temas. La hoja de impresión usa siempre colores claros.
 - Las guías usan `touch-action: none` solo en las zonas que se arrastran, además de captura del puntero y ajuste a cada casilla.
@@ -641,7 +689,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | `vite-plugin-pwa` como dependencia de desarrollo; registro del service worker escrito a mano | 0.2 |
 | Suma: tarjeta que empieza en cero, con «+» y «−»; sin carrusel | 0.3 |
 | La tabla manda en tamaño: casillas más grandes, y suma y resultado a unas 1.4 veces los números de la tabla; tarjeta de la suma compacta | 0.3, tras probarla |
-| Suma tiene solo dos pestañas (Números y Cuadrados). Se descartan Saltos y sumar con el total tapado; «Contar de n en n» queda resuelta por Números | 0.7 (secciones 3.3, 3.4, 3.5 y 6) |
+| Suma tiene solo dos pestañas (Números y Cuadrados). Se descartan Saltos y sumar con el total tapado; «Contar de n en n» queda resuelta por Números | 0.7 (secciones 3.3, 3.4, 3.6 y 6) |
 | ~~Dirección de la suma: convención «fila = grupos» (baja por la columna)~~ Reemplazada por la propuesta de 0.6: la suma recorre la fila | 0.3 |
 | La pantalla principal es solo la tabla con las guías; toda función es una modalidad opcional del menú | Borrador 0.4 |
 | Menú: una modalidad a la vez; la app siempre empieza en Tabla, sin recordar la última modalidad | Borrador 0.4 |
@@ -713,6 +761,12 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Tabla siempre completa en pantalla, sin zoom ni desplazamiento, en la primera versión | 19/12/2026 (sección 2.1) |
 | Quitar «Pares e impares» de Múltiplos de 2; los impares se prueban como patrón propio, pintando | 19/12/2026 (secciones 4.3 y 4.5) |
 | Un enlace abre la pregunta, nunca la respuesta: no viajan el paso de la suma, «Revelar» ni «Mostrar». En Gemelas la casilla tiene que ser una pregunta válida; en Diagonal vale cualquiera; Pintar es solo `#paint` | 0.12 (sección 2.4) |
+| **Construir**, en Entender junto a Tapar: la tabla vacía se reconstruye con fichas; bandeja de 42 pilas ascendentes (7 columnas en vertical, 9 en horizontal, fichas de 44 px); la altura de la pila dice cuántas quedan y la pila agotada deja su silueta; validación por valor; arrastrar o tocar pila y hueco, y teclado; tocar una ficha puesta la devuelve | 0.15.0 (sección 3.5) |
+| Construir: imán al hueco libre más cercano, nunca solo al correcto; la ficha flota sobre el dedo y las guías y la franja («4 × 6») marcan el destino | 0.15.0 (sección 3.5) |
+| Construir: sin aviso inmediato; «Comprobar» levanta y hace temblar todas las fichas y caen solo las equivocadas; el hueco vacío marca el error, sin rojo ni ✕; «Desarmar» con confirmación en el mismo lugar; trazo por los bordes de la casilla al colocar, igual para acierto y error | 0.15.0 (sección 3.5) |
+| Construir: física con **Matter.js**, incluida en la app y cargada solo en Construir; con movimiento reducido, sin temblor ni física. Primera librería en la app publicada | 0.15.0 (secciones 3.5 y 7) |
+| Construir: se guarda una sola construcción Libre (`pt-game:build`, con versión); «Tabla del n» no se guarda ni la toca. Sin sonido en la primera versión. Si la bandeja no cabe: fichas de 40 px y, si aun así no cabe, solo la bandeja se desplaza. Ruta `#build` | 0.15.0, supuestos confirmados (sección 3.5) |
+| Descartado en Construir: sacudir el teléfono para tirar fichas | 0.15.0 (sección 3.5) |
 
 ### Propuestas (a la espera de confirmación)
 
@@ -734,6 +788,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.15.0, Construir (19/12/2026):** la idea de las fichas Montessori (sección 6) pasa a ser la modalidad Construir, en Entender (sección 3.5), con el plan de entregas 0.15.1 a 0.15.6. Se confirman los supuestos: solo se guarda Libre, el trazo recorre la casilla, la bandeja se desplaza si no cabe con fichas de 40 px, y sin sonido. Matter.js es la primera librería de la app publicada.
 - **0.14.4, Diagonal como Cuadrados (19/12/2026; observación 10):** la L de cada paso crece y se va con la misma transición que la pestaña Cuadrados de Suma; se quita el recuadro de otro color.
 - **Revisión de pendientes (19/12/2026):** pasan a acordadas tres propuestas que ya se cumplían: la tabla neutra fuera del Taller, la tabla completa sin zoom y quitar «Pares e impares» de Múltiplos. Se quitan del documento dos restos desactualizados: la ubicación de «Otra al azar» (ya acordada en Tapar) y el dibujo del Taller como pendiente en la arquitectura (resuelto en la 0.8).
 - **0.14.3, la tabla como protagonista (19/12/2026; observación 9):** los botones de Pintar vuelven a 44 px en horizontal; el espacio libre sobre el panel se acepta. Probada y aprobada el 19/12/2026.
