@@ -954,15 +954,82 @@ button:focus-visible {
   z-index: auto;
 }
 
-/* Halfway through a step, the outer L (about to fill, or about to leave):
-   outlined squares, not filled (shape, not only color). */
-.cell[data-edge]::after {
-  background: transparent;
-  border: 0.14em solid var(--accent-b);
+/* The L of the last step, one tap each way. Growing: its squares appear
+   outlined (shape, not only color), then fill in. Shrinking: the L that
+   left turns outlined, then fades away. Reduced motion: the end at once. */
+.board[data-mode='diagonal'] .cell[data-square][data-edge]::after {
+  border: 0.14em solid transparent;
+  animation: edge-fill 900ms ease-out;
+  animation-delay: 0ms;
 }
 
-.board[data-mode='diagonal'] .cell[data-edge][data-selected] {
-  color: var(--fg);
+.board[data-mode='diagonal'] .cell[data-square][data-edge][data-selected] {
+  animation: edge-fill-text 900ms ease-out;
+}
+
+@keyframes edge-fill {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+    background-color: transparent;
+    border-color: var(--accent-b);
+  }
+
+  20%,
+  65% {
+    transform: none;
+    opacity: 1;
+    background-color: transparent;
+    border-color: var(--accent-b);
+  }
+}
+
+/* The question's number stays readable while its square is still outlined. */
+@keyframes edge-fill-text {
+  0%,
+  65% {
+    color: var(--fg);
+  }
+}
+
+.cell[data-edge]:not([data-square])::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  z-index: -1;
+  border-radius: 0.08em;
+  border: 0.14em solid var(--accent-b);
+  opacity: 0;
+  animation: edge-leave 900ms ease-in;
+}
+
+@keyframes edge-leave {
+  0% {
+    opacity: 1;
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  30%,
+  70% {
+    opacity: 1;
+    transform: none;
+    background-color: transparent;
+    border-color: var(--accent-b);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board[data-mode='diagonal'] .cell[data-square][data-edge]::after,
+  .board[data-mode='diagonal'] .cell[data-square][data-edge][data-selected],
+  .cell[data-edge]:not([data-square])::after {
+    animation: none;
+  }
 }
 
 /* "Print to fold": round and outlined, with the print icon, like Paint's. */

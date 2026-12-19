@@ -63,6 +63,10 @@ Conclusiones para el diseño:
 - **Horizontal:** el adulto, que había probado todo en vertical, encontró cómodo el teléfono en horizontal. Pero el espacio se desperdiciaba: el resultado quedaba arriba a la derecha y el centro de la columna, vacío. De ahí el ajuste de la 0.13 (§2.1).
 - **Pintar:** al entrar, el niño busca un botón para **empezar un dibujo nuevo**; hoy tiene que abrir «Mis tablas». De ahí «Nueva» en el panel, que se deshace con «Deshacer» si se toca por error (§5.1).
 
+**Observación 7 · Revisión de la 0.14 (19/12/2026).**
+
+- **Diagonal:** pulsar dos veces para avanzar o retroceder no se siente bien. Se prefiere un toque por paso, con una animación breve que resalte la L y otra que confirme que el cuadrado quedó completo (§4.1.2).
+
 **Observación 6 · Revisión de la 0.13 en horizontal (19/12/2026).**
 
 - **Intercambiar:** las dos operaciones en una línea («7 × 4 = 28 · 4 × 7 = 28») cuestan de leer. Una sobre la otra se leen mejor (§4.1).
@@ -316,7 +320,7 @@ Por qué los números de la diagonal (1, 4, 9 … 100) se llaman **cuadrados**. 
 - **Pensar.** No hay que contestar nada.
 - **Mostrar.** Desde 1 × 1 hasta la casilla, cada casilla se llena con un cuadrado (los de la pestaña Cuadrados de Suma), columna a columna; con movimiento reducido, de golpe. Solo la casilla de la pregunta conserva su número. También se revela **la diagonal**, la misma línea que en Gemelas, por encima de los cuadrados: el cuadrado siempre tiene su esquina sobre ella, y el rectángulo no. Panel: «4 × 4 = 16» y «16 cuadrados forman un cuadrado de 4 por 4: por eso el 16 es un número cuadrado».
 - **Crecer y achicar.** *(Ajuste 0.13: antes solo «Crecer».)* Un control **− 4 × 4 +**, como el de Suma. «+» pasa el cuadrado a 5 × 5: las casillas nuevas forman una **L** de cuadrados huecos (forma, no solo color): «16 + 9 = 25: la L tiene 9 casillas». Al repetirlo aparecen los saltos impares 3, 5, 7, 9… «−» lo achica sin marcar nada. Va de 1 × 1 a 10 × 10, y cada botón se apaga en su extremo.
-  - *Ajuste 0.14 (observación 6): dos toques por paso, en los dos sentidos.* Al crecer, el primer «+» agrega la L hueca (anticipar: «16 + 9 = 25: la L tiene 9 casillas») y el segundo la rellena. Al achicar, el primer «−» vacía la L exterior, la que va a salir («25 − 9 = 16: la L tiene 9 casillas»), y el segundo la quita. A mitad de paso, el otro botón deshace el medio paso. Así el 10 × 10 se completa con un último «+», y después el botón se apaga. Se descartó rellenar la L sola tras un instante: se pierde el momento de contar y depende de una animación. Las preguntas al azar siguen entre 2 × 2 y 9 × 9 (el 1 × 1 es trivial y el 10 × 10 no crece), pero con el control se llega a los dos. Fuera de la diagonal no aparece: un rectángulo no crece como cuadrado.
+  - *Ajuste 0.14.1 (observación 7): un toque por paso, la L como animación.* Al crecer, la L nueva aparece hueca un momento y se rellena sola: «16 + 9 = 25: la L tiene 9 casillas». Al achicar, la L que sale se vacía y se desvanece: «25 − 9 = 16: la L tiene 9 casillas». El 10 × 10 queda completo. Con movimiento reducido se ve directamente el final; el texto dice cuántas casillas tiene la L. *Descartado:* los dos toques por paso de la 0.14 (obligaban a pulsar dos veces para avanzar o retroceder, y no se sentía bien). Las preguntas al azar siguen entre 2 × 2 y 9 × 9 (el 1 × 1 es trivial y el 10 × 10 no crece), pero con el control se llega a los dos. Fuera de la diagonal no aparece: un rectángulo no crece como cuadrado.
 - **¿Y fuera de la diagonal?** Cada toque dibuja al instante la figura de esa casilla: fuera de la diagonal, un rectángulo («21 cuadrados forman un rectángulo de 3 por 7»).
 - **«Otra pregunta»** vuelve a empezar en otro cuadrado. Sin puntos ni rondas.
 - *Nombre:* «Diagonal», porque «Cuadrados» ya es una pestaña de Suma.
@@ -549,7 +553,8 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.12 | **Rutas**: la modalidad y la operación en la dirección (`#sum/7x6`); refrescar las conserva, un enlace las abre y «atrás» vuelve a la modalidad anterior (sección 2.4) | Entregada |
 | 0.12.1 | **Compartir** en el menú: hoja de compartir del sistema o copiar el enlace; los avisos breves ya no tapan el panel (sección 2.4) | Entregada |
 | 0.13 | **Ajustes tras usarla en horizontal** (observación 5): resultado grande y centrado; titular doble en Intercambiar; diagonal discontinua; «Imprimir para doblar» con las dos gemelas y «Varias parejas»; − / + en Diagonal; «Nueva» en Pintar, que se deshace (secciones 2.1, 4.1, 4.1.1, 4.1.2 y 5.1) | Revisada (observación 6) |
-| 0.14 | **Ajustes tras revisar la 0.13** (observación 6): las dos operaciones de Intercambiar una sobre la otra; «Toda la fila» en lugar de «Varias parejas»; Diagonal con dos toques por paso en los dos sentidos; panel de Pintar agrupado por función e igual en las dos orientaciones (secciones 4.1, 4.1.1, 4.1.2 y 5.1) | Para probar |
+| 0.14 | **Ajustes tras revisar la 0.13** (observación 6): las dos operaciones de Intercambiar una sobre la otra; «Toda la fila» en lugar de «Varias parejas»; Diagonal con dos toques por paso en los dos sentidos; panel de Pintar agrupado por función e igual en las dos orientaciones (secciones 4.1, 4.1.1, 4.1.2 y 5.1) | Revisada (observación 7) |
+| 0.14.1 | Diagonal: un toque por paso; la L aparece hueca y se rellena al crecer, y se vacía y desvanece al achicar (sección 4.1.2) | Para probar |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
 *Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
@@ -661,7 +666,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Pintar: botón «Nueva» en el panel; «Deshacer» vuelve al dibujo anterior | 0.13 (sección 5.1) |
 | Intercambiar: las dos operaciones una sobre la otra, con su marca (● y ◆) y los «=» alineados, también en vertical | 0.14 (sección 4.1) |
 | Imprimir para doblar: «Toda la fila» (la fila y la columna del primer factor) reemplaza a «Varias parejas»; la misma pregunta imprime siempre la misma hoja | 0.14 (sección 4.1.1) |
-| Diagonal: dos toques por paso; al crecer, la L hueca y luego llena; al achicar, la L se vacía y luego sale; el 10 × 10 se completa | 0.14 (sección 4.1.2) |
+| Diagonal: un toque por paso; la L se marca con una animación (hueca y luego llena al crecer; hueca y luego se desvanece al achicar); el 10 × 10 queda completo. Reemplaza los dos toques de la 0.14 | 0.14.1 (sección 4.1.2) |
 | Panel de Pintar igual en las dos orientaciones: colores, goma y Espejo arriba; «Deshacer» solo; Nueva, Mis tablas e Imprimir juntos | 0.14 (sección 5.1) |
 | Actualizaciones: se descargan en segundo plano y se aplican solo cuando la app pasa a segundo plano | 0.2 |
 | Todo el código en inglés (identificadores, comentarios, archivos, commits) | 14/12/2026 |
@@ -709,6 +714,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.14.1, Diagonal con un toque (19/12/2026; observación 7):** se vuelve a un toque por paso; la L del paso aparece hueca y se rellena al crecer, y se vacía y desvanece al achicar, como animación en CSS.
 - **0.14, ajustes tras revisar la 0.13 (19/12/2026; observación 6):** Intercambiar pone las dos operaciones una sobre la otra, con su marca y los «=» alineados; «Imprimir para doblar» cambia «Varias parejas» por «Toda la fila»; en Diagonal cada paso lleva dos toques, al crecer y al achicar, y el 10 × 10 se completa; el panel de Pintar se agrupa por función y es el mismo en vertical y en horizontal, con «Deshacer» aparte de Nueva, Mis tablas e Imprimir.
 - **0.13, ajustes tras usarla en horizontal (19/12/2026):** resultado grande y centrado entre el encabezado y el panel, y paneles con las dos esquinas redondeadas; Intercambiar dice «4 × 7 = 28 · 7 × 4 = 28» y conserva las sumas; la diagonal pasa a ser discontinua (se prefirió a cambiarla a azul); la hoja para doblar marca las dos gemelas y ofrece «Varias parejas» con figuras; Diagonal crece y se achica con − / +; Pintar suma «Nueva», que se deshace con «Deshacer», y en horizontal el Espejo abre la fila de acciones.
 - **Cierre de 0.11, 0.12 y 0.12.1 (16/12/2026):** Diagonal, Rutas y Compartir quedan validadas tras probarlas, incluido Compartir como botón redondo con icono. «Otra al azar» se queda en Tapar.

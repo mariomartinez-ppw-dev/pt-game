@@ -40,11 +40,11 @@ export type SumShape = 'numbers' | 'squares';
  * answer shown at once.
  * `tried` is for 'twins': while searching ("3 × 7 = 21. Is there another
  * 21?"), each tapped cell is kept.
- * `edge` is for 'diagonal': the outer L of the n × n square is outlined,
- * half a step. 'grow': the square is growing from (n-1) × (n-1), the L is
- * there to count; the next "+" fills it. 'shrink': the square is shrinking,
- * the L is about to leave; the next "−" takes it away. Each step takes two
- * taps, the same both ways (anticipate, then check).
+ * `edge` is for 'diagonal': the L of the last step, one tap each way.
+ * 'grow': the square has just grown from (n-1) × (n-1) to n × n, and its
+ * outer L appears outlined, then fills. 'shrink': it has just shrunk from
+ * (n+1) × (n+1), and the L that left is outlined, then fades. The
+ * animation is CSS; the state only says which L it is.
  */
 export type Edge = 'grow' | 'shrink';
 
@@ -126,7 +126,8 @@ export function applyPatch(state: State, patch: Partial<State>): State {
   if (mode !== 'twins' || !asking || shown || !tried.length) tried = NONE_TRIED;
   let edge = patch.edge === undefined ? state.edge : patch.edge;
   if (guidesMoved && patch.edge === undefined) edge = null;
-  if (mode !== 'diagonal' || !shown || row !== col || row < 2) edge = null;
+  if (mode !== 'diagonal' || !shown || row !== col) edge = null;
+  if ((edge === 'grow' && row < 2) || (edge === 'shrink' && row >= TABLE_SIZE)) edge = null;
   return { mode, row, col, sum, sumShape, revealed, rolling, shown, tried, edge };
 }
 
@@ -206,30 +207,18 @@ export function startDiagonal(state: State, random: () => number = Math.random):
   return state.row > 1 && state.row === state.col ? {} : diagonalQuestion(state, random);
 }
 
-/**
- * 'diagonal' mode, "+": two taps a step. The first adds the next L
- * outlined, to count it; the second fills it. Halfway through shrinking,
- * "+" brings the L back.
- */
+/** 'diagonal' mode, "+": the square grows by one, adding an L of cells. */
 export function growSquare(state: State): Partial<State> {
   const n = state.row;
-  if (n !== state.col || n < 1) return {};
-  if (state.edge) return { edge: null };
-  if (n >= TABLE_SIZE) return {};
+  if (n !== state.col || n < 1 || n >= TABLE_SIZE) return {};
   return { row: n + 1, col: n + 1, edge: 'grow' };
 }
 
-/**
- * 'diagonal' mode, "−": the reverse, down to 1 × 1. The first outlines the
- * L about to leave; the second takes it away. Halfway through growing, "−"
- * takes the outlined L back.
- */
+/** 'diagonal' mode, "−": the square shrinks by one, down to 1 × 1, taking an L away. */
 export function shrinkSquare(state: State): Partial<State> {
   const n = state.row;
-  if (n !== state.col || n < 1) return {};
-  if (state.edge) return { row: n - 1, col: n - 1, edge: null };
-  if (n <= 1) return {};
-  return { edge: 'shrink' };
+  if (n !== state.col || n <= 1) return {};
+  return { row: n - 1, col: n - 1, edge: 'shrink' };
 }
 
 /** 'diagonal' mode: a tap makes that cell the question (its figure at once if shown). */
@@ -273,7 +262,10 @@ export interface CellView {
   tried: boolean;
   /** 'twins' and 'diagonal' modes: on the diagonal (equal factors), once shown. */
   diagonal: boolean;
-  /** 'diagonal' mode: on the outlined outer L, halfway through a step (`State.edge`). */
+  /**
+   * 'diagonal' mode: on the L of the last step (`State.edge`): the outer L
+   * of the square after growing, or the L just outside it after shrinking.
+   */
   edge: boolean;
   /**
    * 'swap' mode (GDD §4.1): both walks end at the crossing. Path 'a' goes
@@ -332,7 +324,12 @@ export function cellView(state: State, row: number, col: number): CellView {
     twin: shown && state.row !== state.col && row === state.col && col === state.row,
     tried: twins && state.tried.some((cell) => cell.row === row && cell.col === col),
     diagonal: asking && state.shown && row === col,
-    edge: filling && state.edge !== null && Math.max(row, col) === state.row,
+    edge:
+      asking &&
+      state.mode === 'diagonal' &&
+      state.shown &&
+      state.edge !== null &&
+      Math.max(row, col) === state.row + (state.edge === 'shrink' ? 1 : 0),
   };
 }
 
@@ -437,10 +434,10 @@ export interface DiagonalView {
   /** Equal factors: the figure is a square. */
   square: boolean;
   /**
-   * Halfway through a step: which way, the smaller square's product, read
-   * through cellView, and the cells of the outlined L.
+   * The last step: which way, the square's product before and after it,
+   * read through cellView, and the cells of its L.
    */
-  edge: { kind: Edge; inner: string; cells: number } | null;
+  edge: { kind: Edge; from: string; to: string; cells: number } | null;
   canGrow: boolean;
   canShrink: boolean;
 }
@@ -456,11 +453,13 @@ export function diagonalView(state: State): DiagonalView | null {
     text: cellView(state, n, state.col).text,
     shown: state.shown,
     square,
-    edge: state.edge
-      ? { kind: state.edge, inner: cellView(state, n - 1, n - 1).text, cells: 2 * n - 1 }
-      : null,
-    canGrow: square && (state.edge !== null || n < TABLE_SIZE),
-    canShrink: square && (state.edge !== null || n > 1),
+    edge: !state.edge
+      ? null
+      : state.edge === 'grow'
+        ? { kind: 'grow', from: cellView(state, n - 1, n - 1).text, to: cellView(state, n, n).text, cells: 2 * n - 1 }
+        : { kind: 'shrink', from: cellView(state, n + 1, n + 1).text, to: cellView(state, n, n).text, cells: 2 * n + 1 },
+    canGrow: square && n < TABLE_SIZE,
+    canShrink: square && n > 1,
   };
 }
 

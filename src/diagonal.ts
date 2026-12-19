@@ -19,10 +19,9 @@ export interface DiagonalPanel {
  * 3. Check: "Show" fills the board from 1 × 1 to the cell with squares: a
  *    4 by 4 square.
  * 4. Generalize: "+" grows the square by an L (16 + 9 = 25), up to
- *    10 × 10, and "−" shrinks it, down to 1 × 1. Each step takes two taps:
- *    first the L is outlined (to count it, or about to leave), then it is
- *    filled or taken away. Any tapped cell shows its figure at once, a
- *    rectangle off the diagonal.
+ *    10 × 10, and "−" shrinks it, down to 1 × 1 (25 − 9 = 16). The L of each
+ *    step is outlined for a moment, then fills in or fades away. Any tapped
+ *    cell shows its figure at once, a rectangle off the diagonal.
  * "Another question" starts again. No score, no rounds, no "Close".
  */
 export function createDiagonalPanel(panel: HTMLElement, store: Store): DiagonalPanel {
@@ -118,8 +117,8 @@ export function createDiagonalPanel(panel: HTMLElement, store: Store): DiagonalP
       answer.textContent = !edge
         ? t.operation(view.row, view.col, view.text)
         : edge.kind === 'grow'
-          ? t.diagonalGrew(edge.inner, edge.cells, view.text)
-          : t.diagonalShrank(view.text, edge.cells, edge.inner);
+          ? t.diagonalGrew(edge.from, edge.cells, edge.to)
+          : t.diagonalShrank(edge.from, edge.cells, edge.to);
       text.textContent = view.square
         ? t.diagonalSquare(view.row, view.text)
         : t.diagonalRectangle(view.row, view.col, view.text);
