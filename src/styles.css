@@ -1532,6 +1532,57 @@ button:focus-visible {
   padding-top: 0.35rem;
 }
 
+/* A tile just placed: two strokes round its cell, from the top-left corner
+   to the opposite one (src/motion.ts). Two colors, like the two guides:
+   top then right in one, left then bottom in the other. */
+.place-trace {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  --stroke: 0.19rem;
+}
+
+.trace-edge {
+  position: absolute;
+  border-radius: var(--stroke);
+}
+
+.trace-edge[data-side='top'] {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--stroke);
+  transform-origin: left;
+  background: var(--accent);
+}
+
+.trace-edge[data-side='right'] {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--stroke);
+  transform-origin: top;
+  background: var(--accent);
+}
+
+.trace-edge[data-side='left'] {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--stroke);
+  transform-origin: top;
+  background: var(--accent-b);
+}
+
+.trace-edge[data-side='bottom'] {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--stroke);
+  transform-origin: left;
+  background: var(--accent-b);
+}
+
 /* A finger on the tray drags tiles. When the tray scrolls, a quick vertical
    swipe scrolls it and resting the finger lifts a tile (src/tileDrag.ts). */
 .tray {

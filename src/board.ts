@@ -1,7 +1,7 @@
 import type { Strings } from './i18n';
 import { TABLE_SIZE, factors } from './math';
 import { TAP_MODES, cellView, type State } from './state';
-import { fadeIn, glideFrom } from './motion';
+import { fadeIn, glideFrom, traceCell } from './motion';
 import { icons } from './icons';
 import { cellIndex, ERASER, type Cells, type Tool } from './workshop';
 
@@ -143,6 +143,19 @@ export function createBoard(el: HTMLElement): Board {
     focusable = next;
   }
 
+  /** Build: two strokes round a cell where a tile has just been placed. */
+  function tracePlaced(row: number, col: number): void {
+    const trace = make('div', 'place-trace', el);
+    trace.setAttribute('aria-hidden', 'true');
+    // Two strokes of two edges each: top then right, left then bottom.
+    for (const side of ['top', 'right', 'left', 'bottom']) make('span', 'trace-edge', trace).dataset.side = side;
+    place(trace, row + LINE_OFFSET, col + LINE_OFFSET);
+    traceCell(cells[row][col], trace, () => trace.remove());
+  }
+
+  /** Which cells were holes at the last update in Build, to see a tile land. */
+  let lastHoles: boolean[][] | null = null;
+
   let lastStrings: Strings | null = null;
   let last = { row: 0, col: 0, rolling: false };
   let lastPaintKey = '';
@@ -186,10 +199,15 @@ export function createBoard(el: HTMLElement): Board {
     // Paint, Build and the tap curiosities put the guides away: a touch
     // paints, places a tile, or answers the curiosity.
     const guides = paint === null && state.mode !== 'build' && !TAP_MODES.includes(state.mode);
+    const building = state.mode === 'build';
+    const holes: boolean[][] = [];
     for (const row of factors()) {
+      holes[row] = [];
       for (const col of factors()) {
         const view = cellView(state, row, col);
         const cell = cells[row][col];
+        holes[row][col] = view.hole;
+        if (building && lastHoles?.[row][col] && !view.hole) tracePlaced(row, col);
         if (cell.textContent !== view.text) cell.textContent = view.text;
         const color = paint?.cells[cellIndex(row, col)] ?? 0;
         if (color) cell.dataset.paint = String(color);
@@ -222,6 +240,7 @@ export function createBoard(el: HTMLElement): Board {
     for (const col of factors()) {
       colHeaders[col].toggleAttribute('data-active', guides && state.col === col && !state.rolling);
     }
+    lastHoles = building ? holes : null;
     el.toggleAttribute('data-rolling', state.rolling);
 
     // No guides in Paint (a touch paints) nor in Twins (a touch looks for a twin).
