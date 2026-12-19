@@ -67,26 +67,6 @@ export function pickTwinQuestion(avoid: Cell | null, random: () => number = Math
   return free[Math.min(free.length - 1, Math.floor(random() * free.length))];
 }
 
-/**
- * "Print to fold" with several pairs: `count` more twin pairs besides the
- * question, given by their cell above the diagonal (row < col). Their
- * products appear only twice in the table and all differ, so each mark has
- * a single match when the page is folded.
- */
-export function extraPairs(question: Cell, count: number, random: () => number = Math.random): Cell[] {
-  const used = new Set([product(question.row, question.col)]);
-  const free = twinQuestions().filter((cell) => cell.row < cell.col);
-  const pairs: Cell[] = [];
-  while (pairs.length < count) {
-    const left = free.filter((cell) => !used.has(product(cell.row, cell.col)));
-    if (!left.length) break;
-    const cell = left[Math.min(left.length - 1, Math.floor(random() * left.length))];
-    used.add(product(cell.row, cell.col));
-    pairs.push(cell);
-  }
-  return pairs;
-}
-
 /** Factors shown on each axis: 1..TABLE_SIZE. */
 export function factors(): number[] {
   return Array.from({ length: TABLE_SIZE }, (_, i) => i + 1);

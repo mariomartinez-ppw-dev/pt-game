@@ -35,7 +35,7 @@ const at = (
   col: number,
   sum: number | null = null,
   mode: State['mode'] = sum === null ? 'table' : 'sum',
-): State => ({ mode, row, col, sum, sumShape: 'numbers', revealed: false, rolling: false, shown: false, tried: [], grew: false });
+): State => ({ mode, row, col, sum, sumShape: 'numbers', revealed: false, rolling: false, shown: false, tried: [], edge: null });
 
 describe('store', () => {
   it('starts in the plain table: guides parked, sum closed', () => {
@@ -642,7 +642,7 @@ describe('diagonal mode', () => {
     store.set(startDiagonal(store.get(), () => 0));
     return store;
   }
-  const cells = (state: State, key: 'square' | 'grown' | 'selected' | 'inRow') => {
+  const cells = (state: State, key: 'square' | 'edge' | 'selected' | 'inRow') => {
     const found: string[] = [];
     for (let r = 1; r <= 10; r++) for (let c = 1; c <= 10; c++) if (cellView(state, r, c)[key]) found.push(`${r}×${c}`);
     return found;
@@ -677,31 +677,65 @@ describe('diagonal mode', () => {
     expect(cellView(store.get(), 5, 4).square).toBe(false);
   });
 
-  it('"Grow" adds an L of 2n - 1 cells, up to 10 × 10', () => {
+  it('"Grow" takes two taps: the L of 2n - 1 cells outlined, then filled, up to 10 × 10', () => {
     const store = diagonalOn(4, 4);
     store.set(showCuriosity());
     store.set(growSquare(store.get()));
-    const state = store.get();
-    expect(diagonalView(state)).toMatchObject({ row: 5, text: '25', grew: { before: '16', added: 9 }, canGrow: true });
+    let state = store.get();
+    expect(diagonalView(state)).toMatchObject({
+      row: 5,
+      text: '25',
+      edge: { kind: 'grow', inner: '16', cells: 9 },
+      canGrow: true,
+      canShrink: true,
+    });
     expect(cells(state, 'square')).toHaveLength(25);
-    expect(cells(state, 'grown')).toEqual(['1×5', '2×5', '3×5', '4×5', '5×1', '5×2', '5×3', '5×4', '5×5']);
-    for (let i = 0; i < 10; i++) store.set(growSquare(store.get()));
-    expect(diagonalView(store.get())).toMatchObject({ row: 10, text: '100', canGrow: false });
+    expect(cells(state, 'edge')).toEqual(['1×5', '2×5', '3×5', '4×5', '5×1', '5×2', '5×3', '5×4', '5×5']);
+    store.set(growSquare(store.get()));
+    state = store.get();
+    expect(diagonalView(state)).toMatchObject({ row: 5, text: '25', edge: null });
+    expect(cells(state, 'edge')).toEqual([]);
+    for (let i = 0; i < 9; i++) store.set(growSquare(store.get()));
+    // Halfway to 10 × 10 the L is still outlined: one more tap fills it.
+    expect(diagonalView(store.get())).toMatchObject({ row: 10, edge: { kind: 'grow' }, canGrow: true });
+    store.set(growSquare(store.get()));
+    expect(diagonalView(store.get())).toMatchObject({ row: 10, text: '100', edge: null, canGrow: false });
+    expect(cells(store.get(), 'edge')).toEqual([]);
+    expect(growSquare(store.get())).toEqual({});
   });
 
-  it('"Shrink" takes the square down by one, to 1 × 1, without an L', () => {
+  it('"Shrink" is the reverse: the L about to leave outlined, then taken away, down to 1 × 1', () => {
     const store = diagonalOn(3, 3);
     store.set(showCuriosity());
-    store.set(growSquare(store.get()));
     store.set(shrinkSquare(store.get()));
-    expect(diagonalView(store.get())).toMatchObject({ row: 3, col: 3, text: '9', grew: null, canShrink: true });
-    expect(cells(store.get(), 'grown')).toEqual([]);
-    for (let i = 0; i < 5; i++) store.set(shrinkSquare(store.get()));
+    expect(diagonalView(store.get())).toMatchObject({
+      row: 3,
+      text: '9',
+      edge: { kind: 'shrink', inner: '4', cells: 5 },
+      canShrink: true,
+    });
+    expect(cells(store.get(), 'edge')).toEqual(['1×3', '2×3', '3×1', '3×2', '3×3']);
+    store.set(shrinkSquare(store.get()));
+    expect(diagonalView(store.get())).toMatchObject({ row: 2, col: 2, text: '4', edge: null });
+    store.set(shrinkSquare(store.get()));
+    store.set(shrinkSquare(store.get()));
     expect(diagonalView(store.get())).toMatchObject({ row: 1, col: 1, text: '1', canShrink: false, canGrow: true });
     expect(cells(store.get(), 'square')).toEqual(['1×1']);
+    expect(shrinkSquare(store.get())).toEqual({});
     store.set(tapDiagonal(3, 5));
     expect(shrinkSquare(store.get())).toEqual({});
     expect(diagonalView(store.get())).toMatchObject({ canShrink: false, canGrow: false });
+  });
+
+  it('halfway through a step, the other button goes back', () => {
+    const store = diagonalOn(4, 4);
+    store.set(showCuriosity());
+    store.set(growSquare(store.get()));
+    store.set(shrinkSquare(store.get()));
+    expect(diagonalView(store.get())).toMatchObject({ row: 4, col: 4, edge: null });
+    store.set(shrinkSquare(store.get()));
+    store.set(growSquare(store.get()));
+    expect(diagonalView(store.get())).toMatchObject({ row: 4, col: 4, edge: null });
   });
 
   it('once shown, a tapped cell shows its figure at once: a rectangle off the diagonal', () => {
@@ -710,9 +744,9 @@ describe('diagonal mode', () => {
     store.set(growSquare(store.get()));
     store.set(tapDiagonal(3, 5));
     const state = store.get();
-    expect(diagonalView(state)).toMatchObject({ row: 3, col: 5, text: '15', shown: true, square: false, grew: null, canGrow: false });
+    expect(diagonalView(state)).toMatchObject({ row: 3, col: 5, text: '15', shown: true, square: false, edge: null, canGrow: false });
     expect(cells(state, 'square')).toHaveLength(15);
-    expect(cells(state, 'grown')).toEqual([]);
+    expect(cells(state, 'edge')).toEqual([]);
   });
 
   it('before "Show", a tap changes the question; "Another question" starts again', () => {
@@ -732,7 +766,7 @@ describe('diagonal mode', () => {
     store.set(showCuriosity());
     store.set(growSquare(store.get()));
     store.set(setMode('table'));
-    expect(store.get()).toMatchObject({ row: 5, col: 5, shown: false, grew: false });
+    expect(store.get()).toMatchObject({ row: 5, col: 5, shown: false, edge: null });
     expect(cells(store.get(), 'square')).toEqual([]);
   });
 });

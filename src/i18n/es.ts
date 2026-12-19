@@ -67,6 +67,7 @@ export const es = {
   diagonalRectangle: (row: number, col: number, result: string) =>
     `${result} ${result === '1' ? 'cuadrado forma' : 'cuadrados forman'} un rectángulo de ${row} por ${col}`,
   diagonalGrew: (before: string, added: number, result: string) => `${before} + ${added} = ${result}: la L tiene ${added} casillas`,
+  diagonalShrank: (result: string, removed: number, after: string) => `${result} − ${removed} = ${after}: la L tiene ${removed} casillas`,
   diagonalMore: '¿Y fuera de la diagonal? Tocar una casilla',
   grow: 'Crecer',
   shrink: 'Achicar',
@@ -77,15 +78,16 @@ export const es = {
   foldTip: 'A contraluz se ve mejor con papel delgado y una ventana con luz.',
   foldTextPair: (result: string) =>
     `Doblar por la línea punteada y mirar contra una ventana. ¿Cae un ${result} marcado sobre el otro?`,
-  foldTextPairs: 'Doblar por la línea punteada y mirar contra una ventana. ¿Cae cada figura sobre su pareja?',
+  foldTextRow: (row: number) =>
+    `Doblar por la línea punteada y mirar contra una ventana. ¿Cae la fila del ${row} sobre la columna del ${row}?`,
   foldMark: 'Marcar',
   foldOnePair: 'Una pareja',
-  foldSeveralPairs: 'Varias parejas',
+  foldWholeRow: 'Toda la fila',
   foldPreview: (row: number, col: number) =>
     row === col
       ? `Vista previa de la hoja para doblar, con ${row} × ${col} marcado`
       : `Vista previa de la hoja para doblar, con ${row} × ${col} y ${col} × ${row} marcados`,
-  foldPreviewPairs: (pairs: number) => `Vista previa de la hoja para doblar, con ${pairs} parejas marcadas`,
+  foldPreviewRow: (row: number) => `Vista previa de la hoja para doblar, con la fila y la columna del ${row} marcadas`,
   modePaint: 'Pintar',
   modePaintHint: 'Decorar la tabla con colores',
   sectionUnderstand: 'Entender el resultado',

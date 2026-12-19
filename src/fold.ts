@@ -1,6 +1,6 @@
 import type { Strings } from './i18n';
 import { icons } from './icons';
-import { extraPairs, factors, type Cell } from './math';
+import { factors } from './math';
 import { createSegmented } from './segmented';
 import { createSheetHead } from './sheet';
 import { cellView, initialState } from './state';
@@ -24,21 +24,14 @@ function make(tag: string, className: string, parent: Element, text = ''): HTMLE
   return el;
 }
 
-/** How many pairs "Several pairs" marks, the question's included. */
-const PAIRS = 4;
-
 /**
- * One shape per pair, each its own mirror image across the diagonal, so a
- * mark folded onto its twin covers it exactly. Told apart by shape, not by
- * color: the sheet also prints in black and white. The question's is the
- * circle.
+ * Marks, each its own mirror image across the diagonal, so a mark folded
+ * onto its twin covers it exactly. Told apart by shape, not by color: the
+ * sheet also prints in black and white. The question's pair is circled; with
+ * "Whole row", the rest of its row and column get squares.
  */
-const SHAPES = [
-  '<circle cx="50" cy="50" r="44"/>',
-  '<rect x="8" y="8" width="84" height="84"/>',
-  '<path d="M50 3L97 50L50 97L3 50Z"/>',
-  '<circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="30"/>',
-];
+const CIRCLE = '<circle cx="50" cy="50" r="44"/>';
+const SQUARE = '<rect x="8" y="8" width="84" height="84"/>';
 
 /**
  * The sheet to fold (GDD §4.1.1): one large table on a letter page, no
@@ -47,16 +40,20 @@ const SHAPES = [
  * line runs from the page's corner through the table's corner (headers
  * included: the 3 on top folds onto the 3 on the left) and on to the right
  * edge. The whole page folds along it: nothing needs cutting. Against a
- * window, one circle shows through and lands on the other. `extra` adds
- * more pairs (cells above the diagonal), each with its own shape. Sizes in
- * cqw, as in src/print.ts.
+ * window, one circle shows through and lands on the other. `wholeRow`
+ * also marks the rest of the question's row and of the column with the same
+ * factor: folded, the whole row lands on the whole column, every number on
+ * its twin (the row is "8 added n times", the column "n added 8 times", as
+ * in Swap). Always the same sheet for the same question. Sizes in cqw, as in
+ * src/print.ts.
  */
-export function buildFoldSheet(row: number, col: number, t: Strings, extra: readonly Cell[] = []): HTMLElement {
+export function buildFoldSheet(row: number, col: number, t: Strings, wholeRow = false): HTMLElement {
   const page = document.createElement('div');
   page.className = 'fold-page';
-  const pairs = [{ row, col }, ...extra];
-  const shapeAt = (r: number, c: number) =>
-    pairs.findIndex((pair) => (pair.row === r && pair.col === c) || (pair.row === c && pair.col === r));
+  const shapeAt = (r: number, c: number): string | null => {
+    if ((r === row && c === col) || (r === col && c === row)) return CIRCLE;
+    return wholeRow && (r === row || c === row) ? SQUARE : null;
+  };
   const table = make('div', 'print-table fold-table', page);
   make('span', 'print-corner', table, '×');
   for (const c of factors()) make('span', 'print-header', table, String(c));
@@ -67,13 +64,13 @@ export function buildFoldSheet(row: number, col: number, t: Strings, extra: read
       if (r === 1) cell.dataset.top = '';
       if (c === 1) cell.dataset.left = '';
       const shape = shapeAt(r, c);
-      if (shape >= 0) {
+      if (shape) {
         cell.dataset.question = '';
         const mark = document.createElementNS(SVG_NS, 'svg');
         mark.setAttribute('class', 'fold-mark');
         mark.setAttribute('viewBox', '0 0 100 100');
         mark.setAttribute('aria-hidden', 'true');
-        mark.innerHTML = SHAPES[shape];
+        mark.innerHTML = shape;
         cell.append(mark);
       }
     }
@@ -88,27 +85,27 @@ export function buildFoldSheet(row: number, col: number, t: Strings, extra: read
   svg.append(line);
   page.append(svg);
   const result = cellView(PAPER, row, col).text;
-  const text = extra.length ? t.foldTextPairs : row === col ? t.foldText(result) : t.foldTextPair(result);
+  const text = wholeRow ? t.foldTextRow(row) : row === col ? t.foldText(result) : t.foldTextPair(result);
   make('p', 'fold-text', page, text);
   return page;
 }
 
 /**
- * "Print to fold", from the Twins panel after "Show": a choice between one
- * pair and several, a preview of the sheet and "Print" at the foot, like the
+ * "Print to fold", from the Twins panel after "Show": a choice between the
+ * question's pair and its whole row, a preview of the sheet and "Print" at the foot, like the
  * Paint print dialog. It uses the same print root, so the page on paper is the preview.
  */
 export function createFoldDialog(dialog: HTMLDialogElement, printRoot: HTMLElement): FoldDialog {
   const { title, close } = createSheetHead(dialog, 'fold-dialog-title');
 
-  // What to mark: the question's pair alone, or several pairs.
+  // What to mark: the question's pair alone, or its whole row and column.
   const field = document.createElement('div');
   field.className = 'print-field';
   const fieldText = document.createElement('span');
   fieldText.id = 'fold-pairs-label';
-  let several = false;
+  let wholeRow = false;
   const pairsPill = createSegmented(2, (index) => {
-    several = index === 1;
+    wholeRow = index === 1;
     pairsPill.select(index);
     refresh();
   });
@@ -132,17 +129,15 @@ export function createFoldDialog(dialog: HTMLDialogElement, printRoot: HTMLEleme
 
   let t: Strings | null = null;
   let question = { row: 0, col: 0 };
-  /** The other pairs, picked on opening: the preview and the paper show the same ones. */
-  let extra: Cell[] = [];
 
-  const sheet = (strings: Strings) => buildFoldSheet(question.row, question.col, strings, several ? extra : []);
+  const sheet = (strings: Strings) => buildFoldSheet(question.row, question.col, strings, wholeRow);
 
   function refresh(): void {
     if (!t || !question.row) return;
     preview.replaceChildren(sheet(t));
     preview.setAttribute(
       'aria-label',
-      several ? t.foldPreviewPairs(extra.length + 1) : t.foldPreview(question.row, question.col),
+      wholeRow ? t.foldPreviewRow(question.row) : t.foldPreview(question.row, question.col),
     );
   }
 
@@ -158,7 +153,6 @@ export function createFoldDialog(dialog: HTMLDialogElement, printRoot: HTMLEleme
   return {
     open(row, col) {
       question = { row, col };
-      extra = extraPairs(question, PAIRS - 1);
       refresh();
       dialog.showModal();
       go.focus();
@@ -171,7 +165,7 @@ export function createFoldDialog(dialog: HTMLDialogElement, printRoot: HTMLEleme
       tip.textContent = strings.foldTip;
       fieldText.textContent = strings.foldMark;
       pairsPill.options[0].textContent = strings.foldOnePair;
-      pairsPill.options[1].textContent = strings.foldSeveralPairs;
+      pairsPill.options[1].textContent = strings.foldWholeRow;
       go.setAttribute('aria-label', strings.print);
       if (dialog.open) refresh();
     },

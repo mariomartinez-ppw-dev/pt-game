@@ -210,7 +210,7 @@ export function createBoard(el: HTMLElement): Board {
         cell.toggleAttribute('data-twin', view.twin);
         cell.toggleAttribute('data-tried', view.tried);
         cell.toggleAttribute('data-diagonal', view.diagonal);
-        cell.toggleAttribute('data-grown', view.grown);
+        cell.toggleAttribute('data-edge', view.edge);
         cell.setAttribute('aria-selected', String(view.selected));
       }
       rowHeaders[row].toggleAttribute('data-active', guides && state.row === row && !state.rolling);

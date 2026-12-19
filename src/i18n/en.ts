@@ -63,6 +63,7 @@ export const en: Strings = {
       : `${result} squares make a ${n} by ${n} square: that is why ${result} is a square number`,
   diagonalRectangle: (row, col, result) => `${result} ${result === '1' ? 'square makes' : 'squares make'} a ${row} by ${col} rectangle`,
   diagonalGrew: (before, added, result) => `${before} + ${added} = ${result}: the L has ${added} cells`,
+  diagonalShrank: (result, removed, after) => `${result} − ${removed} = ${after}: the L has ${removed} cells`,
   diagonalMore: 'And off the diagonal? Tap a cell',
   grow: 'Grow',
   shrink: 'Shrink',
@@ -71,15 +72,15 @@ export const en: Strings = {
   foldText: (result) => `Fold along the dashed line and hold it up to a window. Which number does the circled ${result} land on?`,
   foldTip: 'Against the light it shows best with thin paper and a bright window.',
   foldTextPair: (result) => `Fold along the dashed line and hold it up to a window. Does one marked ${result} land on the other?`,
-  foldTextPairs: 'Fold along the dashed line and hold it up to a window. Does each shape land on its match?',
+  foldTextRow: (row) => `Fold along the dashed line and hold it up to a window. Does row ${row} land on column ${row}?`,
   foldMark: 'Mark',
   foldOnePair: 'One pair',
-  foldSeveralPairs: 'Several pairs',
+  foldWholeRow: 'Whole row',
   foldPreview: (row, col) =>
     row === col
       ? `Preview of the sheet to fold, with ${row} × ${col} circled`
       : `Preview of the sheet to fold, with ${row} × ${col} and ${col} × ${row} circled`,
-  foldPreviewPairs: (pairs) => `Preview of the sheet to fold, with ${pairs} pairs marked`,
+  foldPreviewRow: (row) => `Preview of the sheet to fold, with row and column ${row} marked`,
   modePaint: 'Paint',
   modePaintHint: 'Decorate the table with colors',
   sectionUnderstand: 'Understand the result',

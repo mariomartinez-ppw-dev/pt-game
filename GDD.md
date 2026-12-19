@@ -63,6 +63,13 @@ Conclusiones para el diseño:
 - **Horizontal:** el adulto, que había probado todo en vertical, encontró cómodo el teléfono en horizontal. Pero el espacio se desperdiciaba: el resultado quedaba arriba a la derecha y el centro de la columna, vacío. De ahí el ajuste de la 0.13 (§2.1).
 - **Pintar:** al entrar, el niño busca un botón para **empezar un dibujo nuevo**; hoy tiene que abrir «Mis tablas». De ahí «Nueva» en el panel, que se deshace con «Deshacer» si se toca por error (§5.1).
 
+**Observación 6 · Revisión de la 0.13 en horizontal (19/12/2026).**
+
+- **Intercambiar:** las dos operaciones en una línea («7 × 4 = 28 · 4 × 7 = 28») cuestan de leer. Una sobre la otra se leen mejor (§4.1).
+- **Imprimir para doblar:** las «Varias parejas» al azar no tienen relación con la pregunta ni entre sí, y la hoja se ve extraña. Se pide algo que muestre que todo se repite a los dos lados de la diagonal (§4.1.1).
+- **Diagonal:** al llegar a 10 × 10 la L queda hueca, sin completarse, y el paso intermedio solo existía al crecer (§4.1.2).
+- **Pintar:** en vertical, la goma y el Espejo juntos se ven bien; en horizontal quedaban separados. «Nueva» junto a «Deshacer» se ve fuera de lugar (§5.1).
+
 Pendiente de observar:
 
 - En Tapar, ¿usa las casillas vecinas como pista?
@@ -277,6 +284,7 @@ Muestra que 4 × 6 y 6 × 4 dan lo mismo (conmutatividad). Recoge lo acordado en
 - Sin operación elegida se lee «Tocar una casilla para ver el intercambio». El panel no tiene botones: mover una guía actualiza las dos sumas.
 - *Acordado (0.6):* no hay control para alternar cuál se destaca; las dos se ven a la vez. Se revisa si la prueba real muestra confusión.
 - *Acordado (0.13):* el resultado dice la propiedad con las dos operaciones: «4 × 7 = 28 · 7 × 4 = 28». Las dos sumas siguen en el panel, porque explican por qué. Se descartó cambiar las sumas por las operaciones inversas (se pierde el porqué) y usar una píldora (se vería una sola suma y la gracia es compararlas).
+- *Ajuste 0.14 (observación 6):* las dos operaciones van **una sobre la otra**, con los «=» y los resultados alineados en columna, así la igualdad se ve sin leer. Cada una lleva delante la marca de su recorrido (● la fila, ◆ la columna), como las sumas del panel. En vertical también, a un tamaño en que las dos líneas caben en la franja sin mover la tabla. El lector de pantalla las lee como una sola frase.
 
 ### 4.1.1 Gemelas *(entrega 0.10, primera curiosidad con el modelo)*
 
@@ -292,9 +300,9 @@ Muestra que 4 × 6 y 6 × 4 dan lo mismo (conmutatividad). Recoge lo acordado en
 - **Imprimir para doblar** *(acordado, 0.10.1)*: después de «Mostrar», a continuación de «Otra pregunta», un botón redondo con el icono de imprimir (nombre accesible «Imprimir para doblar»). Abre un diálogo con la vista previa e «Imprimir». La hoja carta, siempre en claro, lleva:
   - una tabla grande, sin colores, con las casillas cuadradas y los productos;
   - la casilla de la pregunta **y su gemela** con un círculo grueso y oscuro (*ajuste 0.13:* antes solo la pregunta; en pantalla, después de «Mostrar», se marcan las dos, y en el papel también);
-  - *«Varias parejas» (0.13):* una píldora «Una pareja | Varias parejas» agrega tres parejas más, cada una con su figura (cuadrado, rombo, doble círculo). Se distinguen por la forma y no por el color, así funcionan en blanco y negro, y cada figura es su propio reflejo sobre la diagonal, así que al doblar cubre exactamente a su pareja. Las parejas se eligen al azar al abrir, entre productos que aparecen solo dos veces y distintos entre sí. No se marcan todas: fuera de la diagonal, toda la tabla son parejas;
+  - *«Toda la fila» (0.14, reemplaza a «Varias parejas» de la 0.13; observación 6):* una píldora «Una pareja | Toda la fila». Con la pregunta 8 × 3, además del círculo de la pareja, se marcan con un cuadrado **toda la fila del 8 y toda la columna del 8**: al doblar, la fila entera cae sobre la columna entera, cada número sobre su gemelo. Muestra todas las repeticiones de una tabla y conecta con Intercambiar (la fila es «8 sumado n veces» y la columna «n sumado 8 veces»). Es determinista: la misma pregunta imprime siempre la misma hoja. Las figuras se distinguen por la forma y no por el color, y cada una es su propio reflejo sobre la diagonal. *Descartado:* tres parejas al azar (sin relación entre sí ni con la pregunta) y marcar las 45 parejas (no hay tantas figuras simétricas distinguibles, y los números solos no se leen a contraluz, porque al doblar quedan reflejados);
   - la línea de doblez discontinua sobre la diagonal. Los márgenes de arriba y de la izquierda son iguales, así que la línea sale de la esquina del papel, pasa por la esquina de la tabla (también los encabezados son simétricos) y llega al borde derecho. Se dobla la hoja entera: **no hay que recortar**;
-  - una instrucción: «Doblar por la línea punteada y mirar contra una ventana. ¿Cae un 21 marcado sobre el otro?» (con varias parejas: «¿Cae cada figura sobre su pareja?»).
+  - una instrucción: «Doblar por la línea punteada y mirar contra una ventana. ¿Cae un 21 marcado sobre el otro?» (con toda la fila: «¿Cae la fila del 8 sobre la columna del 8?»).
 
   A contraluz, el círculo se ve a través del papel y cae sobre la gemela. Pinchar con un lápiz o calcar con crayón también sirven; los explica el adulto. Se descartó una hoja más chica: las casillas serían más pequeñas y habría que recortar igual.
 - *Más adelante:* «Pintarlo yo» y el espejo diagonal en Pintar (sección 4.5).
@@ -307,7 +315,8 @@ Por qué los números de la diagonal (1, 4, 9 … 100) se llaman **cuadrados**. 
 - **Pregunta.** La casilla lleva el marco del cruce: «4 × 4 = 16. Llenando desde 1 × 1 hasta aquí, ¿qué figura se forma?», y debajo «Tocar otra casilla para cambiar la pregunta». Si al entrar la operación está en la diagonal (desde 2 × 2), es la pregunta; si no, se elige una al azar entre 2 × 2 y 9 × 9.
 - **Pensar.** No hay que contestar nada.
 - **Mostrar.** Desde 1 × 1 hasta la casilla, cada casilla se llena con un cuadrado (los de la pestaña Cuadrados de Suma), columna a columna; con movimiento reducido, de golpe. Solo la casilla de la pregunta conserva su número. También se revela **la diagonal**, la misma línea que en Gemelas, por encima de los cuadrados: el cuadrado siempre tiene su esquina sobre ella, y el rectángulo no. Panel: «4 × 4 = 16» y «16 cuadrados forman un cuadrado de 4 por 4: por eso el 16 es un número cuadrado».
-- **Crecer y achicar.** *(Ajuste 0.13: antes solo «Crecer».)* Un control **− 4 × 4 +**, como el de Suma. «+» pasa el cuadrado a 5 × 5: las casillas nuevas forman una **L** de cuadrados huecos (forma, no solo color): «16 + 9 = 25: la L tiene 9 casillas». Al repetirlo aparecen los saltos impares 3, 5, 7, 9… «−» lo achica sin marcar nada. Va de 1 × 1 a 10 × 10, y cada botón se apaga en su extremo. Las preguntas al azar siguen entre 2 × 2 y 9 × 9 (el 1 × 1 es trivial y el 10 × 10 no crece), pero con el control se llega a los dos. Fuera de la diagonal no aparece: un rectángulo no crece como cuadrado.
+- **Crecer y achicar.** *(Ajuste 0.13: antes solo «Crecer».)* Un control **− 4 × 4 +**, como el de Suma. «+» pasa el cuadrado a 5 × 5: las casillas nuevas forman una **L** de cuadrados huecos (forma, no solo color): «16 + 9 = 25: la L tiene 9 casillas». Al repetirlo aparecen los saltos impares 3, 5, 7, 9… «−» lo achica sin marcar nada. Va de 1 × 1 a 10 × 10, y cada botón se apaga en su extremo.
+  - *Ajuste 0.14 (observación 6): dos toques por paso, en los dos sentidos.* Al crecer, el primer «+» agrega la L hueca (anticipar: «16 + 9 = 25: la L tiene 9 casillas») y el segundo la rellena. Al achicar, el primer «−» vacía la L exterior, la que va a salir («25 − 9 = 16: la L tiene 9 casillas»), y el segundo la quita. A mitad de paso, el otro botón deshace el medio paso. Así el 10 × 10 se completa con un último «+», y después el botón se apaga. Se descartó rellenar la L sola tras un instante: se pierde el momento de contar y depende de una animación. Las preguntas al azar siguen entre 2 × 2 y 9 × 9 (el 1 × 1 es trivial y el 10 × 10 no crece), pero con el control se llega a los dos. Fuera de la diagonal no aparece: un rectángulo no crece como cuadrado.
 - **¿Y fuera de la diagonal?** Cada toque dibuja al instante la figura de esa casilla: fuera de la diagonal, un rectángulo («21 cuadrados forman un rectángulo de 3 por 7»).
 - **«Otra pregunta»** vuelve a empezar en otro cuadrado. Sin puntos ni rondas.
 - *Nombre:* «Diagonal», porque «Cuadrados» ya es una pestaña de Suma.
@@ -366,7 +375,7 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
 
 ### 5.1 Pintar *(acordado, entrega 0.8)*
 
-**Pantalla.** En vertical, la tabla arriba y el panel debajo; en horizontal, la tabla a la izquierda y el panel a la derecha (colores en una cuadrícula de 3 × 3). Las guías no aparecen, porque en Pintar tocar significa pintar. *Ajuste tras probarla (0.8):* la franja de arriba queda **vacía** en Pintar. Al principio decía «Pintando de verde» o «Borrando», pero era redundante: la muestra elegida ya lleva anillo y ✓ (y el lector de pantalla anuncia cuál está presionada), y el niño entiende qué hará al ver los colores.
+**Pantalla.** En vertical, la tabla arriba y el panel debajo; en horizontal, la tabla a la izquierda y el panel a la derecha (el mismo panel que en vertical, desde la 0.14). Las guías no aparecen, porque en Pintar tocar significa pintar. *Ajuste tras probarla (0.8):* la franja de arriba queda **vacía** en Pintar. Al principio decía «Pintando de verde» o «Borrando», pero era redundante: la muestra elegida ya lleva anillo y ✓ (y el lector de pantalla anuncia cuál está presionada), y el niño entiende qué hará al ver los colores.
 
 ```
 ┌─────────────────────────────────────┐
@@ -404,8 +413,8 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
 - **«Deshacer»** revierte la última acción completa: un toque, un arrastre entero, una fila o la tabla entera. Varios toques deshacen varios pasos. Se ve apagado cuando no hay nada que deshacer. El historial no se guarda. Con teclado, también Ctrl+Z.
 - **Los encabezados no se pintan:** siempre quedan neutros. Son la referencia para leer la tabla y le dan unidad a cualquier diseño.
 - **Sin «Borrar todo»:** destruiría el dibujo de un toque. Para empezar de nuevo está «Nueva tabla», y el dibujo anterior queda en «Mis tablas».
-- **«Nueva»** *(acordado, 0.13; observación 5)*: un botón redondo con un + en el panel, junto a «Deshacer». Empieza una tabla en blanco; el dibujo anterior queda en «Mis tablas», el primero de la lista. Si se toca por error, **«Deshacer» vuelve al dibujo anterior**, con su propio historial. Se ve apagado si la tabla ya está en blanco.
-- **Panel en horizontal** *(ajuste 0.13)*: los colores y la goma en una cuadrícula de 3 × 3 y, debajo, una sola fila: Espejo, Deshacer, Nueva, Mis tablas e Imprimir. En vertical, el Espejo sigue debajo de la goma.
+- **«Nueva»** *(acordado, 0.13; observación 5)*: un botón redondo con un + en el panel, con las acciones sobre la tabla (*ajuste 0.14:* antes junto a «Deshacer»). Empieza una tabla en blanco; el dibujo anterior queda en «Mis tablas», el primero de la lista. Si se toca por error, **«Deshacer» vuelve al dibujo anterior**, con su propio historial. Se ve apagado si la tabla ya está en blanco.
+- **Panel agrupado por función** *(ajuste 0.14, observación 6; reemplaza el panel horizontal de la 0.13)*: el mismo en vertical y en horizontal, así el niño encuentra cada cosa en el mismo lugar al girar el teléfono. Arriba, **cómo se pinta**: los colores en dos filas de cuatro, la goma al final de la primera y el Espejo debajo de ella. Debajo, en las mismas columnas que la paleta: **«Deshacer» solo** bajo la primera, una columna vacía y **la tabla como documento** (Nueva, Mis tablas e Imprimir) bajo las tres últimas. En horizontal la columna derecha tiene el ancho para las cinco columnas.
 - Teclado: las flechas recorren casillas, encabezados y esquina; Enter o Espacio pinta.
 - El lienzo es la tabla: 10 × 10 casillas. Da para dibujos sencillos (un corazón, una cara, una casa).
 - Así pueden surgir patrones propios: pintar la tabla del 5, o todos los 12. Si el niño inventa y explica sus patrones, eso sustituye a muchas curiosidades.
@@ -539,7 +548,8 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.11 | **Diagonal**: los números cuadrados, con el modelo de curiosidad; «Crecer» agrega la L (saltos impares) y fuera de la diagonal se ve un rectángulo (sección 4.1.2) | Entregada |
 | 0.12 | **Rutas**: la modalidad y la operación en la dirección (`#sum/7x6`); refrescar las conserva, un enlace las abre y «atrás» vuelve a la modalidad anterior (sección 2.4) | Entregada |
 | 0.12.1 | **Compartir** en el menú: hoja de compartir del sistema o copiar el enlace; los avisos breves ya no tapan el panel (sección 2.4) | Entregada |
-| 0.13 | **Ajustes tras usarla en horizontal** (observación 5): resultado grande y centrado; titular doble en Intercambiar; diagonal discontinua; «Imprimir para doblar» con las dos gemelas y «Varias parejas»; − / + en Diagonal; «Nueva» en Pintar, que se deshace (secciones 2.1, 4.1, 4.1.1, 4.1.2 y 5.1) | Para probar |
+| 0.13 | **Ajustes tras usarla en horizontal** (observación 5): resultado grande y centrado; titular doble en Intercambiar; diagonal discontinua; «Imprimir para doblar» con las dos gemelas y «Varias parejas»; − / + en Diagonal; «Nueva» en Pintar, que se deshace (secciones 2.1, 4.1, 4.1.1, 4.1.2 y 5.1) | Revisada (observación 6) |
+| 0.14 | **Ajustes tras revisar la 0.13** (observación 6): las dos operaciones de Intercambiar una sobre la otra; «Toda la fila» en lugar de «Varias parejas»; Diagonal con dos toques por paso en los dos sentidos; panel de Pintar agrupado por función e igual en las dos orientaciones (secciones 4.1, 4.1.1, 4.1.2 y 5.1) | Para probar |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
 *Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
@@ -646,9 +656,13 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | En horizontal, el resultado va grande y centrado en el espacio libre de la columna derecha; los paneles redondean las dos esquinas | 0.13 (sección 2.1) |
 | Intercambiar: el resultado muestra las dos operaciones; se conservan las dos sumas; sin píldora | 0.13 (sección 4.1) |
 | La diagonal de Gemelas y Diagonal es discontinua, en el segundo color | 0.13 (sección 4.1.1) |
-| Imprimir para doblar: se marcan la pregunta y su gemela; «Varias parejas» con figuras simétricas | 0.13 (sección 4.1.1) |
+| Imprimir para doblar: se marcan la pregunta y su gemela; «Varias parejas» con figuras simétricas (reemplazada en la 0.14) | 0.13 (sección 4.1.1) |
 | Diagonal: control − / + de 1 × 1 a 10 × 10 en lugar de «Crecer» | 0.13 (sección 4.1.2) |
 | Pintar: botón «Nueva» en el panel; «Deshacer» vuelve al dibujo anterior | 0.13 (sección 5.1) |
+| Intercambiar: las dos operaciones una sobre la otra, con su marca (● y ◆) y los «=» alineados, también en vertical | 0.14 (sección 4.1) |
+| Imprimir para doblar: «Toda la fila» (la fila y la columna del primer factor) reemplaza a «Varias parejas»; la misma pregunta imprime siempre la misma hoja | 0.14 (sección 4.1.1) |
+| Diagonal: dos toques por paso; al crecer, la L hueca y luego llena; al achicar, la L se vacía y luego sale; el 10 × 10 se completa | 0.14 (sección 4.1.2) |
+| Panel de Pintar igual en las dos orientaciones: colores, goma y Espejo arriba; «Deshacer» solo; Nueva, Mis tablas e Imprimir juntos | 0.14 (sección 5.1) |
 | Actualizaciones: se descargan en segundo plano y se aplican solo cuando la app pasa a segundo plano | 0.2 |
 | Todo el código en inglés (identificadores, comentarios, archivos, commits) | 14/12/2026 |
 | Interfaz en español e inglés desde la primera versión; idioma inicial según el dispositivo | 14/12/2026 |
@@ -695,6 +709,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.14, ajustes tras revisar la 0.13 (19/12/2026; observación 6):** Intercambiar pone las dos operaciones una sobre la otra, con su marca y los «=» alineados; «Imprimir para doblar» cambia «Varias parejas» por «Toda la fila»; en Diagonal cada paso lleva dos toques, al crecer y al achicar, y el 10 × 10 se completa; el panel de Pintar se agrupa por función y es el mismo en vertical y en horizontal, con «Deshacer» aparte de Nueva, Mis tablas e Imprimir.
 - **0.13, ajustes tras usarla en horizontal (19/12/2026):** resultado grande y centrado entre el encabezado y el panel, y paneles con las dos esquinas redondeadas; Intercambiar dice «4 × 7 = 28 · 7 × 4 = 28» y conserva las sumas; la diagonal pasa a ser discontinua (se prefirió a cambiarla a azul); la hoja para doblar marca las dos gemelas y ofrece «Varias parejas» con figuras; Diagonal crece y se achica con − / +; Pintar suma «Nueva», que se deshace con «Deshacer», y en horizontal el Espejo abre la fila de acciones.
 - **Cierre de 0.11, 0.12 y 0.12.1 (16/12/2026):** Diagonal, Rutas y Compartir quedan validadas tras probarlas, incluido Compartir como botón redondo con icono. «Otra al azar» se queda en Tapar.
 - **0.12.1, compartir:** botón «Compartir» en el menú; tras probarlo, Compartir y Ajustes pasan a ser dos botones redondos con icono en una fila centrada, para no confundirse con las modalidades. Abre la hoja de compartir del sistema o copia el enlace con el aviso «Enlace copiado». Solo viajan el título y el enlace. Los avisos breves se muestran por encima del panel abierto y centrados en su columna, para no tapar sus botones ni la tabla.

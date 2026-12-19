@@ -92,8 +92,8 @@ describe('openRoute', () => {
   });
 
   it('never opens a curiosity shown', () => {
-    const shown: State = { ...initialState, mode: 'diagonal', row: 4, col: 4, shown: true, grew: true };
-    expect(open('#diagonal/4x4', shown)).toMatchObject({ row: 4, col: 4, shown: false, grew: false });
+    const shown: State = { ...initialState, mode: 'diagonal', row: 4, col: 4, shown: true, edge: 'grow' };
+    expect(open('#diagonal/4x4', shown)).toMatchObject({ row: 4, col: 4, shown: false, edge: null });
   });
 
   it('keeps a twins question found exactly twice', () => {

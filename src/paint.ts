@@ -9,10 +9,11 @@ export interface PaintPanel {
 }
 
 /**
- * The 'paint' mode panel, under the board: the palette (eight colors in two
- * rows of four; the eraser ends the first row and the mirror toggle the
- * second; in landscape it opens the row of actions); under them, "Undo",
- * "New", "My tables" and "Print" as icons alone. The mirror is not a tool but a
+ * The 'paint' mode panel, under the board, the same in portrait and in
+ * landscape, grouped by what each button does. How to paint: eight colors in
+ * two rows of four; the eraser ends the first row and the mirror toggle the
+ * second. Under them, icons alone: "Undo" by itself on the left, then the
+ * table as a whole, "New", "My tables" and "Print". The mirror is not a tool but a
  * switch that works with any of them: on, it is filled (not ringed). The
  * chosen swatch has a thick ring and a check mark, so it does not rely on
  * color alone; it is the only place that shows the tool (the result strip
@@ -64,8 +65,10 @@ export function createPaintPanel(
   const undo = action(icons.undo);
   // A finger may rest on "Undo" while looking at the table: a long press counts.
   onPress(undo, () => workshop.undo());
-  // "New" sits next to "Undo": a tap by mistake is undone right there.
+  // "New" goes with the table's other actions, apart from "Undo"; a tap by
+  // mistake is still undone with it.
   const create = action(icons.plus);
+  create.dataset.new = '';
   create.addEventListener('click', () => workshop.create());
   const gallery = action(icons.gallery);
   gallery.setAttribute('aria-haspopup', 'dialog');
@@ -77,15 +80,8 @@ export function createPaintPanel(
   const actions = document.createElement('div');
   actions.className = 'paint-actions';
   actions.append(undo, create, gallery, print);
+  palette.append(mirror);
   panel.append(palette, actions);
-
-  // In landscape the palette is a 3 × 3 grid with no room left for the
-  // mirror: it opens the row of actions instead. In portrait it ends the
-  // palette's second row, under the eraser.
-  const landscape = matchMedia('(orientation: landscape)');
-  const placeMirror = () => (landscape.matches ? actions.prepend(mirror) : palette.append(mirror));
-  placeMirror();
-  landscape.addEventListener('change', placeMirror);
 
   return {
     render(state, t) {
