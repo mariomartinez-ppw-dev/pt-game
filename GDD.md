@@ -86,7 +86,7 @@ Conclusiones para el diseño:
 Pendiente de observar:
 
 - En Tapar, ¿usa las casillas vecinas como pista?
-- Con «Otra al azar» (§3.3): ¿lo usa como juego, varias preguntas seguidas, o como una pregunta suelta? ¿Pide llevar la cuenta? ¿Piensa antes de revelar o revela enseguida? ¿Busca la respuesta en las vecinas o la recuerda? Las respuestas deciden si se queda en Tapar o pasa a una sección propia de juegos.
+- Con «Otra al azar» (§3.3): ¿lo usa como juego, varias preguntas seguidas, o como una pregunta suelta? ¿Pide llevar la cuenta? ¿Piensa antes de revelar o revela enseguida? ¿Busca la respuesta en las vecinas o la recuerda? *(Se queda en Tapar, acordado el 16/12/2026; solo se reconsidera si la prueba real lo pide.)*
 - Si usa Suma como puente entre contar casillas y sumar.
 - Si Intercambiar, ya alineado con la fila, le despierta la pregunta «¿por qué da lo mismo?».
 
@@ -104,7 +104,7 @@ La aplicación abre directamente en la tabla. El niño puede empezar tocando un 
 
 *Horizontal (acordado, 0.13; observación 5):* la tabla a la izquierda; a la derecha, el nombre de la modalidad y el menú arriba, el panel abajo y, en el espacio libre entre ellos, **el resultado más grande y centrado**. Los paneles redondean las dos esquinas de arriba, como en vertical. El hueco a la izquierda de la tabla es el lugar del asa de la regla, no un margen.
 
-No hay barra permanente de herramientas. El mismo tablero sirve para el niño y el adulto. **En la primera versión la tabla siempre cabe entera en la pantalla, sin zoom ni desplazamiento.** *(Propuesta: el zoom choca con los gestos del navegador y con el arrastre de las guías.)*
+No hay barra permanente de herramientas. El mismo tablero sirve para el niño y el adulto. **En la primera versión la tabla siempre cabe entera en la pantalla, sin zoom ni desplazamiento.** *(Acordado, 19/12/2026: el zoom choca con los gestos del navegador y con el arrastre de las guías.)*
 
 ### 2.2 El menú
 
@@ -222,7 +222,7 @@ Solo se tapa **el cruce de las guías**: la casilla muestra «?», la franja «7
 - **No hay partida:** sin puntaje, sin rondas, sin final. Tocarlo otra vez sortea otra pregunta. Si el niño toca una casilla o mueve una guía mientras saltan, los saltos se detienen y vale su elección. Cambiar de modalidad los cancela.
 - Responde solo a un toque, sin sonido ni vibración. Con movimiento reducido, las asas van directo a la pregunta.
 - *Descartado (0.7.2):* puntaje, número de rondas y escribir la respuesta. Chocan con «sin gamificación», convierten el error en algo malo y cambian el ciclo de anticipar y comprobar por uno de acertar. Se reconsidera solo si la prueba real lo pide.
-- *Ubicación provisional (0.7.2):* se puso en Tapar porque comparte el ciclo de anticipar y comprobar, pero por su forma de juego quizá merezca una sección propia. Se decide tras observar al niño (§1.1) y si aparecen otros juegos (§9, Pendientes). Mientras tanto, no se crea la sección.
+- *Ubicación (acordada el 16/12/2026):* se queda en Tapar, porque comparte el ciclo de anticipar y comprobar. No hay sección propia de juegos.
 - *Descartado (0.7.2):* que con la regla fija en una fila solo salte la columna. Después de la primera pregunta las dos guías siempre están puestas, así que la fila quedaría fija para siempre.
 
 **Regla de ocultación.** Hasta revelar la casilla, el producto permanece oculto en la casilla, la franja, las etiquetas accesibles y las explicaciones. Se garantiza en un único lugar (`cellView`, sección 7).
@@ -342,7 +342,7 @@ Marca todas las casillas con el producto elegido: «El 24 aparece 4 veces: 3 × 
 
 ### 4.3 Múltiplos
 
-Marca los productos divisibles por un número del 2 al 10. Pregunta: «¿Por qué aparece el 12 en una fila y una columna que no son del 6?». *(Propuesta: «Pares e impares» no es un patrón propio; es Múltiplos de 2, y los impares son las casillas sin marcar.)* Con Múltiplos de 2 se marcan 75 de las 100 casillas: el diseño de la marca es delicado.
+Marca los productos divisibles por un número del 2 al 10. Pregunta: «¿Por qué aparece el 12 en una fila y una columna que no son del 6?». *(Acordado, 19/12/2026: «Pares e impares» no es un patrón propio; es Múltiplos de 2, y los impares son las casillas sin marcar.)* Con Múltiplos de 2 se marcan 75 de las 100 casillas: el diseño de la marca es delicado.
 
 ### 4.4 Comparar filas y columnas
 
@@ -382,7 +382,7 @@ Son patrones que se pueden descubrir en la tabla. **Ninguno es todavía una moda
 
 > El niño hace suya la tabla: la decora a su gusto y se la lleva en papel, como un recurso que puede usar (por ejemplo, plastificada).
 
-Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño. La tabla base, fuera del Taller, sigue siendo neutra.
+Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño. La tabla base, fuera del Taller, sigue siendo neutra *(acordado, 19/12/2026)*.
 
 *Acordado (borrador 0.8):* el Taller tiene **una sola modalidad, Pintar**. «Imprimir» no es una modalidad sino una acción, y va como botón en el panel de Pintar, junto a «Mis tablas». Así no hay que pasar por el menú para imprimir lo que se acaba de pintar.
 
@@ -580,7 +580,7 @@ TypeScript sin framework, con pocas capas:
 - **Selector `cellView(state, r, c)`:** la única fuente de lo que muestra cada casilla (número o «?», marcas, recorrido, seleccionada). La tabla, la franja, las etiquetas ARIA y las explicaciones leen el producto **solo** a través de él. Así la regla de ocultación se garantiza en un único lugar.
 - **Presentación:** las celdas se crean una sola vez y después solo se actualizan sus atributos `data-*`. El aspecto lo resuelve el CSS.
 - **Instrumentos:** traducen Pointer Events y teclado en acciones.
-- **Preferencias:** separadas de la exploración, en `localStorage` con número de versión. *(Pendiente: el dibujo del Taller, sección 5.3.)*
+- **Preferencias:** separadas de la exploración, en `localStorage` con número de versión. Los dibujos del Taller se guardan aparte, también con versión (`pt-game:drawings`, sección 5.2).
 
 No se crean abstracciones (registros de modalidades, plugins) hasta que haya tres casos reales. Con las tres secciones, la lista del menú pasa a ser datos (sección y modalidades); sigue sin hacer falta un registro.
 
@@ -703,6 +703,9 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Rutas con almohadilla (`#sum/7x6`): modalidad y operación en la dirección; «atrás» vuelve a la modalidad anterior; mover las guías no crea entradas en el historial. Diseño acordado en la 0.6; **implementado en la 0.12** para mostrar la app a más gente y recibir opiniones | 0.6, tras probarla; 0.12 (sección 2.4) |
 | «Compartir» en el menú: botón redondo con icono, junto al de «Ajustes» (último) en una fila centrada debajo del separador; hoja de compartir del sistema o, si no existe, copiar el enlace; solo el título y el enlace, nunca la operación con su resultado; icono de tres puntos unidos | 0.12.1 (sección 2.4) |
 | «Otra al azar» se queda en Tapar; no hay sección propia de juegos | 16/12/2026 (sección 3.3) |
+| Fuera del Taller, la tabla no lleva color decorativo | 19/12/2026 (sección 5) |
+| Tabla siempre completa en pantalla, sin zoom ni desplazamiento, en la primera versión | 19/12/2026 (sección 2.1) |
+| Quitar «Pares e impares» de Múltiplos de 2; los impares se prueban como patrón propio, pintando | 19/12/2026 (secciones 4.3 y 4.5) |
 | Un enlace abre la pregunta, nunca la respuesta: no viajan el paso de la suma, «Revelar» ni «Mostrar». En Gemelas la casilla tiene que ser una pregunta válida; en Diagonal vale cualquiera; Pintar es solo `#paint` | 0.12 (sección 2.4) |
 
 ### Propuestas (a la espera de confirmación)
@@ -715,10 +718,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Reconsiderar el espejo, ahora como forma de toda la tabla (la diagonal), no como resultado; quizá como espejo diagonal en Pintar | 4.5 |
 | «De la curiosidad al pincel»: ver el patrón y después reproducirlo pintando | 6 |
 | Intercambiar pasa a Entender si el niño lo usa como estrategia para obtener un resultado (8 × 3 a partir de 3 × 8) | 1, 4.1 |
-| Fuera del Taller, la tabla no lleva color decorativo | 5 |
-| Tabla siempre completa en pantalla, sin zoom, en la primera versión | 2.1 |
 | Comparar: Atenuar primero; Contraer después, si hace falta | 4.4 |
-| Quitar «Pares e impares» de Múltiplos de 2; los impares se prueban como patrón propio, pintando (sección 4.5) | 4.3, 4.5 |
 
 ### Pendientes
 
@@ -728,6 +728,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **Revisión de pendientes (19/12/2026):** pasan a acordadas tres propuestas que ya se cumplían: la tabla neutra fuera del Taller, la tabla completa sin zoom y quitar «Pares e impares» de Múltiplos. Se quitan del documento dos restos desactualizados: la ubicación de «Otra al azar» (ya acordada en Tapar) y el dibujo del Taller como pendiente en la arquitectura (resuelto en la 0.8).
 - **0.14.3, la tabla como protagonista (19/12/2026; observación 9):** los botones de Pintar vuelven a 44 px en horizontal; el espacio libre sobre el panel se acepta.
 - **0.14.2, ajustes tras revisar la 0.14.1 (19/12/2026; observación 8):** la línea de la diagonal se corta alrededor del número; la animación de la L pasa de 900 a 650 ms; en horizontal, las muestras y los botones de Pintar crecen con el ancho de la columna.
 - **0.14.1, Diagonal con un toque (19/12/2026; observación 7):** se vuelve a un toque por paso; la L del paso aparece hueca y se rellena al crecer, y se vacía y desvanece al achicar, como animación en CSS.
