@@ -36,7 +36,7 @@ const at = (
   col: number,
   sum: number | null = null,
   mode: State['mode'] = sum === null ? 'table' : 'sum',
-): State => ({ mode, row, col, sum, sumShape: 'numbers', revealed: false, rolling: false, shown: false, tried: [], edge: null, placed: emptyPlaced(), picked: null, aim: null });
+): State => ({ mode, row, col, sum, sumShape: 'numbers', revealed: false, rolling: false, shown: false, tried: [], edge: null, placed: emptyPlaced(), picked: null, aim: null, buildKind: 'free', buildRow: null, rowPlaced: emptyPlaced() });
 
 describe('store', () => {
   it('starts in the plain table: guides parked, sum closed', () => {

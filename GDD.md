@@ -291,6 +291,7 @@ Inspirada en el tablero pitagórico Montessori: la tabla aparece **vacía** y el
 
 - **Libre:** toda la tabla vacía y las 100 fichas en la bandeja. Se guarda **una sola construcción** en el dispositivo, sola, sin versiones ni galería: al volver a Construir sigue como quedó.
 - **Tabla del n** *(entrega 0.15.6)*: se elige n (de 1 a 10). Solo la fila n tiene huecos, y en la bandeja solo están sus fichas. El resto de la tabla queda **vacío y sin huecos**, para que la columna n no dé las respuestas. **No se guarda** y no toca la construcción Libre: siempre empieza de cero *(confirmado al empezar la 0.15)*.
+  - *Acordado en la 0.15.6:* al elegir «Tabla del…», la tabla queda en blanco, sin ninguna fila, y en el lugar de la bandeja aparecen los números **del 1 al 10** en dos filas; la franja dice «Elegir una tabla». Al tocar uno, vuelve la bandeja con **solo las 10 pilas** de esa fila (una ficha cada una, en orden ascendente), y la píldora dice «Tabla del 7». Tocar de nuevo esa opción de la píldora vuelve a los números, y la tabla elegida empieza de cero, aunque sea la misma. Las casillas fuera de juego tienen un fondo apenas más oscuro que los huecos, y el encabezado de la fila n se resalta como el de una guía. Al elegir la modalidad en el menú, siempre empieza en Libre; salir de Construir descarta la tabla del n. Con teclado: las flechas recorren los números, Enter elige y lleva el foco a la bandeja; al elegir una ficha, el foco va al primer hueco libre.
 
 **Regla de ocultación.** En Construir, `cellView` muestra un hueco o **el valor de la ficha puesta**, nunca el producto real: ni la casilla, ni la franja, ni ARIA revelan qué va en un hueco. Una ficha equivocada se lee con su propio valor.
 
@@ -619,8 +620,8 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.15.2 | Construir: panel con «Comprobar» y «Desarmar» (confirmación en el mismo lugar); bandeja con pilas y siluetas, que se desplaza si no cabe; colocar por toque y teclado; entrada en el menú y ruta `#build`. La píldora «Libre \| Tabla del…» se pasa a la 0.15.6, con su segunda opción. En horizontal, 8 columnas en lugar de 9 (fichas de unos 42 px) | Aprobada |
 | 0.15.3 | Construir: arrastre con imán al hueco libre más cercano; la ficha flota sobre el dedo y se asienta cerca del hueco; las guías y la franja marcan el destino; en una bandeja que se desplaza, apoyar el dedo levanta la ficha | Aprobada |
 | 0.15.4 | Construir: animación al colocar (trazo por los bordes de la casilla) | Aprobada |
-| 0.15.5 | Construir: Comprobar y Desarmar con física (Matter.js, carga diferida y guardada para usar sin conexión) | En revisión |
-| 0.15.6 | Construir: Tabla del n (solo la fila n tiene huecos) | — |
+| 0.15.5 | Construir: Comprobar y Desarmar con física (Matter.js, carga diferida y guardada para usar sin conexión) | Aprobada |
+| 0.15.6 | Construir: píldora «Libre \| Tabla del…»; n se elige con los números del 1 al 10 en el lugar de la bandeja; solo la fila n tiene huecos y la bandeja muestra sus 10 pilas | Aprobada |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
 *Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
@@ -768,6 +769,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Construir: física con **Matter.js**, incluida en la app y cargada solo en Construir; con movimiento reducido, sin temblor ni física. Primera librería en la app publicada | 0.15.0 (secciones 3.5 y 7) |
 | Construir: se guarda una sola construcción Libre (`pt-game:build`, con versión); «Tabla del n» no se guarda ni la toca. Sin sonido en la primera versión. Si la bandeja no cabe: fichas de 40 px y, si aun así no cabe, solo la bandeja se desplaza. Ruta `#build` | 0.15.0, supuestos confirmados (sección 3.5) |
 | Descartado en Construir: sacudir el teléfono para tirar fichas | 0.15.0 (sección 3.5) |
+| Construir, Tabla del n: n se elige con los números del 1 al 10 en el lugar de la bandeja (no con el encabezado de la fila ni con − / +); la bandeja muestra solo sus 10 pilas; al elegir «Tabla del…» no aparece ninguna fila hasta elegir n | 0.15.6 (sección 3.5) |
 
 ### Propuestas (a la espera de confirmación)
 
@@ -789,6 +791,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.15.6, Tabla del n (19/12/2026):** se acuerda cómo elegir n (los números del 1 al 10 donde va la bandeja), que la bandeja muestre solo las 10 pilas de la fila y que no aparezca ninguna fila hasta elegir.
 - **0.15.0, Construir (19/12/2026):** la idea de las fichas Montessori (sección 6) pasa a ser la modalidad Construir, en Entender (sección 3.5), con el plan de entregas 0.15.1 a 0.15.6. Se confirman los supuestos: solo se guarda Libre, el trazo recorre la casilla, la bandeja se desplaza si no cabe con fichas de 40 px, y sin sonido. Matter.js es la primera librería de la app publicada.
 - **0.14.4, Diagonal como Cuadrados (19/12/2026; observación 10):** la L de cada paso crece y se va con la misma transición que la pestaña Cuadrados de Suma; se quita el recuadro de otro color.
 - **Revisión de pendientes (19/12/2026):** pasan a acordadas tres propuestas que ya se cumplían: la tabla neutra fuera del Taller, la tabla completa sin zoom y quitar «Pares e impares» de Múltiplos. Se quitan del documento dos restos desactualizados: la ubicación de «Otra al azar» (ya acordada en Tapar) y el dibujo del Taller como pendiente en la arquitectura (resuelto en la 0.8).

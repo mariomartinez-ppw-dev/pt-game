@@ -15,12 +15,22 @@ export type Placed = readonly number[];
 export const emptyPlaced = (): Placed => Array.from({ length: CELL_COUNT }, () => 0);
 
 /**
- * How many tiles of each value the tray holds: one per cell with that
- * product. 42 distinct values, none with more than 4 tiles.
+ * The rows whose cells are holes: every row in Free, only row n in
+ * "Times table of n" (none until n is chosen). The other cells are blank:
+ * no hole and no tile, so column n gives no answers away (GDD §3.5).
  */
-export function tileCounts(): ReadonlyMap<number, number> {
+export type Rows = readonly number[];
+
+export const ALL_ROWS: Rows = factors();
+
+/**
+ * How many tiles of each value the tray holds: one per hole with that
+ * product. With every row, 42 distinct values, none with more than 4
+ * tiles; with one row, its 10 values, one tile each.
+ */
+export function tileCounts(rows: Rows = ALL_ROWS): ReadonlyMap<number, number> {
   const counts = new Map<number, number>();
-  for (const row of factors()) {
+  for (const row of rows) {
     for (const col of factors()) {
       const value = product(row, col);
       counts.set(value, (counts.get(value) ?? 0) + 1);
@@ -29,15 +39,16 @@ export function tileCounts(): ReadonlyMap<number, number> {
   return counts;
 }
 
-const COUNTS = tileCounts();
+const ALL_COUNTS = tileCounts();
+const countsOf = (rows: Rows) => (rows === ALL_ROWS ? ALL_COUNTS : tileCounts(rows));
 
 /** Tiles of `value` already on the board. */
 const placedOf = (placed: Placed, value: number): number =>
   placed.reduce((n, tile) => n + (tile === value ? 1 : 0), 0);
 
 /** Tiles of `value` still in the tray (0 for a value that has no tiles). */
-export const tilesLeft = (placed: Placed, value: number): number =>
-  Math.max(0, (COUNTS.get(value) ?? 0) - placedOf(placed, value));
+export const tilesLeft = (placed: Placed, value: number, rows: Rows = ALL_ROWS): number =>
+  Math.max(0, (countsOf(rows).get(value) ?? 0) - placedOf(placed, value));
 
 export interface Stack {
   value: number;
@@ -48,22 +59,27 @@ export interface Stack {
 }
 
 /** The tray: one stack per value, smallest first. Stacks never move, even when empty. */
-export function stacks(placed: Placed): Stack[] {
-  return [...COUNTS.entries()]
+export function stacks(placed: Placed, rows: Rows = ALL_ROWS): Stack[] {
+  return [...countsOf(rows).entries()]
     .sort(([a], [b]) => a - b)
-    .map(([value, total]) => ({ value, total, left: tilesLeft(placed, value) }));
+    .map(([value, total]) => ({ value, total, left: tilesLeft(placed, value, rows) }));
 }
+
+/** A cell of `rows` with no tile yet. */
+export const isHole = (placed: Placed, row: number, col: number, rows: Rows = ALL_ROWS): boolean =>
+  inTable(row, col) && rows.includes(row) && placed[cellIndex(row, col)] === 0;
 
 /**
  * Puts a tile of `value` in the hole at row × col. Nothing changes if the
- * hole is taken, the cell is outside the table or the stack is empty.
+ * hole is taken, the cell is not a hole of `rows` or the stack is empty.
  * Any value fits any hole: checking comes later, and only when asked.
  */
-export function place(placed: Placed, row: number, col: number, value: number): Placed {
-  const index = cellIndex(row, col);
-  if (!inTable(row, col) || placed[index] !== 0 || tilesLeft(placed, value) === 0) return placed;
+export function place(
+  placed: Placed, row: number, col: number, value: number, rows: Rows = ALL_ROWS,
+): Placed {
+  if (!isHole(placed, row, col, rows) || tilesLeft(placed, value, rows) === 0) return placed;
   const next = [...placed];
-  next[index] = value;
+  next[cellIndex(row, col)] = value;
   return next;
 }
 
@@ -143,13 +159,15 @@ export const MAGNET_REACH = 0.5;
  * Any free hole, never only the right one: the magnet helps to aim, not to
  * answer. Null when the tile is away from the table or no hole is free.
  */
-export function nearestHole(placed: Placed, row: number, col: number): Cell | null {
+export function nearestHole(
+  placed: Placed, row: number, col: number, rows: Rows = ALL_ROWS,
+): Cell | null {
   const low = 0.5 - MAGNET_REACH;
   const high = TABLE_SIZE + 0.5 + MAGNET_REACH;
   if (!(row >= low && row <= high && col >= low && col <= high)) return null;
   let best: Cell | null = null;
   let bestDistance = Infinity;
-  for (const r of factors()) {
+  for (const r of rows) {
     for (const c of factors()) {
       if (placed[cellIndex(r, c)] !== 0) continue;
       const distance = (r - row) ** 2 + (c - col) ** 2;

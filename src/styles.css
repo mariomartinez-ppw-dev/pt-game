@@ -21,6 +21,8 @@
      edge that shows each tile under it in the stack. */
   --tile-bg: light-dark(#ffffff, #2b3038);
   --tile-edge: light-dark(#a8a397, #5b6069);
+  /* Build, times table: the cells out of play, a shade off the background. */
+  --blank: light-dark(#eeebe4, #23272d);
 
   /* Workshop palette (GDD §5.1): light tints so the numbers stay readable;
      in the dark theme, deeper versions of the same colors. Numbers on a
@@ -1525,7 +1527,7 @@ button:focus-visible {
   justify-content: center;
   gap: 0.3rem;
   /* The board's full width stays, as in every mode; the rest is the tray's. */
-  max-height: max(7rem, 100dvh - 100vw - 10rem);
+  max-height: max(7.5rem, 100dvh - 100vw - 10rem);
   overflow-y: auto;
   overscroll-behavior: contain;
   /* Room for the picked stack's lift and ring at the top. */
@@ -1772,6 +1774,38 @@ button:focus-visible {
   justify-content: center;
 }
 
+/* Free | Times table of n. */
+.build-kinds {
+  justify-self: center;
+}
+
+/* "Times table of n": the rows out of play are blank, not holes, so the
+   row n stands alone (and column n gives no answers away). */
+.cell[data-blank] {
+  background: var(--blank);
+}
+
+/* Choosing n: the numbers 1 to 10 where the tray goes, in two rows. */
+.row-choices {
+  display: grid;
+  grid-template-columns: repeat(5, var(--tile));
+  justify-content: center;
+  gap: 0.5rem;
+  padding-block: 0.25rem;
+}
+
+.row-choice {
+  height: var(--tile);
+  padding: 0;
+  border: 0.1rem solid var(--accent);
+  border-radius: 0.4rem;
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (orientation: landscape) {
   /* 8, not 9: the right column is at most 24rem, and 9 tiles would be
      about 37 px, under the 40 px minimum (agreed in 0.15.2). */
@@ -1780,7 +1814,8 @@ button:focus-visible {
   }
 
   .tray {
-    max-height: max(7rem, 100dvh - 11rem);
+    /* Minus the pill, the actions and the strip above. */
+    max-height: max(7.5rem, 100dvh - 14.75rem);
   }
 }
 

@@ -1,6 +1,6 @@
 import type { Board } from './board';
 import { nearestHole, tilesLeft } from './build';
-import { pickStack, placeTile, type Store } from './state';
+import { boardTiles, holeRows, pickStack, placeTile, type Store } from './state';
 
 /** Movement (px) that turns a press on a stack into a drag instead of a tap. */
 const DRAG_THRESHOLD = 8;
@@ -134,7 +134,8 @@ export function attachTileDrag(
     const cy = y - ABOVE_FINGER - size / 2;
     const row = (cy - area.top) / area.cellHeight + 0.5;
     const col = (cx - area.left) / area.cellWidth + 0.5;
-    const aim = nearestHole(store.get().placed, row, col);
+    const state = store.get();
+    const aim = nearestHole(boardTiles(state), row, col, holeRows(state));
     store.set({ aim });
     const snapped = aim !== null && Math.abs(aim.row - row) < SNAP && Math.abs(aim.col - col) < SNAP;
     if (aim && snapped) {
@@ -166,7 +167,7 @@ export function attachTileDrag(
     const state = store.get();
     const aim = state.aim;
     store.set({ aim: null });
-    if (!cancelled && aim && tilesLeft(state.placed, value) > 0) {
+    if (!cancelled && aim && tilesLeft(boardTiles(state), value, holeRows(state)) > 0) {
       store.set(placeTile(store.get(), aim.row, aim.col, value));
     }
     float?.remove();

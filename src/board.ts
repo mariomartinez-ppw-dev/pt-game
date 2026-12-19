@@ -155,6 +155,8 @@ export function createBoard(el: HTMLElement): Board {
 
   /** Which cells were holes at the last update in Build, to see a tile land. */
   let lastHoles: boolean[][] | null = null;
+  /** Free or the times table of n: another construction on the board draws no strokes. */
+  let lastScope = '';
 
   let lastStrings: Strings | null = null;
   let last = { row: 0, col: 0, rolling: false };
@@ -200,6 +202,11 @@ export function createBoard(el: HTMLElement): Board {
     // paints, places a tile, or answers the curiosity.
     const guides = paint === null && state.mode !== 'build' && !TAP_MODES.includes(state.mode);
     const building = state.mode === 'build';
+    const scope = `${state.buildKind} ${state.buildRow}`;
+    if (scope !== lastScope) lastHoles = null;
+    lastScope = scope;
+    // "Times table of n": its row header stands out, like a guide's.
+    const tableRow = building && state.buildKind === 'row' ? state.buildRow : null;
     const holes: boolean[][] = [];
     for (const row of factors()) {
       holes[row] = [];
@@ -214,6 +221,7 @@ export function createBoard(el: HTMLElement): Board {
         else delete cell.dataset.paint;
         let label = view.hole
           ? t.cellHole(row, col)
+          : view.blank ? t.cellBlank(row, col)
           : view.hidden ? t.cellHidden(row, col) : t.cellLabel(row, col, view.text);
         if (view.twin) label = t.twinCell(label);
         if (view.tried) label = t.triedCell(label);
@@ -223,6 +231,7 @@ export function createBoard(el: HTMLElement): Board {
         if (stopped && view.selected) fadeIn(cell);
         cell.toggleAttribute('data-hidden', view.hidden);
         cell.toggleAttribute('data-hole', view.hole);
+        cell.toggleAttribute('data-blank', view.blank);
         cell.toggleAttribute('data-visited', view.visited);
         // Back from a square to its number: the number fades in.
         if (cell.hasAttribute('data-square') && !view.square) fadeIn(cell);
@@ -235,7 +244,10 @@ export function createBoard(el: HTMLElement): Board {
         cell.toggleAttribute('data-edge', view.edge);
         cell.setAttribute('aria-selected', String(view.selected));
       }
-      rowHeaders[row].toggleAttribute('data-active', guides && state.row === row && !state.rolling);
+      rowHeaders[row].toggleAttribute(
+        'data-active',
+        (guides && state.row === row && !state.rolling) || tableRow === row,
+      );
     }
     for (const col of factors()) {
       colHeaders[col].toggleAttribute('data-active', guides && state.col === col && !state.rolling);

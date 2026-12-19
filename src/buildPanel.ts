@@ -3,8 +3,12 @@ import { stacks, tilesLeft, wrongTiles } from './build';
 import type { Strings } from './i18n';
 import { icons } from './icons';
 import { onPress } from './press';
-import { checkTiles, pickStack, takeApart, type State, type Store } from './state';
+import {
+  boardTiles, checkTiles, chooseRow, holeRows, pickStack, setBuildKind, takeApart,
+  type BuildKind, type State, type Store,
+} from './state';
 import { factors } from './math';
+import { createSegmented } from './segmented';
 import { loadPhysics, stopTumble, tumble, type Tile } from './tumble';
 import { cellIndex } from './workshop';
 
@@ -20,8 +24,12 @@ export interface BuildPanel {
 }
 
 /**
- * The 'build' mode panel (GDD §3.5), under the board: the tray and two
- * actions.
+ * The 'build' mode panel (GDD §3.5), under the board: a pill (Free or
+ * "Times table of n"), the tray and two actions.
+ *
+ * Choosing the times table (also when one is on) shows the numbers 1 to 10
+ * where the tray goes; picking n brings back the tray with only its row's
+ * ten tiles.
  *
  * The tray has one stack per value, smallest first, always in the same
  * place: its height says how many tiles are left, and an empty stack leaves
@@ -39,9 +47,36 @@ export function createBuildPanel(
   board: Board,
   onPicked: () => void,
 ): BuildPanel {
+  const KINDS: BuildKind[] = ['free', 'row'];
+  const pill = createSegmented(KINDS.length, (index) => {
+    cancelConfirm();
+    store.set(setBuildKind(KINDS[index]));
+  });
+  pill.element.classList.add('build-kinds');
+
   const tray = document.createElement('div');
   tray.className = 'tray';
   tray.setAttribute('role', 'group');
+
+  // "Times table of…": n from 1 to 10, where the tray goes until it is chosen.
+  const chooser = document.createElement('div');
+  chooser.className = 'row-choices';
+  chooser.setAttribute('role', 'group');
+  const choices = factors().map((n) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'row-choice';
+    button.textContent = String(n);
+    button.tabIndex = n === 1 ? 0 : -1;
+    button.addEventListener('click', (event) => {
+      store.set(chooseRow(n));
+      // From the keyboard, on to the tray, whose stacks are now the row's.
+      if (event.detail === 0) visibleStacks()[0]?.focus();
+    });
+    chooser.append(button);
+    return button;
+  });
+  rove(chooser, () => choices);
 
   const buttons = stacks(store.get().placed).map(({ value }) => {
     const button = document.createElement('button');
@@ -68,14 +103,15 @@ export function createBuildPanel(
   };
   tray.addEventListener('scroll', markMore, { passive: true });
   window.addEventListener('resize', markMore);
-  let focusable = buttons[0].button;
-  focusable.tabIndex = 0;
+  const visibleStacks = () => buttons.map((b) => b.button).filter((button) => !button.hidden);
+  rove(tray, visibleStacks);
 
   // Tiles out of their stacks but not on the board yet: dragged or falling.
   const inHand = new Map<number, number>();
   const buttonOf = (value: number) => buttons.find((b) => b.value === value)!.button;
   function showLeft(value: number): void {
-    const left = tilesLeft(store.get().placed, value) - (inHand.get(value) ?? 0);
+    const state = store.get();
+    const left = tilesLeft(boardTiles(state), value, holeRows(state)) - (inHand.get(value) ?? 0);
     buttonOf(value).dataset.left = String(Math.max(0, left));
   }
   function carry(value: number, change: number): void {
@@ -101,7 +137,7 @@ export function createBuildPanel(
   }
   /** Placed tiles; `falls` says which ones Check (or Take apart) drops. */
   function placedTiles(all: boolean): Tile[] {
-    const { placed } = store.get();
+    const placed = boardTiles(store.get());
     const wrong = new Set(wrongTiles(placed).map(({ row, col }) => cellIndex(row, col)));
     const tiles: Tile[] = [];
     for (const row of factors()) {
@@ -112,30 +148,6 @@ export function createBuildPanel(
     }
     return tiles;
   }
-
-  tray.addEventListener('keydown', (event) => {
-    const index = buttons.findIndex(({ button }) => button === event.target);
-    if (index < 0) return;
-    const columns = getComputedStyle(tray).gridTemplateColumns.split(' ').length;
-    const step: Record<string, number> = {
-      ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns,
-      Home: -index, End: buttons.length - 1 - index,
-    };
-    if (step[event.key] === undefined) return;
-    event.preventDefault();
-    const next = buttons[Math.min(buttons.length - 1, Math.max(0, index + step[event.key]))].button;
-    focusable.tabIndex = -1;
-    next.tabIndex = 0;
-    focusable = next;
-    next.focus();
-  });
-  tray.addEventListener('focusin', (event) => {
-    const button = buttons.find((b) => b.button === event.target)?.button;
-    if (!button || button === focusable) return;
-    focusable.tabIndex = -1;
-    button.tabIndex = 0;
-    focusable = button;
-  });
 
   const action = (className: string) => {
     const button = document.createElement('button');
@@ -156,7 +168,7 @@ export function createBuildPanel(
   const live = document.createElement('p');
   live.className = 'visually-hidden';
   live.setAttribute('aria-live', 'polite');
-  panel.append(tray, actions, live);
+  panel.append(pill.element, tray, chooser, actions, live);
 
   let confirming = false;
   let texts: Strings | null = null;
@@ -226,17 +238,32 @@ export function createBuildPanel(
     }
     // The physics engine loads now, ready for the first Check.
     if (opening) void loadPhysics();
+    const choosing = state.buildKind === 'row' && state.buildRow === null;
+    pill.element.setAttribute('aria-label', t.buildKinds);
+    pill.options[0].textContent = t.buildFree;
+    pill.options[1].textContent = state.buildRow ? t.buildRowOf(state.buildRow) : t.buildRowAny;
+    pill.select(KINDS.indexOf(state.buildKind));
+    chooser.hidden = !choosing;
+    chooser.setAttribute('aria-label', t.buildRowChoices);
+    choices.forEach((button, i) => button.setAttribute('aria-label', t.buildRowOf(i + 1)));
+    tray.hidden = choosing;
     tray.setAttribute('aria-label', t.tray);
-    stacks(state.placed).forEach(({ value, left }, i) => {
-      const { button } = buttons[i];
+    const tiles = boardTiles(state);
+    // Free has every stack; the times table only its row's ten.
+    const inTray = new Map(stacks(tiles, holeRows(state)).map((stack) => [stack.value, stack.left]));
+    for (const { value, button } of buttons) {
+      const left = inTray.get(value);
+      button.hidden = left === undefined;
+      if (left === undefined) continue;
       // A tile dragged or falling is out of its stack already.
       button.dataset.left = String(Math.max(0, left - (inHand.get(value) ?? 0)));
       button.setAttribute('aria-disabled', String(left === 0));
       button.setAttribute('aria-pressed', String(state.picked === value));
       button.setAttribute('aria-label', t.stackLabel(value, left));
-    });
+    }
+    resetRoving(tray, visibleStacks());
     markMore();
-    const empty = !state.placed.some(Boolean);
+    const empty = !tiles.some(Boolean);
     if (empty) cancelConfirm();
     checkButton.textContent = t.buildCheck;
     checkButton.disabled = empty;
@@ -247,4 +274,35 @@ export function createBuildPanel(
   }
 
   return { tray, carry, render };
+}
+
+/**
+ * Roving focus over a grid of buttons: one Tab stop, the arrows move
+ * (up and down by the grid's column count), Home and End go to the ends.
+ */
+function rove(container: HTMLElement, items: () => HTMLElement[]): void {
+  container.addEventListener('keydown', (event) => {
+    const list = items();
+    const index = list.indexOf(event.target as HTMLElement);
+    if (index < 0) return;
+    const columns = getComputedStyle(container).gridTemplateColumns.split(' ').length;
+    const step: Record<string, number> = {
+      ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns,
+      Home: -index, End: list.length - 1 - index,
+    };
+    if (step[event.key] === undefined) return;
+    event.preventDefault();
+    list[Math.min(list.length - 1, Math.max(0, index + step[event.key]))].focus();
+  });
+  // The focused button is the Tab stop, however it got the focus.
+  container.addEventListener('focusin', (event) => {
+    const list = items();
+    if (list.includes(event.target as HTMLElement)) resetRoving(container, list, event.target as HTMLElement);
+  });
+}
+
+/** Makes `current` (or, if hidden, the first of `list`) the group's only Tab stop. */
+function resetRoving(container: HTMLElement, list: HTMLElement[], current?: HTMLElement): void {
+  const stop = current ?? list.find((item) => item.tabIndex === 0) ?? list[0];
+  for (const item of container.querySelectorAll<HTMLElement>('button')) item.tabIndex = item === stop ? 0 : -1;
 }

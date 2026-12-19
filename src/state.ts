@@ -1,4 +1,4 @@
-import { check, emptyPlaced, place, takeBack, tilesLeft, type Placed } from './build';
+import { ALL_ROWS, check, emptyPlaced, isHole, place, takeBack, tilesLeft, type Placed, type Rows } from './build';
 import { TABLE_SIZE, pickTwinQuestion, product, repeatedSum, twinQuestions, type Cell } from './math';
 import { cellIndex } from './workshop';
 
@@ -57,6 +57,11 @@ export type SumShape = 'numbers' | 'squares';
  * goes where the child taps next. Only while that stack still has tiles.
  * `aim` is for 'build' while a tile is dragged: the hole the magnet points
  * to, marked with the guides and named in the strip ("4 × 6", no product).
+ * `buildKind` is the pill of 'build': 'free' (Free, the saved `placed`) or
+ * 'row' ("Times table of n"). Choosing the mode starts on 'free'.
+ * `buildRow` is n for 'row', null until the child picks one; `rowPlaced`
+ * holds its tiles, never saved, and empties whenever n changes. Free stays
+ * as it was meanwhile.
  */
 export type Edge = 'grow' | 'shrink';
 
@@ -74,9 +79,16 @@ export interface State {
   placed: Placed;
   picked: number | null;
   aim: Cell | null;
+  buildKind: BuildKind;
+  buildRow: number | null;
+  rowPlaced: Placed;
 }
 
+/** The pill of 'build' (GDD §3.5): Free or "Times table of n". */
+export type BuildKind = 'free' | 'row';
+
 const NONE_TRIED: readonly Cell[] = [];
+const NO_TILES: Placed = emptyPlaced();
 
 export const initialState: State = {
   mode: 'table',
@@ -92,7 +104,25 @@ export const initialState: State = {
   placed: emptyPlaced(),
   picked: null,
   aim: null,
+  buildKind: 'free',
+  buildRow: null,
+  rowPlaced: NO_TILES,
 };
+
+/** 'build': the tiles on the board, Free's or the times table's. */
+export const boardTiles = (state: State): Placed =>
+  state.buildKind === 'row' ? state.rowPlaced : state.placed;
+
+const NO_ROWS: Rows = [];
+const ROW_SCOPES: Rows[] = [NO_ROWS, ...ALL_ROWS.map((n) => [n])];
+
+/** 'build': the rows with holes: all in Free, only n in the times table (none before n). */
+export const holeRows = (state: State): Rows =>
+  state.buildKind === 'row' ? ROW_SCOPES[state.buildRow ?? 0] : ALL_ROWS;
+
+/** A patch putting `tiles` on the board in use. */
+const withTiles = (state: State, tiles: Placed): Partial<State> =>
+  state.buildKind === 'row' ? { rowPlaced: tiles } : { placed: tiles };
 
 type Listener = (state: State) => void;
 
@@ -147,11 +177,25 @@ export function applyPatch(state: State, patch: Partial<State>): State {
   if (mode !== 'diagonal' || !shown || row !== col) edge = null;
   if ((edge === 'grow' && row < 2) || (edge === 'shrink' && row >= TABLE_SIZE)) edge = null;
   const placed = patch.placed ?? state.placed;
+  const buildKind: BuildKind = mode === 'build' ? (patch.buildKind ?? state.buildKind) : 'free';
+  let buildRow = patch.buildRow === undefined ? state.buildRow : patch.buildRow;
+  if (buildKind !== 'row' || buildRow === null || !Number.isInteger(buildRow) || buildRow < 1 || buildRow > TABLE_SIZE) {
+    buildRow = null;
+  }
+  // Another table starts from zero.
+  let rowPlaced = buildRow !== state.buildRow ? NO_TILES : (patch.rowPlaced ?? state.rowPlaced);
+  if (buildRow === null) rowPlaced = NO_TILES;
+  const next = { buildKind, buildRow, rowPlaced, placed } as State;
+  const tiles = boardTiles(next);
+  const rows = holeRows(next);
   let picked = patch.picked === undefined ? state.picked : patch.picked;
-  if (mode !== 'build' || (picked !== null && tilesLeft(placed, picked) === 0)) picked = null;
+  if (mode !== 'build' || (picked !== null && tilesLeft(tiles, picked, rows) === 0)) picked = null;
   let aim = patch.aim === undefined ? state.aim : patch.aim;
-  if (mode !== 'build' || (aim && placed[cellIndex(aim.row, aim.col)] !== 0)) aim = null;
-  return { mode, row, col, sum, sumShape, revealed, rolling, shown, tried, edge, placed, picked, aim };
+  if (mode !== 'build' || (aim && !isHole(tiles, aim.row, aim.col, rows))) aim = null;
+  return {
+    mode, row, col, sum, sumShape, revealed, rolling, shown, tried, edge,
+    placed, picked, aim, buildKind, buildRow, rowPlaced,
+  };
 }
 
 export function createStore(initial: State = initialState): Store {
@@ -174,6 +218,9 @@ export function createStore(initial: State = initialState): Store {
         next.edge === state.edge &&
         next.placed === state.placed &&
         next.picked === state.picked &&
+        next.buildKind === state.buildKind &&
+        next.buildRow === state.buildRow &&
+        next.rowPlaced === state.rowPlaced &&
         (next.aim === state.aim || (next.aim?.row === state.aim?.row && next.aim?.col === state.aim?.col))
       ) return;
       state = next;
@@ -199,6 +246,8 @@ export const setMode = (mode: Mode): Partial<State> => ({
   edge: null,
   picked: null,
   aim: null,
+  buildKind: 'free',
+  buildRow: null,
 });
 /** 'sum' mode: switches tab; the sum keeps its step. */
 export const setSumShape = (sumShape: SumShape): Partial<State> => ({ sumShape });
@@ -270,15 +319,23 @@ export const removeStep = (state: State): Partial<State> => ({ sum: (state.sum ?
 
 /** 'build' mode: a tile of `value` into the hole at row × col (if free and the stack is not empty). */
 export const placeTile = (state: State, row: number, col: number, value: number): Partial<State> =>
-  ({ placed: place(state.placed, row, col, value) });
+  withTiles(state, place(boardTiles(state), row, col, value, holeRows(state)));
 /** 'build' mode: a tap on a placed tile sends it back to its stack. */
 export const takeTile = (state: State, row: number, col: number): Partial<State> =>
-  ({ placed: takeBack(state.placed, row, col) });
+  withTiles(state, takeBack(boardTiles(state), row, col));
 /** 'build' mode, "Check": the wrong tiles go back to their stacks. */
-export const checkTiles = (state: State): Partial<State> => ({ placed: check(state.placed) });
+export const checkTiles = (state: State): Partial<State> => withTiles(state, check(boardTiles(state)));
 /** 'build' mode, "Take apart": every tile goes back. */
 export const takeApart = (state: State): Partial<State> =>
-  state.placed.some(Boolean) ? { placed: emptyPlaced() } : {};
+  boardTiles(state).some(Boolean) ? withTiles(state, emptyPlaced()) : {};
+/**
+ * 'build' mode, the pill: Free, or the times table. Choosing the times
+ * table (also when it is already chosen) asks for n again; Free is kept.
+ */
+export const setBuildKind = (buildKind: BuildKind): Partial<State> =>
+  ({ buildKind, buildRow: null, picked: null });
+/** 'build' mode, "Times table of n": n chosen, its row empty. */
+export const chooseRow = (n: number): Partial<State> => ({ buildRow: n, rowPlaced: NO_TILES, picked: null });
 /** 'build' mode: a tap on a stack picks its next tile; on the picked one, puts it down. */
 export const pickStack = (state: State, value: number): Partial<State> =>
   ({ picked: state.picked === value ? null : value });
@@ -288,7 +345,7 @@ export const pickStack = (state: State, value: number): Partial<State> =>
  * nothing picked does nothing.
  */
 export function tapBuild(state: State, row: number, col: number): Partial<State> {
-  if (state.placed[cellIndex(row, col)]) return takeTile(state, row, col);
+  if (boardTiles(state)[cellIndex(row, col)]) return takeTile(state, row, col);
   if (state.picked === null) return {};
   return { ...placeTile(state, row, col, state.picked), picked: null };
 }
@@ -302,6 +359,8 @@ export interface CellView {
   text: string;
   /** 'build' mode: an empty hole, waiting for a tile. */
   hole: boolean;
+  /** 'build' mode, times table: a cell out of play (not in row n), empty and not a hole. */
+  blank: boolean;
   /** The product is covered: no layer may show or announce it. */
   hidden: boolean;
   inRow: boolean;
@@ -348,7 +407,8 @@ export function cellView(state: State, row: number, col: number): CellView {
   const building = state.mode === 'build';
   const guides = state.mode !== 'paint' && !building && !TAP_MODES.includes(state.mode);
   // Build shows what was placed, never the product (GDD §3.5).
-  const tile = building ? state.placed[cellIndex(row, col)] : 0;
+  const tile = building ? boardTiles(state)[cellIndex(row, col)] : 0;
+  const inPlay = building && holeRows(state).includes(row);
   // While a tile is dragged in 'build', the guides mark the hole it aims at.
   const inRow = guides ? state.row === row : building && state.aim?.row === row;
   const inCol = guides ? state.col === col : building && state.aim?.col === col;
@@ -377,7 +437,8 @@ export function cellView(state: State, row: number, col: number): CellView {
   const swapPath: SwapPath | null = onA && onB ? 'ab' : onA ? 'a' : onB ? 'b' : null;
   return {
     text: building ? (tile ? String(tile) : '') : hidden ? HIDDEN_TEXT : String(product(row, col)),
-    hole: building && !tile,
+    hole: inPlay && !tile,
+    blank: building && !inPlay,
     hidden,
     inRow,
     inCol,

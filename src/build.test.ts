@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   check,
   deserializeBuild,
+  isHole,
   emptyPlaced,
   nearestHole,
   place,
@@ -17,8 +18,12 @@ import { strings } from './i18n';
 import { factors, product } from './math';
 import { resultText } from './result';
 import {
+  boardTiles,
   cellView,
   checkTiles,
+  chooseRow,
+  holeRows,
+  setBuildKind,
   createStore,
   initialState,
   pickStack,
@@ -301,5 +306,123 @@ describe('magnet', () => {
     store.set({ aim: { row: 1, col: 1 } });
     store.set(setMode('table'));
     expect(store.get().aim).toBeNull();
+  });
+});
+
+describe('times table of n', () => {
+  const inBuild = () => {
+    const store = createStore();
+    store.set(setMode('build'));
+    return store;
+  };
+
+  it('has one tile for each value of row n, smallest first', () => {
+    expect(stacks(emptyPlaced(), [7]).map(({ value, total }) => [value, total])).toEqual(
+      factors().map((col) => [7 * col, 1]),
+    );
+    expect(stacks(emptyPlaced(), [])).toEqual([]);
+  });
+
+  it('only row n has holes; a tile elsewhere, or a value off the row, does not go in', () => {
+    const placed = emptyPlaced();
+    expect(isHole(placed, 7, 3, [7])).toBe(true);
+    expect(isHole(placed, 3, 7, [7])).toBe(false);
+    expect(place(placed, 3, 7, 21, [7])).toBe(placed);
+    expect(place(placed, 7, 3, 24, [7])).toBe(placed);
+    // Any value of the row fits any of its holes, as in Free.
+    expect(place(placed, 7, 3, 28, [7])[cellIndex(7, 3)]).toBe(28);
+  });
+
+  it('the magnet only aims at row n', () => {
+    expect(nearestHole(emptyPlaced(), 2, 4, [7])).toEqual({ row: 7, col: 4 });
+    expect(nearestHole(emptyPlaced(), 2, 4, [])).toBeNull();
+  });
+
+  it('starts with no row: no holes and no tiles until n is chosen', () => {
+    const store = inBuild();
+    store.set(setBuildKind('row'));
+    const state = store.get();
+    expect(state.buildRow).toBeNull();
+    expect(holeRows(state)).toEqual([]);
+    expect(cellView(state, 1, 1)).toMatchObject({ hole: false, blank: true, text: '' });
+    store.set(pickStack(store.get(), 7));
+    expect(store.get().picked).toBeNull();
+  });
+
+  it('shows only row n as holes, the rest blank, never a product', () => {
+    const store = inBuild();
+    store.set(setBuildKind('row'));
+    store.set(chooseRow(7));
+    const state = store.get();
+    for (const row of factors()) {
+      for (const col of factors()) {
+        const view = cellView(state, row, col);
+        expect(view.hole).toBe(row === 7);
+        expect(view.blank).toBe(row !== 7);
+        expect(view.text).toBe('');
+      }
+    }
+    expect(summarize(state)).toEqual({ kind: 'none' });
+  });
+
+  it('places, checks and takes apart on its own row, leaving Free as it was', () => {
+    const store = inBuild();
+    store.set(placeTile(store.get(), 4, 6, 24));
+    const free = store.get().placed;
+    store.set(setBuildKind('row'));
+    store.set(chooseRow(4));
+    // Free's 24 is not on the board: row 4 starts empty.
+    expect(cellView(store.get(), 4, 6)).toMatchObject({ hole: true, text: '' });
+    store.set(tapBuild({ ...store.get(), picked: 24 }, 4, 6));
+    store.set(placeTile(store.get(), 4, 7, 32));
+    expect(boardTiles(store.get())[cellIndex(4, 6)]).toBe(24);
+    expect(cellView(store.get(), 4, 7).text).toBe('32');
+    store.set(checkTiles(store.get()));
+    expect(cellView(store.get(), 4, 7).hole).toBe(true);
+    expect(cellView(store.get(), 4, 6).text).toBe('24');
+    store.set(takeTile(store.get(), 4, 6));
+    expect(boardTiles(store.get()).some(Boolean)).toBe(false);
+    store.set(placeTile(store.get(), 4, 1, 4));
+    store.set(takeApart(store.get()));
+    expect(boardTiles(store.get()).some(Boolean)).toBe(false);
+    expect(store.get().placed).toBe(free);
+    store.set(setBuildKind('free'));
+    expect(cellView(store.get(), 4, 6)).toMatchObject({ text: '24', blank: false });
+  });
+
+  it('another table, or choosing the times table again, starts from zero', () => {
+    const store = inBuild();
+    store.set(setBuildKind('row'));
+    store.set(chooseRow(3));
+    store.set(placeTile(store.get(), 3, 3, 9));
+    store.set(chooseRow(5));
+    expect(boardTiles(store.get()).some(Boolean)).toBe(false);
+    store.set(placeTile(store.get(), 5, 1, 5));
+    store.set(setBuildKind('row'));
+    expect(store.get().buildRow).toBeNull();
+    expect(boardTiles(store.get()).some(Boolean)).toBe(false);
+  });
+
+  it('is never kept: leaving the mode, or choosing it again, starts on Free', () => {
+    const store = inBuild();
+    store.set(setBuildKind('row'));
+    store.set(chooseRow(6));
+    store.set(placeTile(store.get(), 6, 2, 12));
+    store.set(setMode('table'));
+    expect(store.get()).toMatchObject({ buildKind: 'free', buildRow: null });
+    expect(store.get().rowPlaced.some(Boolean)).toBe(false);
+    store.set(setMode('build'));
+    store.set(setBuildKind('row'));
+    store.set(chooseRow(6));
+    expect(boardTiles(store.get()).some(Boolean)).toBe(false);
+  });
+
+  it('rejects a row outside 1..10', () => {
+    const store = inBuild();
+    store.set(setBuildKind('row'));
+    for (const n of [0, 11, 2.5, NaN]) {
+      store.set(chooseRow(n));
+      expect(store.get().buildRow).toBeNull();
+    }
   });
 });

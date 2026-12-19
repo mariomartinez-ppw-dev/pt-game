@@ -89,8 +89,14 @@ const sum = createSumCard($('#sum'), $('#sum-title'), $('#sum-empty'), store);
 const cover = createCoverPanel($('#cover'), store, () =>
   board.focusCell(store.get().row, store.get().col),
 );
+// A tile picked from the keyboard: on to the board, at the last cell if it
+// is a hole, else at the first hole (in the times table, on its row).
 const build = createBuildPanel($('#build'), store, board, () =>
-  board.element.querySelector<HTMLElement>('.cell[tabindex="0"]')?.focus(),
+  (
+    board.element.querySelector<HTMLElement>('.cell[tabindex="0"][data-hole]') ??
+    board.element.querySelector<HTMLElement>('.cell[data-hole]') ??
+    board.element.querySelector<HTMLElement>('.cell[tabindex="0"]')
+  )?.focus(),
 );
 const swap = createSwapPanel($('#swap'));
 const diagonal = createDiagonalPanel($('#diagonal'), store);
@@ -146,7 +152,11 @@ function render(): void {
   const status = drawing
     ? ''
     : building
-      ? state.aim ? t.factors(state.aim.row, state.aim.col) : state.picked ? t.buildPlace(state.picked) : t.buildHint
+      ? state.aim
+        ? t.factors(state.aim.row, state.aim.col)
+        : state.picked
+          ? t.buildPlace(state.picked)
+          : state.buildKind === 'row' && state.buildRow === null ? t.buildChooseRow : t.buildHint
       : undefined;
   renderResult(resultEl, state, t, status);
   sum.render(state, t);
