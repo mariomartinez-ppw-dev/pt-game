@@ -5,6 +5,8 @@ import { onPress } from './press';
 import { checkTiles, pickStack, takeApart, type State, type Store } from './state';
 
 export interface BuildPanel {
+  /** The tray, where src/tileDrag.ts takes tiles out by dragging. */
+  tray: HTMLElement;
   render(state: State, t: Strings): void;
 }
 
@@ -45,8 +47,11 @@ export function createBuildPanel(panel: HTMLElement, store: Store, onPicked: () 
   });
   // A fade at the bottom says there are more stacks below (the tray scrolls
   // when it does not fit, so the board keeps its size).
-  const markMore = () =>
+  const markMore = () => {
     tray.toggleAttribute('data-more', tray.scrollTop + tray.clientHeight < tray.scrollHeight - 1);
+    // Only a tray that scrolls lets the finger scroll it (src/tileDrag.ts).
+    tray.toggleAttribute('data-scrolls', tray.scrollHeight > tray.clientHeight + 1);
+  };
   tray.addEventListener('scroll', markMore, { passive: true });
   window.addEventListener('resize', markMore);
   let focusable = buttons[0].button;
@@ -148,6 +153,7 @@ export function createBuildPanel(panel: HTMLElement, store: Store, onPicked: () 
   });
 
   return {
+    tray,
     render(state, t) {
       texts = t;
       panel.hidden = state.mode !== 'build';
@@ -159,7 +165,8 @@ export function createBuildPanel(panel: HTMLElement, store: Store, onPicked: () 
       tray.setAttribute('aria-label', t.tray);
       stacks(state.placed).forEach(({ value, left }, i) => {
         const { button } = buttons[i];
-        button.dataset.left = String(left);
+        // A tile being dragged is out of its stack already (src/tileDrag.ts).
+        button.dataset.left = String(left - (button.hasAttribute('data-carrying') ? 1 : 0));
         button.setAttribute('aria-disabled', String(left === 0));
         button.setAttribute('aria-pressed', String(state.picked === value));
         button.setAttribute('aria-label', t.stackLabel(value, left));

@@ -133,3 +133,31 @@ export function deserializeBuild(raw: string | null): Placed {
     return emptyPlaced();
   }
 }
+
+/** How far outside the table (in cells) a dragged tile still feels the magnet. */
+export const MAGNET_REACH = 0.5;
+
+/**
+ * The magnet (GDD §3.5): the free hole nearest to a dragged tile, whose
+ * center is at (row, col) in cell units (cell r × c is centered on r, c).
+ * Any free hole, never only the right one: the magnet helps to aim, not to
+ * answer. Null when the tile is away from the table or no hole is free.
+ */
+export function nearestHole(placed: Placed, row: number, col: number): Cell | null {
+  const low = 0.5 - MAGNET_REACH;
+  const high = TABLE_SIZE + 0.5 + MAGNET_REACH;
+  if (!(row >= low && row <= high && col >= low && col <= high)) return null;
+  let best: Cell | null = null;
+  let bestDistance = Infinity;
+  for (const r of factors()) {
+    for (const c of factors()) {
+      if (placed[cellIndex(r, c)] !== 0) continue;
+      const distance = (r - row) ** 2 + (c - col) ** 2;
+      if (distance < bestDistance) {
+        best = { row: r, col: c };
+        bestDistance = distance;
+      }
+    }
+  }
+  return best;
+}

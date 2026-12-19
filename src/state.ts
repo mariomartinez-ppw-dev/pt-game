@@ -55,6 +55,8 @@ export type SumShape = 'numbers' | 'squares';
  * kept across modes and visits.
  * `picked` is for 'build' too: the stack the child tapped, whose next tile
  * goes where the child taps next. Only while that stack still has tiles.
+ * `aim` is for 'build' while a tile is dragged: the hole the magnet points
+ * to, marked with the guides and named in the strip ("4 × 6", no product).
  */
 export type Edge = 'grow' | 'shrink';
 
@@ -71,6 +73,7 @@ export interface State {
   edge: Edge | null;
   placed: Placed;
   picked: number | null;
+  aim: Cell | null;
 }
 
 const NONE_TRIED: readonly Cell[] = [];
@@ -88,6 +91,7 @@ export const initialState: State = {
   edge: null,
   placed: emptyPlaced(),
   picked: null,
+  aim: null,
 };
 
 type Listener = (state: State) => void;
@@ -145,7 +149,9 @@ export function applyPatch(state: State, patch: Partial<State>): State {
   const placed = patch.placed ?? state.placed;
   let picked = patch.picked === undefined ? state.picked : patch.picked;
   if (mode !== 'build' || (picked !== null && tilesLeft(placed, picked) === 0)) picked = null;
-  return { mode, row, col, sum, sumShape, revealed, rolling, shown, tried, edge, placed, picked };
+  let aim = patch.aim === undefined ? state.aim : patch.aim;
+  if (mode !== 'build' || (aim && placed[cellIndex(aim.row, aim.col)] !== 0)) aim = null;
+  return { mode, row, col, sum, sumShape, revealed, rolling, shown, tried, edge, placed, picked, aim };
 }
 
 export function createStore(initial: State = initialState): Store {
@@ -167,7 +173,8 @@ export function createStore(initial: State = initialState): Store {
         next.tried === state.tried &&
         next.edge === state.edge &&
         next.placed === state.placed &&
-        next.picked === state.picked
+        next.picked === state.picked &&
+        (next.aim === state.aim || (next.aim?.row === state.aim?.row && next.aim?.col === state.aim?.col))
       ) return;
       state = next;
       listeners.forEach((listener) => listener(state));
@@ -191,6 +198,7 @@ export const setMode = (mode: Mode): Partial<State> => ({
   tried: NONE_TRIED,
   edge: null,
   picked: null,
+  aim: null,
 });
 /** 'sum' mode: switches tab; the sum keeps its step. */
 export const setSumShape = (sumShape: SumShape): Partial<State> => ({ sumShape });
@@ -341,8 +349,9 @@ export function cellView(state: State, row: number, col: number): CellView {
   const guides = state.mode !== 'paint' && !building && !TAP_MODES.includes(state.mode);
   // Build shows what was placed, never the product (GDD §3.5).
   const tile = building ? state.placed[cellIndex(row, col)] : 0;
-  const inRow = guides && state.row === row;
-  const inCol = guides && state.col === col;
+  // While a tile is dragged in 'build', the guides mark the hole it aims at.
+  const inRow = guides ? state.row === row : building && state.aim?.row === row;
+  const inCol = guides ? state.col === col : building && state.aim?.col === col;
   const asking = TAP_MODES.includes(state.mode) && state.row > 0 && state.col > 0;
   const twins = asking && state.mode === 'twins';
   const shown = twins && state.shown;

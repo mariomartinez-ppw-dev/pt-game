@@ -16,6 +16,7 @@ import { formatRoute, openRoute, parseRoute } from './route';
 import { createSettings } from './settings';
 import { deserializeBuild, serializeBuild } from './build';
 import { createBuildPanel } from './buildPanel';
+import { attachTileDrag } from './tileDrag';
 import { createStore, initialState, startDiagonal, startTwins, type State } from './state';
 import { createSumCard } from './sum';
 import { createSwapPanel } from './swap';
@@ -142,7 +143,11 @@ function render(): void {
   // Paint has no operation to show: the strip stays empty (the swatch shows the tool).
   // Build shows none either: the strip says what a tap on the board will do.
   const building = state.mode === 'build';
-  const status = drawing ? '' : building ? (state.picked ? t.buildPlace(state.picked) : t.buildHint) : undefined;
+  const status = drawing
+    ? ''
+    : building
+      ? state.aim ? t.factors(state.aim.row, state.aim.col) : state.picked ? t.buildPlace(state.picked) : t.buildHint
+      : undefined;
   renderResult(resultEl, state, t, status);
   sum.render(state, t);
   cover.render(state, t);
@@ -191,6 +196,7 @@ function followAddress(): void {
 applyLanguage();
 attachGuides(board, store);
 attachBrush(board, store, workshop);
+attachTileDrag(build.tray, board, store);
 followAddress();
 store.subscribe(render);
 store.subscribe(writeRoute);

@@ -1532,6 +1532,56 @@ button:focus-visible {
   padding-top: 0.35rem;
 }
 
+/* A finger on the tray drags tiles. When the tray scrolls, a quick vertical
+   swipe scrolls it and resting the finger lifts a tile (src/tileDrag.ts). */
+.tray {
+  touch-action: none;
+}
+
+.tray[data-scrolls] {
+  touch-action: pan-y;
+}
+
+/* Resting the finger on a stack lifts its tile, ready to drag. */
+.stack[data-lifted] {
+  transform: translateY(calc(-1 * var(--layer)));
+  box-shadow: 0 0.3rem 0.6rem rgb(0 0 0 / 0.25);
+}
+
+/* The dragged tile, above the finger: the same face as the stacks. Close to
+   a free hole it snaps in, at the cell's size. */
+.float-tile {
+  position: fixed;
+  z-index: 20;
+  width: var(--shown);
+  height: var(--shown);
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 0.15rem solid var(--fg);
+  border-radius: 0.4rem;
+  background: var(--tile-bg);
+  color: var(--fg);
+  font-size: calc(var(--shown) * 0.42);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0.4rem 0.9rem rgb(0 0 0 / 0.25);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: width 90ms ease-out, height 90ms ease-out, box-shadow 90ms ease-out;
+}
+
+.float-tile[data-snapped] {
+  box-shadow: 0 0.15rem 0.3rem rgb(0 0 0 / 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-tile {
+    transition: none;
+  }
+}
+
 /* More stacks below: the last visible row fades out, so it reads as cut. */
 .tray[data-more] {
   mask-image: linear-gradient(to bottom, #000 calc(100% - 1.75rem), transparent);

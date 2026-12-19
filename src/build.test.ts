@@ -3,6 +3,7 @@ import {
   check,
   deserializeBuild,
   emptyPlaced,
+  nearestHole,
   place,
   serializeBuild,
   stacks,
@@ -261,5 +262,44 @@ describe('picking a stack and tapping a cell', () => {
     expect(store.get().picked).toBeNull();
     store.set({ mode: 'build' });
     expect(store.get().picked).toBeNull();
+  });
+});
+
+describe('magnet', () => {
+  it('points at the hole under the tile', () => {
+    expect(nearestHole(emptyPlaced(), 4.2, 5.9)).toEqual({ row: 4, col: 6 });
+  });
+
+  it('skips taken holes: the nearest free one, right or not', () => {
+    const placed = place(emptyPlaced(), 4, 6, 25);
+    const aim = nearestHole(placed, 4, 6);
+    expect(aim).not.toBeNull();
+    expect(Math.abs(aim!.row - 4) + Math.abs(aim!.col - 6)).toBe(1);
+  });
+
+  it('reaches a little past the edge, not further', () => {
+    expect(nearestHole(emptyPlaced(), 0.1, 1)).toEqual({ row: 1, col: 1 });
+    expect(nearestHole(emptyPlaced(), 10.9, 10)).toEqual({ row: 10, col: 10 });
+    expect(nearestHole(emptyPlaced(), -0.1, 5)).toBeNull();
+    expect(nearestHole(emptyPlaced(), 11.1, 5)).toBeNull();
+    expect(nearestHole(emptyPlaced(), 5, 12)).toBeNull();
+    expect(nearestHole(emptyPlaced(), NaN, 5)).toBeNull();
+  });
+
+  it('finds nothing in a full table', () => {
+    expect(nearestHole(full(), 5, 5)).toBeNull();
+  });
+
+  it('the aim marks the guides only in build, and clears on a taken hole', () => {
+    const store = createStore();
+    store.set(setMode('build'));
+    store.set({ aim: { row: 4, col: 6 } });
+    expect(cellView(store.get(), 4, 6)).toMatchObject({ inRow: true, inCol: true, selected: true, text: '', hole: true });
+    expect(cellView(store.get(), 4, 1)).toMatchObject({ inRow: true, inCol: false });
+    store.set(placeTile(store.get(), 4, 6, 24));
+    expect(store.get().aim).toBeNull();
+    store.set({ aim: { row: 1, col: 1 } });
+    store.set(setMode('table'));
+    expect(store.get().aim).toBeNull();
   });
 });

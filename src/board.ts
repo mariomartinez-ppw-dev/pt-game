@@ -225,13 +225,15 @@ export function createBoard(el: HTMLElement): Board {
     el.toggleAttribute('data-rolling', state.rolling);
 
     // No guides in Paint (a touch paints) nor in Twins (a touch looks for a twin).
-    rowBand.hidden = state.row === 0 || !guides;
-    colBand.hidden = state.col === 0 || !guides;
+    // In Build the bands alone mark the hole a dragged tile aims at.
+    const aim = state.mode === 'build' ? state.aim : null;
+    rowBand.hidden = aim ? false : state.row === 0 || !guides;
+    colBand.hidden = aim ? false : state.col === 0 || !guides;
     rowHandle.hidden = !guides;
     colHandle.hidden = !guides;
     mirrorAxis.hidden = !paint?.mirror;
-    rowBand.style.gridRow = String(state.row + LINE_OFFSET);
-    colBand.style.gridColumn = String(state.col + LINE_OFFSET);
+    rowBand.style.gridRow = String((aim ?? state).row + LINE_OFFSET);
+    colBand.style.gridColumn = String((aim ?? state).col + LINE_OFFSET);
     place(rowHandle, state.row + LINE_OFFSET, 1);
     place(colHandle, 1, state.col + LINE_OFFSET);
     rowHandle.toggleAttribute('data-parked', state.row === 0);
