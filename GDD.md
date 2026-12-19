@@ -1,6 +1,6 @@
 # Tabla pitagórica · Laboratorio de multiplicación
 
-Documento de diseño (GDD) · Borrador 0.12 · 16 de diciembre de 2026 · Nombre provisional  
+Documento de diseño (GDD) · Borrador 0.15 · 19 de diciembre de 2026 · Nombre provisional  
 PWA para teléfonos y tabletas · Español e inglés · Tema claro y oscuro · Uso individual o acompañado
 
 > **Cómo leer este documento.** Es un documento vivo. Las decisiones tienen tres estados: **acordada** (confirmada), **propuesta** (recomendada, a la espera de confirmación) y **pendiente** (abierta). Cada estado se indica en el lugar donde aplica y se resume en la sección 9. La evidencia de uso real (sección 1.1) tiene prioridad sobre las suposiciones del resto del documento.
@@ -20,7 +20,7 @@ Las modalidades del menú se organizan en tres secciones, en este orden:
 | Sección | Para qué sirve | Modalidades |
 |---|---|---|
 | **Entender el resultado** | Resolver la operación y ver de otra forma cómo se obtiene | Tabla, Suma (pestañas Números y Cuadrados), Tapar, Construir, División |
-| **Curiosidades** | Propiedades y regularidades de la tabla: interesantes, pero no responden «¿cómo se obtiene?» | Intercambiar (conmutatividad), Gemelas (la tabla es un espejo), Diagonal (números cuadrados), Mismo resultado, Múltiplos, Comparar filas y columnas, Diagonal |
+| **Curiosidades** | Propiedades y regularidades de la tabla: interesantes, pero no responden «¿cómo se obtiene?» | Intercambiar (conmutatividad), Gemelas (la tabla es un espejo), Diagonal (números cuadrados), Mismo resultado, Múltiplos, Comparar filas y columnas |
 | **Taller** | Decorar la tabla con colores y llevársela impresa | Pintar (con «Mis tablas» e «Imprimir» en su panel) |
 
 Criterio para clasificar una idea nueva: si ayuda a obtener o explicar **un** resultado concreto, va en Entender. Si muestra una propiedad de **muchos** resultados, va en Curiosidades. Si el niño la transforma a su gusto, va en Taller. Las ideas que no encajan se discuten antes de hacerlas.
@@ -130,7 +130,7 @@ No hay barra permanente de herramientas. El mismo tablero sirve para el niño y 
 
 Descartado en el borrador 0.5: la galería de siete modalidades del borrador 0.2 (Clásica, Reglas, Comparar, Patrones, Fichas, Áreas, Dedos). Clásica y Reglas son hoy la Tabla con guías; Áreas pasa a ser Grupos (hoy la pestaña Cuadrados de Suma, sección 3.4); Dedos es redundante con las guías; Patrones se reparte en Curiosidades; Fichas espera (sección 6). *(0.15: Fichas vuelve como Construir, sección 3.5.)* También se descarta el carrusel «Ver de otra forma» con «Anterior» y «Siguiente»: cada representación es una modalidad de Entender y se elige en el menú. *(Matiz acordado en 0.7: las pestañas Números y Cuadrados de Suma no reviven el carrusel. Son dos vistas del **mismo recorrido**, comparten el paso y se eligen directamente, sin «Anterior» ni «Siguiente»; sección 3.4.)*
 
-*Acordado (0.8, tras probarla en el teléfono):* **los paneles de las modalidades (Suma, Tapar, Intercambiar y Pintar) van pegados al borde inferior**, de lado a lado, con las esquinas redondeadas solo arriba, como una barra de herramientas. Su relleno respeta la barra de gestos del teléfono, y en pantallas anchas el contenido se centra en unos 30rem. En horizontal, el panel ocupa la parte de abajo de la columna derecha, hasta el borde.
+*Acordado (0.8, tras probarla en el teléfono):* **los paneles de todas las modalidades (hoy Suma, Tapar, Construir, Intercambiar, Gemelas, Diagonal y Pintar, y los que vengan) van pegados al borde inferior**, de lado a lado, con las esquinas redondeadas solo arriba, como una barra de herramientas. Su relleno respeta la barra de gestos del teléfono, y en pantallas anchas el contenido se centra en unos 30rem. En horizontal, el panel ocupa la parte de abajo de la columna derecha, hasta el borde.
 
 ### 2.3 Qué se conserva al cambiar de modalidad
 
@@ -267,7 +267,7 @@ Inspirada en el tablero pitagórico Montessori: la tabla aparece **vacía** y el
 
 - **Bandeja.** Una **pila por valor distinto**: 42 pilas en orden ascendente (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12…), en 7 columnas en vertical y 8 en horizontal *(ajuste 0.15.2: con 9, las fichas medían unos 37 px, porque la columna derecha mide como mucho 24rem; con 8, unos 42 px)*. Fichas de 44 px. Cada pila tiene tantas fichas como casillas con ese producto: ninguna pasa de 4 (el 24 tiene 4; el 49, 1). Una sola organización, sin agrupar por decenas; se revisa con el niño.
 - **Cuántas quedan.** Lo dice la **altura de la pila** (capas visibles), sin contador numérico por ahora. El lector de pantalla dice «24, quedan 3». Una pila agotada deja su **silueta discontinua** en el mismo lugar: nada se mueve, así el niño encuentra cada número siempre en el mismo sitio.
-- **Si no cabe** *(confirmado al empezar la 0.15)*: en un teléfono típico en vertical, cabecera, tabla, seis filas de bandeja y botones suman unos 790 px. En pantallas pequeñas las fichas bajan a 40 px y, si aun así no cabe, **solo la bandeja se desplaza por dentro**. La tabla nunca se desplaza (sección 2.1). Se revisa en el teléfono en la 0.15.2.
+- **Si no cabe** *(confirmado al empezar la 0.15)*: en un teléfono típico en vertical, cabecera, tabla, seis filas de bandeja y botones suman unos 790 px. En pantallas pequeñas las fichas bajan a 40 px y, si aun así no cabe, **solo la bandeja se desplaza por dentro**. La tabla nunca se desplaza (sección 2.1). Revisado en el teléfono en la 0.15.2 (y el gesto para desplazarla, en la 0.15.3).
 
 **Colocar.**
 
@@ -632,7 +632,7 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 
 TypeScript sin framework, con pocas capas:
 
-- **Matemática:** funciones puras (`product`, `sumSteps` y, cuando hagan falta, `factorPairs`, `isMultiple`), sin DOM.
+- **Matemática:** funciones puras, sin DOM (`src/math.ts`: `product`, `repeatedSum`, `randomCell`, `twinQuestions`; cuando hagan falta, `factorPairs` e `isMultiple`). La lógica de Construir también es pura y va aparte (`src/build.ts`: fichas por valor, colocar, quitar, comprobar y desarmar).
 - **Estado:** un único objeto plano con acciones y suscriptores, sin librería. La modalidad (`mode`) vive aquí; el estado de exploración no se guarda.
 - **Selector `cellView(state, r, c)`:** la única fuente de lo que muestra cada casilla (número o «?», marcas, recorrido, seleccionada). La tabla, la franja, las etiquetas ARIA y las explicaciones leen el producto **solo** a través de él. Así la regla de ocultación se garantiza en un único lugar.
 - **Presentación:** las celdas se crean una sola vez y después solo se actualizan sus atributos `data-*`. El aspecto lo resuelve el CSS.
@@ -673,6 +673,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 6. Cambiar entre las modalidades con 4 × 6. Comprobar que hay una sola modalidad activa y que la selección sigue en 4 × 6.
 7. Elegir una modalidad, consultar otro producto y reabrir la aplicación sin conexión. Confirmar que empieza en Tabla y que conserva el idioma elegido.
 8. En Pintar: cerrar y reabrir la app (también sin conexión) y confirmar que se abre el último dibujo; Deshacer, Duplicar y Eliminar. Desde la 0.8.1: vista previa de impresión en claro y en oscuro; la hoja muestra solo el título y la tabla; probar desde el teléfono y desde la computadora.
+9. En Construir *(desde la 0.15)*: confirmar que el producto real no aparece en un hueco, la franja, ARIA ni al marcar el destino del imán (la franja dice «4 × 6», sin producto). En modo avión, «Comprobar» y «Desarmar» funcionan, es decir, Matter.js quedó guardada por el service worker. Con movimiento reducido, sin temblor ni física. Cerrar y reabrir la app conserva la construcción Libre, y «Tabla del n» no la toca. Colocar arrastrando, tocando y con teclado.
 
 **Criterio para ampliar el proyecto.** Si el niño encuentra el resultado pero no logra explicar cómo se obtiene, revisar primero Entender antes de agregar curiosidades. Si dos modalidades producen la misma experiencia, conservar la más sencilla.
 
@@ -778,7 +779,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 | Propuesta | Sección |
 |---|---|
-| Página de presentación aparte (fuera de la app, que sigue abriendo en la tabla) y medios para presentarla: vista previa al compartir, README, videos cortos, capturas, QR | — |
+| Página de presentación aparte (fuera de la app, que sigue abriendo en la tabla) y medios para presentarla: vista previa al compartir, videos cortos, capturas, QR. *(El README corto ya está en el repositorio, 19/12/2026.)* | — |
 | Revisar Intercambiar según el modelo de curiosidad (la segunda suma tapada hasta revelarla), después de la prueba en familia | 4, 4.1 |
 | Los patrones candidatos (espejo, tabla del 9, del 5 y del 10, ciclos de la última cifra, impares, vecinos del cuadrado, saltos entre cuadrados, números que no están) se prueban primero pintando, guiados por el adulto. Pasan a ser modalidad solo si despiertan preguntas y el pincel no alcanza | 4.5, 6.1 |
 | Reconsiderar el espejo, ahora como forma de toda la tabla (la diagonal), no como resultado; quizá como espejo diagonal en Pintar | 4.5 |
@@ -795,8 +796,10 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 ### Historial
 
 - **0.15.7, cerrar la tabla del n (19/12/2026):** el trazo de colocar se repite en toda la fila cuando «Comprobar» la encuentra completa y sin errores; la ficha quitada con un toque vuela a su pila en lugar de desaparecer. Se descarta usar la caída al quitar una ficha y repasar la fila al poner la última.
+- **Revisión del documento (19/12/2026):** se pone al día la cabecera (borrador 0.15), se quita «Diagonal» repetida en la tabla de secciones, la regla del panel inferior nombra todas las modalidades, la arquitectura nombra las funciones puras reales (incluida `src/build.ts`) y la sección 8 suma las comprobaciones de Construir. Se agrega un README corto al repositorio (parte de la propuesta de presentación, sección 9).
+- **0.15.1 a 0.15.5, Construir paso a paso (19/12/2026):** lógica pura, estado y guardado de la construcción Libre (0.15.1); panel, bandeja con pilas y siluetas, colocar por toque y teclado, y ruta `#build` (0.15.2; la píldora pasa a la 0.15.6 y la bandeja usa 8 columnas en horizontal); arrastre con imán y, en una bandeja que se desplaza, apoyar el dedo para levantar la ficha (0.15.3); trazo de dos colores por los bordes de la casilla al colocar (0.15.4); Comprobar y Desarmar con física, con Matter.js cargada solo en Construir (0.15.5).
 - **0.15.6, Tabla del n (19/12/2026):** se acuerda cómo elegir n (los números del 1 al 10 donde va la bandeja), que la bandeja muestre solo las 10 pilas de la fila y que no aparezca ninguna fila hasta elegir.
-- **0.15.0, Construir (19/12/2026):** la idea de las fichas Montessori (sección 6) pasa a ser la modalidad Construir, en Entender (sección 3.5), con el plan de entregas 0.15.1 a 0.15.6. Se confirman los supuestos: solo se guarda Libre, el trazo recorre la casilla, la bandeja se desplaza si no cabe con fichas de 40 px, y sin sonido. Matter.js es la primera librería de la app publicada.
+- **0.15.0, Construir (19/12/2026):** la idea de las fichas Montessori (sección 6) pasa a ser la modalidad Construir, en Entender (sección 3.5), con el plan de entregas 0.15.1 a 0.15.6 (después se sumó la 0.15.7). Se confirman los supuestos: solo se guarda Libre, el trazo recorre la casilla, la bandeja se desplaza si no cabe con fichas de 40 px, y sin sonido. Matter.js es la primera librería de la app publicada.
 - **0.14.4, Diagonal como Cuadrados (19/12/2026; observación 10):** la L de cada paso crece y se va con la misma transición que la pestaña Cuadrados de Suma; se quita el recuadro de otro color.
 - **Revisión de pendientes (19/12/2026):** pasan a acordadas tres propuestas que ya se cumplían: la tabla neutra fuera del Taller, la tabla completa sin zoom y quitar «Pares e impares» de Múltiplos. Se quitan del documento dos restos desactualizados: la ubicación de «Otra al azar» (ya acordada en Tapar) y el dibujo del Taller como pendiente en la arquitectura (resuelto en la 0.8).
 - **0.14.3, la tabla como protagonista (19/12/2026; observación 9):** los botones de Pintar vuelven a 44 px en horizontal; el espacio libre sobre el panel se acepta. Probada y aprobada el 19/12/2026.
