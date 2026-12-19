@@ -255,10 +255,43 @@ describe('workshop', () => {
     expect(workshop.view().current.id).toBe(blank);
   });
 
-  it('starts each drawing with its own undo', () => {
+  it('undoes "New": back to the drawing left, with its own undo', () => {
     const workshop = createWorkshop(memory(), clock());
     workshop.paint([0]);
+    workshop.paint([1]);
+    const left = workshop.view().current.id;
     workshop.create();
+    expect(workshop.view().canUndo).toBe(true);
+    workshop.paint([5]);
+    workshop.undo();
+    expect(workshop.view().current.cells).toEqual(emptyCells());
+    workshop.undo();
+    expect(workshop.view().current.id).toBe(left);
+    expect(workshop.view().gallery.map((d) => d.id)).toEqual([left]);
+    workshop.undo();
+    expect(workshop.view().current.cells[1]).toBe(0);
+    expect(workshop.view().current.cells[0]).toBe(1);
+  });
+
+  it('opening a drawing starts its own undo', () => {
+    const workshop = createWorkshop(memory(), clock());
+    workshop.paint([0]);
+    const a = workshop.view().current.id;
+    workshop.create();
+    workshop.paint([1]);
+    workshop.open(a);
+    expect(workshop.view().canUndo).toBe(false);
+  });
+
+  it('after "New", a drawing deleted meanwhile is not reopened', () => {
+    const workshop = createWorkshop(memory(), clock());
+    workshop.paint([0]);
+    const left = workshop.view().current.id;
+    workshop.create();
+    const blank = workshop.view().current.id;
+    workshop.remove(left);
+    workshop.undo();
+    expect(workshop.view().current.id).toBe(blank);
     expect(workshop.view().canUndo).toBe(false);
   });
 

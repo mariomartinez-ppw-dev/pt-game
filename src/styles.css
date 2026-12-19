@@ -341,12 +341,48 @@ button:focus-visible {
   outline-offset: 0.15rem;
 }
 
-/* Landscape: board on the left, result and explanation on the right. */
+/* Landscape: board on the left; on the right, the mode's name and the menu
+   on top, the result large and centered in the free space, and the panel at
+   the bottom. */
 @media (orientation: landscape) {
   .app {
     grid-template-columns: minmax(0, 1fr) minmax(15rem, 24rem);
-    grid-template-rows: auto minmax(0, 1fr);
-    grid-template-areas: 'board result' 'board explain';
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'board top' 'board result' 'board explain';
+  }
+
+  /* Its parts become the right column's own rows. */
+  .result-area {
+    display: contents;
+  }
+
+  .mode-label {
+    grid-area: top;
+    align-self: center;
+  }
+
+  .menu-open {
+    grid-area: top;
+    justify-self: end;
+  }
+
+  .result-text {
+    grid-area: result;
+    align-self: center;
+    padding-inline: 0.5rem;
+  }
+
+  .result {
+    font-size: clamp(1.5rem, 9vmin, 3rem);
+  }
+
+  .result[data-state='none'] {
+    font-size: clamp(1rem, 5vmin, 1.5rem);
+  }
+
+  .result[data-state='row'],
+  .result[data-state='col'] {
+    font-size: clamp(1.25rem, 7vmin, 2.25rem);
   }
 
   /* The panel sits at the bottom of the right column, out to the right edge. */
@@ -779,18 +815,21 @@ button:focus-visible {
   outline-offset: -0.25em;
 }
 
-/* The diagonal, once shown: a line through the cells from corner to corner,
-   so together they draw the mirror's axis across the table. */
-.cell[data-diagonal] {
-  /* "to top right": the gradient runs across, so its band lies along the
-     cell's diagonal from top left to bottom right. */
-  background-image: linear-gradient(
-    to top right,
-    transparent calc(50% - 0.07em),
-    var(--accent-b) calc(50% - 0.07em),
-    var(--accent-b) calc(50% + 0.07em),
-    transparent calc(50% + 0.07em)
-  );
+/* The diagonal, once shown: a dashed line through the cells from corner to
+   corner, so together they draw the mirror's axis across the table, like the
+   fold line on the printed sheet. Each cell holds three dashes, with half a
+   gap at each end, so the dashes run on evenly from cell to cell. Under the
+   numbers here; over the squares in Diagonal mode (below). */
+.cell[data-diagonal]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent-b);
+  --dashes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cline x1='0' y1='0' x2='100' y2='100' stroke='black' stroke-width='8' stroke-dasharray='28.28 18.86' stroke-dashoffset='37.71'/%3E%3C/svg%3E");
+  -webkit-mask: var(--dashes) center / 100% 100% no-repeat;
+  mask: var(--dashes) center / 100% 100% no-repeat;
+  pointer-events: none;
 }
 
 .curiosity {
@@ -860,6 +899,16 @@ button:focus-visible {
   color: var(--accent);
 }
 
+/* Diagonal's "−, size, +", next to "Another question": a little tighter
+   than Sum's, so both fit on one line next to the board. */
+.curiosity .sum-controls {
+  gap: 0.5rem;
+}
+
+.curiosity .sum-progress {
+  min-width: 3.5rem;
+}
+
 /* --- Diagonal mode (a curiosity, GDD §4) ---
    The figure reuses the Squares tab's filled squares; here they appear
    column by column. Only the question's cell keeps its number. */
@@ -872,19 +921,9 @@ button:focus-visible {
   color: var(--accent-fg);
 }
 
-/* The diagonal, once shown: here the line goes over the squares, so it is
-   drawn on top of the cell (the squares sit under its content). */
+/* In Diagonal mode the line goes over the squares (they sit under the cell's content). */
 .board[data-mode='diagonal'] .cell[data-diagonal]::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(
-    to top right,
-    transparent calc(50% - 0.07em),
-    var(--accent-b) calc(50% - 0.07em),
-    var(--accent-b) calc(50% + 0.07em),
-    transparent calc(50% + 0.07em)
-  );
+  z-index: auto;
 }
 
 /* The L just added when the square grew: outlined squares, not filled
@@ -1205,7 +1244,8 @@ button:focus-visible {
   stroke-width: 3;
 }
 
-/* The mirror switch, under the eraser. Off: outlined like the eraser. On:
+/* The mirror switch, under the eraser (in landscape, first in the row of
+   actions). Off: outlined like the eraser. On:
    filled with the accent (a switch, so filled rather than ringed); the
    dashed axis on the board says the same. */
 .swatch[data-mirror] {
@@ -1224,7 +1264,7 @@ button:focus-visible {
   stroke-width: 2.25;
 }
 
-/* Actions on the whole drawing (undo, my tables, print): icons alone, round
+/* Actions on the whole drawing (undo, new, my tables, print): icons alone, round
    and outlined in the accent, so they read apart from the filled swatches.
    A little more space above them sets them off as their own group. */
 .paint-actions {
@@ -1264,10 +1304,11 @@ button:focus-visible {
     grid-row: auto;
   }
 
-  /* Under the eraser, as in portrait. */
-  .swatch[data-mirror] {
-    grid-column: 3;
-    grid-row: auto;
+  /* The mirror opens the row of actions (src/paint.ts): five round
+     buttons, closer together. */
+  .paint-actions {
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 }
 
@@ -1443,8 +1484,6 @@ button:focus-visible {
   .swap,
   .curiosity,
   .paint {
-    border-top-right-radius: 0;
-    border-top-left-radius: 1rem;
     padding-right: max(0.75rem, env(safe-area-inset-right));
   }
 }
@@ -1666,18 +1705,22 @@ button:focus-visible {
   font-size: 3.2cqw;
 }
 
-/* The question's cell: a thick dark circle, visible through the paper. */
+/* The marked pairs: a thick dark shape around the number, visible through
+   the paper. Each shape is its own mirror image across the diagonal. */
 .print-cell[data-question] {
   position: relative;
   font-weight: 800;
 }
 
-.print-cell[data-question]::after {
-  content: '';
+.fold-mark {
   position: absolute;
-  inset: 6%;
-  border: 0.7cqw solid var(--fg);
-  border-radius: 50%;
+  inset: 3%;
+  width: 94%;
+  height: 94%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 8;
 }
 
 /* The fold: the diagonal of a square as wide as the page, from its corner. */

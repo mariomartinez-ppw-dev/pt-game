@@ -20,6 +20,9 @@ export const es = {
   rowOnly: (row: number) => `Fila del ${row}`,
   colOnly: (col: number) => `Columna del ${col}`,
   operation: (row: number, col: number, result: string) => `${row} × ${col} = ${result}`,
+  factors: (row: number, col: number) => `${row} × ${col}`,
+  /** Both orders of one operation, as in Swap and in Twins once shown. */
+  bothOrders: (first: string, second: string) => `${first} · ${second}`,
   groupsOf,
   cellLabel: (row: number, col: number, result: string) => `${groupsOf(row, col)}: ${result}`,
   cellHidden: (row: number, col: number) => `${groupsOf(row, col)}: tapado`,
@@ -66,12 +69,23 @@ export const es = {
   diagonalGrew: (before: string, added: number, result: string) => `${before} + ${added} = ${result}: la L tiene ${added} casillas`,
   diagonalMore: '¿Y fuera de la diagonal? Tocar una casilla',
   grow: 'Crecer',
+  shrink: 'Achicar',
   foldPrint: 'Imprimir para doblar',
   foldTitle: 'Imprimir para doblar',
   foldText: (result: string) =>
     `Doblar por la línea punteada y mirar contra una ventana. ¿Sobre qué número cae el ${result} marcado?`,
   foldTip: 'A contraluz se ve mejor con papel delgado y una ventana con luz.',
-  foldPreview: (row: number, col: number) => `Vista previa de la hoja para doblar, con ${row} × ${col} marcado`,
+  foldTextPair: (result: string) =>
+    `Doblar por la línea punteada y mirar contra una ventana. ¿Cae un ${result} marcado sobre el otro?`,
+  foldTextPairs: 'Doblar por la línea punteada y mirar contra una ventana. ¿Cae cada figura sobre su pareja?',
+  foldMark: 'Marcar',
+  foldOnePair: 'Una pareja',
+  foldSeveralPairs: 'Varias parejas',
+  foldPreview: (row: number, col: number) =>
+    row === col
+      ? `Vista previa de la hoja para doblar, con ${row} × ${col} marcado`
+      : `Vista previa de la hoja para doblar, con ${row} × ${col} y ${col} × ${row} marcados`,
+  foldPreviewPairs: (pairs: number) => `Vista previa de la hoja para doblar, con ${pairs} parejas marcadas`,
   modePaint: 'Pintar',
   modePaintHint: 'Decorar la tabla con colores',
   sectionUnderstand: 'Entender el resultado',

@@ -177,6 +177,12 @@ export interface Workshop {
   remove(id: string): void;
 }
 
+/** The bottom undo step after "New": the drawing left behind and its own undo steps. */
+interface Return {
+  id: string;
+  history: (Cells | Return)[];
+}
+
 /** Undo steps kept in memory for the open drawing. */
 const UNDO_LIMIT = 100;
 
@@ -196,7 +202,8 @@ export function createWorkshop(storage: Storage, now: () => number = Date.now): 
     { id: newId(now()), cells: emptyCells(), updated: now() };
   let tool: Tool = 1;
   let mirror = false;
-  let history: Cells[] = [];
+  /** Undo steps: earlier cells, or (at the bottom, after "New") the drawing left behind. */
+  let history: (Cells | Return)[] = [];
   /** Cells before the drag in progress, or null when no drag is going on. */
   let strokeBase: Cells | null = null;
   const listeners = new Set<() => void>();
@@ -220,9 +227,9 @@ export function createWorkshop(storage: Storage, now: () => number = Date.now): 
     history = [...history, before].slice(-UNDO_LIMIT);
   }
 
-  function switchTo(drawing: Drawing): void {
+  function switchTo(drawing: Drawing, undo: (Cells | Return)[] = []): void {
     current = drawing;
-    history = [];
+    history = undo;
     strokeBase = null;
     persist();
     notify();
@@ -272,12 +279,20 @@ export function createWorkshop(storage: Storage, now: () => number = Date.now): 
       const before = history.at(-1);
       if (!before || strokeBase) return;
       history = history.slice(0, -1);
-      store(before);
-      notify();
+      if (!('id' in before)) {
+        store(before);
+        notify();
+        return;
+      }
+      // Back to the drawing "New" left, as it is now (unless it was deleted).
+      const left = drawings.find((d) => d.id === before.id);
+      if (left) switchTo(left, before.history);
+      else notify();
     },
     create() {
       if (isBlank(current.cells)) return;
-      switchTo({ id: newId(now()), cells: emptyCells(), updated: now() });
+      // A tap on "New" by mistake is undone like any other step.
+      switchTo({ id: newId(now()), cells: emptyCells(), updated: now() }, [{ id: current.id, history }]);
     },
     open(id) {
       const drawing = drawings.find((d) => d.id === id);

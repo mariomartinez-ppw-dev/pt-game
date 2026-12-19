@@ -16,6 +16,7 @@ import {
   diagonalQuestion,
   diagonalView,
   growSquare,
+  shrinkSquare,
   startDiagonal,
   tapDiagonal,
   startTwins,
@@ -686,6 +687,21 @@ describe('diagonal mode', () => {
     expect(cells(state, 'grown')).toEqual(['1×5', '2×5', '3×5', '4×5', '5×1', '5×2', '5×3', '5×4', '5×5']);
     for (let i = 0; i < 10; i++) store.set(growSquare(store.get()));
     expect(diagonalView(store.get())).toMatchObject({ row: 10, text: '100', canGrow: false });
+  });
+
+  it('"Shrink" takes the square down by one, to 1 × 1, without an L', () => {
+    const store = diagonalOn(3, 3);
+    store.set(showCuriosity());
+    store.set(growSquare(store.get()));
+    store.set(shrinkSquare(store.get()));
+    expect(diagonalView(store.get())).toMatchObject({ row: 3, col: 3, text: '9', grew: null, canShrink: true });
+    expect(cells(store.get(), 'grown')).toEqual([]);
+    for (let i = 0; i < 5; i++) store.set(shrinkSquare(store.get()));
+    expect(diagonalView(store.get())).toMatchObject({ row: 1, col: 1, text: '1', canShrink: false, canGrow: true });
+    expect(cells(store.get(), 'square')).toEqual(['1×1']);
+    store.set(tapDiagonal(3, 5));
+    expect(shrinkSquare(store.get())).toEqual({});
+    expect(diagonalView(store.get())).toMatchObject({ canShrink: false, canGrow: false });
   });
 
   it('once shown, a tapped cell shows its figure at once: a rectangle off the diagonal', () => {

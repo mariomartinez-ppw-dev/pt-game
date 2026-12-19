@@ -208,6 +208,13 @@ export function growSquare(state: State): Partial<State> {
   return { row: n + 1, col: n + 1, grew: true };
 }
 
+/** 'diagonal' mode: the square shrinks by one, down to 1 × 1. */
+export function shrinkSquare(state: State): Partial<State> {
+  const n = state.row;
+  if (n !== state.col || n <= 1) return {};
+  return { row: n - 1, col: n - 1, grew: false };
+}
+
 /** 'diagonal' mode: a tap makes that cell the question (its figure at once if shown). */
 export const tapDiagonal = (row: number, col: number): Partial<State> => ({ row, col, grew: false });
 
@@ -415,6 +422,7 @@ export interface DiagonalView {
   /** Just grew: the previous square's product and the cells of the new L. */
   grew: { before: string; added: number } | null;
   canGrow: boolean;
+  canShrink: boolean;
 }
 
 /** What the 'diagonal' panel shows, or null outside the mode. */
@@ -430,6 +438,7 @@ export function diagonalView(state: State): DiagonalView | null {
     square,
     grew: state.grew ? { before: cellView(state, n - 1, n - 1).text, added: 2 * n - 1 } : null,
     canGrow: square && n < TABLE_SIZE,
+    canShrink: square && n > 1,
   };
 }
 

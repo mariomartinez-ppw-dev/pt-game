@@ -94,7 +94,7 @@ export function createTwinsPanel(panel: HTMLElement, store: Store, onFold: () =>
       question.textContent = t.twinsMore;
       answer.textContent = view.onDiagonal
         ? t.operation(view.row, view.col, view.text)
-        : `${t.operation(view.row, view.col, view.text)} · ${t.operation(view.col, view.row, view.twinText)}`;
+        : t.bothOrders(t.operation(view.row, view.col, view.text), t.operation(view.col, view.row, view.twinText));
       text.textContent = view.onDiagonal ? t.twinsOnDiagonal : t.twinsAcross;
       if (moved) fadeIn(answer);
       live.textContent = `${answer.textContent}. ${text.textContent}`;

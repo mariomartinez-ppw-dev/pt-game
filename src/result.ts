@@ -1,5 +1,5 @@
 import type { Strings } from './i18n';
-import { summarize, type State } from './state';
+import { cellView, summarize, type State } from './state';
 
 /** Text for the result strip, derived only from the state summary. */
 export function resultText(state: State, t: Strings): string {
@@ -8,7 +8,13 @@ export function resultText(state: State, t: Strings): string {
     case 'none': return t.hint;
     case 'row': return t.rowOnly(summary.row);
     case 'col': return t.colOnly(summary.col);
-    case 'product': return t.operation(summary.row, summary.col, summary.text);
+    case 'product': {
+      const operation = t.operation(summary.row, summary.col, summary.text);
+      // Swap states the property itself: both orders, the same result.
+      if (state.mode !== 'swap' || summary.row === summary.col) return operation;
+      const swapped = cellView(state, summary.col, summary.row).text;
+      return t.bothOrders(operation, t.operation(summary.col, summary.row, swapped));
+    }
   }
 }
 

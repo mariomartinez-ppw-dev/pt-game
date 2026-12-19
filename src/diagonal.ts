@@ -1,7 +1,7 @@
 import type { Strings } from './i18n';
 import { fadeIn } from './motion';
 import { onPress } from './press';
-import { diagonalQuestion, diagonalView, growSquare, showCuriosity, type State, type Store } from './state';
+import { diagonalQuestion, diagonalView, growSquare, showCuriosity, shrinkSquare, type State, type Store } from './state';
 
 export interface DiagonalPanel {
   render(state: State, t: Strings): void;
@@ -18,8 +18,9 @@ export interface DiagonalPanel {
  * 2. Think: nothing to answer.
  * 3. Check: "Show" fills the board from 1 × 1 to the cell with squares: a
  *    4 by 4 square.
- * 4. Generalize: "Grow" adds an L (16 + 9 = 25), up to 10 × 10; any tapped
- *    cell shows its figure at once, a rectangle off the diagonal.
+ * 4. Generalize: "+" grows the square by an L (16 + 9 = 25), up to
+ *    10 × 10, and "−" shrinks it, down to 1 × 1; any tapped cell shows its
+ *    figure at once, a rectangle off the diagonal.
  * "Another question" starts again. No score, no rounds, no "Close".
  */
 export function createDiagonalPanel(panel: HTMLElement, store: Store): DiagonalPanel {
@@ -32,15 +33,27 @@ export function createDiagonalPanel(panel: HTMLElement, store: Store): DiagonalP
   const showButton = document.createElement('button');
   showButton.type = 'button';
   showButton.className = 'curiosity-show';
-  const growButton = document.createElement('button');
-  growButton.type = 'button';
-  growButton.className = 'curiosity-show';
   const nextButton = document.createElement('button');
   nextButton.type = 'button';
   nextButton.className = 'curiosity-next';
+  // Once shown, the square grows and shrinks one step at a time, like the
+  // steps in Sum: "−", its size, "+".
+  const stepper = document.createElement('div');
+  stepper.className = 'sum-controls';
+  const shrinkButton = document.createElement('button');
+  shrinkButton.type = 'button';
+  shrinkButton.className = 'sum-step';
+  shrinkButton.textContent = '−';
+  const size = document.createElement('span');
+  size.className = 'sum-progress';
+  const growButton = document.createElement('button');
+  growButton.type = 'button';
+  growButton.className = 'sum-step sum-add';
+  growButton.textContent = '+';
+  stepper.append(shrinkButton, size, growButton);
   const actions = document.createElement('div');
   actions.className = 'curiosity-actions';
-  actions.append(showButton, growButton, nextButton);
+  actions.append(showButton, stepper, nextButton);
   const live = document.createElement('p');
   live.className = 'visually-hidden';
   live.setAttribute('aria-live', 'polite');
@@ -49,11 +62,16 @@ export function createDiagonalPanel(panel: HTMLElement, store: Store): DiagonalP
   onPress(showButton, () => {
     store.set(showCuriosity());
     fadeIn(answer);
-    (growButton.hidden ? nextButton : growButton).focus();
+    (stepper.hidden ? nextButton : growButton).focus();
   });
+  // At either end its button turns off: the focus moves to the other one.
   onPress(growButton, () => {
     store.set(growSquare(store.get()));
-    if (growButton.hidden) nextButton.focus();
+    if (growButton.disabled) shrinkButton.focus();
+  });
+  onPress(shrinkButton, () => {
+    store.set(shrinkSquare(store.get()));
+    if (shrinkButton.disabled) growButton.focus();
   });
   onPress(nextButton, () => {
     store.set(diagonalQuestion(store.get()));
@@ -76,10 +94,15 @@ export function createDiagonalPanel(panel: HTMLElement, store: Store): DiagonalP
       lastKey = key;
 
       showButton.textContent = t.curiosityShow;
-      growButton.textContent = t.grow;
       nextButton.textContent = t.curiosityNext;
+      growButton.setAttribute('aria-label', t.grow);
+      shrinkButton.setAttribute('aria-label', t.shrink);
+      size.textContent = t.factors(view.row, view.col);
+      growButton.disabled = !view.canGrow;
+      shrinkButton.disabled = !view.canShrink;
       showButton.hidden = view.shown;
-      growButton.hidden = !view.shown || !view.canGrow;
+      // Off the diagonal the figure is a rectangle: nothing to grow.
+      stepper.hidden = !view.shown || !view.square;
       answer.hidden = !view.shown;
       panel.toggleAttribute('data-shown', view.shown);
       if (!view.shown) {

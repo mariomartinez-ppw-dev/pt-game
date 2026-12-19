@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TABLE_SIZE, factors, pickTwinQuestion, product, randomCell, repeatedSum, twinQuestions } from './math';
+import { TABLE_SIZE, extraPairs, factors, pickTwinQuestion, product, randomCell, repeatedSum, twinQuestions } from './math';
 
 describe('product', () => {
   it('matches the multiplication table for all 100 cells', () => {
@@ -88,6 +88,22 @@ describe('twin questions', () => {
     for (const random of [0, 0.3, 0.6, 0.999]) {
       const cell = pickTwinQuestion({ row: 3, col: 7 }, () => random);
       expect(product(cell.row, cell.col)).not.toBe(21);
+    }
+  });
+});
+
+describe('extraPairs', () => {
+  it('picks twin pairs above the diagonal, each product once and never the question\'s', () => {
+    for (const random of [0, 0.3, 0.7, 0.999]) {
+      const pairs = extraPairs({ row: 7, col: 3 }, 3, () => random);
+      expect(pairs).toHaveLength(3);
+      const products = pairs.map(({ row, col }) => product(row, col));
+      expect(new Set(products).size).toBe(3);
+      expect(products).not.toContain(21);
+      for (const { row, col } of pairs) {
+        expect(row).toBeLessThan(col);
+        expect(twinQuestions()).toContainEqual({ row, col });
+      }
     }
   });
 });
