@@ -1302,7 +1302,8 @@ button:focus-visible {
 
 /* Eight colors in two rows of four; the eraser, round like them, ends the
    first row. Fixed sizes: nothing shrinks or overflows, and every swatch is
-   a full finger target (--swatch, 2.75rem; larger in landscape, below). */
+   a full finger target (2.75rem), the same in both orientations: the table
+   is the protagonist, the panel only its tools (GDD §5.1). */
 .paint {
   --swatch: 2.75rem;
 }
@@ -1409,17 +1410,6 @@ button:focus-visible {
 .paint-action .icon {
   width: calc(var(--swatch) * 0.5);
   height: calc(var(--swatch) * 0.5);
-}
-
-/* Landscape: the panel stays at the bottom, within the thumb's reach and
-   where every mode keeps its panel; with the free height of the right
-   column, the swatches and actions grow to fill its width (up to 3.5rem),
-   larger targets for a child's finger. On small phones they stay at 2.75rem. */
-@media (orientation: landscape) {
-  .paint {
-    container-type: inline-size;
-    --swatch: clamp(2.75rem, calc((100cqi - 2rem) / 5), 3.5rem);
-  }
 }
 
 

@@ -63,6 +63,10 @@ Conclusiones para el diseño:
 - **Horizontal:** el adulto, que había probado todo en vertical, encontró cómodo el teléfono en horizontal. Pero el espacio se desperdiciaba: el resultado quedaba arriba a la derecha y el centro de la columna, vacío. De ahí el ajuste de la 0.13 (§2.1).
 - **Pintar:** al entrar, el niño busca un botón para **empezar un dibujo nuevo**; hoy tiene que abrir «Mis tablas». De ahí «Nueva» en el panel, que se deshace con «Deshacer» si se toca por error (§5.1).
 
+**Observación 9 · Revisión de la 0.14.2 en el teléfono (19/12/2026).**
+
+- **Pintar en horizontal:** con los botones de 56 px, el panel destaca más que la tabla; en el teléfono los botones quedan casi del tamaño de las casillas. La tabla debe ser la protagonista (§5.1).
+
 **Observación 8 · Revisión de la 0.14.1 (19/12/2026).**
 
 - **Diagonal:** la solución final gusta; el momento de los bordes puede ser un poco más rápido. La línea de la diagonal se dibujaba sobre los números de la diagonal (64, 81, 100), y en Gemelas también los cruzaba (§4.1.1).
@@ -424,7 +428,7 @@ Es la sección creativa. Aquí el color **sí es decorativo**: lo elige el niño
 - **Sin «Borrar todo»:** destruiría el dibujo de un toque. Para empezar de nuevo está «Nueva tabla», y el dibujo anterior queda en «Mis tablas».
 - **«Nueva»** *(acordado, 0.13; observación 5)*: un botón redondo con un + en el panel, con las acciones sobre la tabla (*ajuste 0.14:* antes junto a «Deshacer»). Empieza una tabla en blanco; el dibujo anterior queda en «Mis tablas», el primero de la lista. Si se toca por error, **«Deshacer» vuelve al dibujo anterior**, con su propio historial. Se ve apagado si la tabla ya está en blanco.
 - **Panel agrupado por función** *(ajuste 0.14, observación 6; reemplaza el panel horizontal de la 0.13)*: el mismo en vertical y en horizontal, así el niño encuentra cada cosa en el mismo lugar al girar el teléfono. Arriba, **cómo se pinta**: los colores en dos filas de cuatro, la goma al final de la primera y el Espejo debajo de ella. Debajo, en las mismas columnas que la paleta: **«Deshacer» solo** bajo la primera, una columna vacía y **la tabla como documento** (Nueva, Mis tablas e Imprimir) bajo las tres últimas. En horizontal la columna derecha tiene el ancho para las cinco columnas.
-- **Panel más grande en horizontal** *(ajuste 0.14.2, observación 8)*: en horizontal sobra altura sobre el panel. El panel sigue abajo, como en todas las modalidades y al alcance del pulgar, pero las muestras y los botones crecen hasta llenar el ancho de la columna (de 44 a 56 px como máximo): blancos más grandes para el dedo del niño. *Descartado:* centrar el panel (saltaría de lugar al cambiar de modalidad y quedaría lejos del pulgar) y llenar el hueco con texto (en la 0.8 se quitó «Pintando de verde» por redundante).
+- **El espacio libre en horizontal** *(0.14.2 y 0.14.3, observaciones 8 y 9)*: en horizontal sobra altura sobre el panel, y se acepta. **La tabla es la protagonista**; el panel, solo sus herramientas. El panel sigue abajo, como en todas las modalidades y al alcance del pulgar, con botones de 44 px. *Descartado:* centrar el panel (saltaría de lugar al cambiar de modalidad y quedaría lejos del pulgar), llenar el hueco con texto (en la 0.8 se quitó «Pintando de verde» por redundante) y agrandar los botones hasta 56 px (se probó en la 0.14.2: en el teléfono quedaban casi del tamaño de las casillas y competían con la tabla).
 - Teclado: las flechas recorren casillas, encabezados y esquina; Enter o Espacio pinta.
 - El lienzo es la tabla: 10 × 10 casillas. Da para dibujos sencillos (un corazón, una cara, una casa).
 - Así pueden surgir patrones propios: pintar la tabla del 5, o todos los 12. Si el niño inventa y explica sus patrones, eso sustituye a muchas curiosidades.
@@ -561,7 +565,8 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.13 | **Ajustes tras usarla en horizontal** (observación 5): resultado grande y centrado; titular doble en Intercambiar; diagonal discontinua; «Imprimir para doblar» con las dos gemelas y «Varias parejas»; − / + en Diagonal; «Nueva» en Pintar, que se deshace (secciones 2.1, 4.1, 4.1.1, 4.1.2 y 5.1) | Revisada (observación 6) |
 | 0.14 | **Ajustes tras revisar la 0.13** (observación 6): las dos operaciones de Intercambiar una sobre la otra; «Toda la fila» en lugar de «Varias parejas»; Diagonal con dos toques por paso en los dos sentidos; panel de Pintar agrupado por función e igual en las dos orientaciones (secciones 4.1, 4.1.1, 4.1.2 y 5.1) | Revisada (observación 7) |
 | 0.14.1 | Diagonal: un toque por paso; la L aparece hueca y se rellena al crecer, y se vacía y desvanece al achicar (sección 4.1.2) | Revisada (observación 8) |
-| 0.14.2 | La línea de la diagonal se corta alrededor del número; la L de Diagonal un poco más rápida; panel de Pintar más grande en horizontal (secciones 4.1.1, 4.1.2 y 5.1) | Para probar |
+| 0.14.2 | La línea de la diagonal se corta alrededor del número; la L de Diagonal un poco más rápida; panel de Pintar más grande en horizontal (secciones 4.1.1, 4.1.2 y 5.1) | Revisada (observación 9) |
+| 0.14.3 | Pintar: los botones vuelven a 44 px en horizontal; la tabla es la protagonista (sección 5.1) | Para probar |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
 *Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
@@ -676,7 +681,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Diagonal: un toque por paso; la L se marca con una animación (hueca y luego llena al crecer; hueca y luego se desvanece al achicar); el 10 × 10 queda completo. Reemplaza los dos toques de la 0.14 | 0.14.1 (sección 4.1.2) |
 | Panel de Pintar igual en las dos orientaciones: colores, goma y Espejo arriba; «Deshacer» solo; Nueva, Mis tablas e Imprimir juntos | 0.14 (sección 5.1) |
 | La línea de la diagonal se corta en el centro de cada casilla con número: nunca cruza un número (Gemelas y Diagonal) | 0.14.2 (sección 4.1.1) |
-| Pintar en horizontal: el panel sigue abajo y sus botones crecen con el ancho de la columna (hasta 56 px); no se centra | 0.14.2 (sección 5.1) |
+| Pintar en horizontal: el panel sigue abajo, no se centra, y sus botones miden 44 px como en vertical; la tabla es la protagonista. Se descarta agrandarlos (probado en la 0.14.2) | 0.14.3 (sección 5.1) |
 | Actualizaciones: se descargan en segundo plano y se aplican solo cuando la app pasa a segundo plano | 0.2 |
 | Todo el código en inglés (identificadores, comentarios, archivos, commits) | 14/12/2026 |
 | Interfaz en español e inglés desde la primera versión; idioma inicial según el dispositivo | 14/12/2026 |
@@ -723,6 +728,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.14.3, la tabla como protagonista (19/12/2026; observación 9):** los botones de Pintar vuelven a 44 px en horizontal; el espacio libre sobre el panel se acepta.
 - **0.14.2, ajustes tras revisar la 0.14.1 (19/12/2026; observación 8):** la línea de la diagonal se corta alrededor del número; la animación de la L pasa de 900 a 650 ms; en horizontal, las muestras y los botones de Pintar crecen con el ancho de la columna.
 - **0.14.1, Diagonal con un toque (19/12/2026; observación 7):** se vuelve a un toque por paso; la L del paso aparece hueca y se rellena al crecer, y se vacía y desvanece al achicar, como animación en CSS.
 - **0.14, ajustes tras revisar la 0.13 (19/12/2026; observación 6):** Intercambiar pone las dos operaciones una sobre la otra, con su marca y los «=» alineados; «Imprimir para doblar» cambia «Varias parejas» por «Toda la fila»; en Diagonal cada paso lleva dos toques, al crecer y al achicar, y el 10 × 10 se completa; el panel de Pintar se agrupa por función y es el mismo en vertical y en horizontal, con «Deshacer» aparte de Nueva, Mis tablas e Imprimir.
