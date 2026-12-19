@@ -855,9 +855,22 @@ button:focus-visible {
   z-index: -1;
   background: var(--accent-b);
   --dashes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cline x1='0' y1='0' x2='100' y2='100' stroke='black' stroke-width='8' stroke-dasharray='28.28 18.86' stroke-dashoffset='37.71'/%3E%3C/svg%3E");
+  /* A round gap in the middle, where the number is: the line never crosses
+     it. Each cell keeps the dash at each corner, so the line still runs from
+     cell to cell. */
+  --gap: radial-gradient(circle closest-side, transparent 80%, black 81%);
+  -webkit-mask: var(--dashes) center / 100% 100% no-repeat, var(--gap);
+  -webkit-mask-composite: source-in;
+  mask: var(--dashes) center / 100% 100% no-repeat, var(--gap);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+/* Diagonal's squares show no number (only the question's cell does): over
+   them the line runs whole. */
+.board[data-mode='diagonal'] .cell[data-diagonal][data-square]:not([data-selected])::before {
   -webkit-mask: var(--dashes) center / 100% 100% no-repeat;
   mask: var(--dashes) center / 100% 100% no-repeat;
-  pointer-events: none;
 }
 
 .curiosity {
@@ -959,12 +972,12 @@ button:focus-visible {
    left turns outlined, then fades away. Reduced motion: the end at once. */
 .board[data-mode='diagonal'] .cell[data-square][data-edge]::after {
   border: 0.14em solid transparent;
-  animation: edge-fill 900ms ease-out;
+  animation: edge-fill 650ms ease-out;
   animation-delay: 0ms;
 }
 
 .board[data-mode='diagonal'] .cell[data-square][data-edge][data-selected] {
-  animation: edge-fill-text 900ms ease-out;
+  animation: edge-fill-text 650ms ease-out;
 }
 
 @keyframes edge-fill {
@@ -1000,7 +1013,7 @@ button:focus-visible {
   border-radius: 0.08em;
   border: 0.14em solid var(--accent-b);
   opacity: 0;
-  animation: edge-leave 900ms ease-in;
+  animation: edge-leave 650ms ease-in;
 }
 
 @keyframes edge-leave {
@@ -1289,11 +1302,15 @@ button:focus-visible {
 
 /* Eight colors in two rows of four; the eraser, round like them, ends the
    first row. Fixed sizes: nothing shrinks or overflows, and every swatch is
-   a full finger target (2.75rem). */
+   a full finger target (--swatch, 2.75rem; larger in landscape, below). */
+.paint {
+  --swatch: 2.75rem;
+}
+
 .paint-palette {
   display: grid;
-  grid-template-columns: repeat(5, 2.75rem);
-  grid-template-rows: repeat(2, 2.75rem);
+  grid-template-columns: repeat(5, var(--swatch));
+  grid-template-rows: repeat(2, var(--swatch));
   justify-content: center;
   gap: 0.5rem;
 }
@@ -1304,8 +1321,8 @@ button:focus-visible {
 }
 
 .swatch {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--swatch);
+  height: var(--swatch);
   display: grid;
   place-items: center;
   padding: 0;
@@ -1321,8 +1338,8 @@ button:focus-visible {
 }
 
 .swatch .icon {
-  width: 1.6rem;
-  height: 1.6rem;
+  width: calc(var(--swatch) * 0.58);
+  height: calc(var(--swatch) * 0.58);
 }
 
 /* The check mark only shows on the chosen color. */
@@ -1366,7 +1383,7 @@ button:focus-visible {
    table's actions under the last three. */
 .paint-actions {
   display: grid;
-  grid-template-columns: repeat(5, 2.75rem);
+  grid-template-columns: repeat(5, var(--swatch));
   justify-content: center;
   gap: 0.5rem;
   margin-top: 0.35rem;
@@ -1380,8 +1397,8 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--swatch);
+  height: var(--swatch);
   padding: 0;
   border: 0.1rem solid var(--accent);
   border-radius: 999px;
@@ -1390,8 +1407,19 @@ button:focus-visible {
 }
 
 .paint-action .icon {
-  width: 1.4rem;
-  height: 1.4rem;
+  width: calc(var(--swatch) * 0.5);
+  height: calc(var(--swatch) * 0.5);
+}
+
+/* Landscape: the panel stays at the bottom, within the thumb's reach and
+   where every mode keeps its panel; with the free height of the right
+   column, the swatches and actions grow to fill its width (up to 3.5rem),
+   larger targets for a child's finger. On small phones they stay at 2.75rem. */
+@media (orientation: landscape) {
+  .paint {
+    container-type: inline-size;
+    --swatch: clamp(2.75rem, calc((100cqi - 2rem) / 5), 3.5rem);
+  }
 }
 
 
