@@ -265,7 +265,7 @@ Inspirada en el tablero pitagórico Montessori: la tabla aparece **vacía** y el
 
 **Pantalla.** Las casillas son huecos (los encabezados se ven siempre). Debajo de la tabla, el panel tiene una **bandeja** de fichas y los botones «Comprobar» y «Desarmar». Una píldora (sección 2.2, regla 11) elige **Libre | Tabla del…**.
 
-- **Bandeja.** Una **pila por valor distinto**: 42 pilas en orden ascendente (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12…), en 7 columnas en vertical y 9 en horizontal. Fichas de 44 px. Cada pila tiene tantas fichas como casillas con ese producto: ninguna pasa de 4 (el 24 tiene 4; el 49, 1). Una sola organización, sin agrupar por decenas; se revisa con el niño.
+- **Bandeja.** Una **pila por valor distinto**: 42 pilas en orden ascendente (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12…), en 7 columnas en vertical y 8 en horizontal *(ajuste 0.15.2: con 9, las fichas medían unos 37 px, porque la columna derecha mide como mucho 24rem; con 8, unos 42 px)*. Fichas de 44 px. Cada pila tiene tantas fichas como casillas con ese producto: ninguna pasa de 4 (el 24 tiene 4; el 49, 1). Una sola organización, sin agrupar por decenas; se revisa con el niño.
 - **Cuántas quedan.** Lo dice la **altura de la pila** (capas visibles), sin contador numérico por ahora. El lector de pantalla dice «24, quedan 3». Una pila agotada deja su **silueta discontinua** en el mismo lugar: nada se mueve, así el niño encuentra cada número siempre en el mismo sitio.
 - **Si no cabe** *(confirmado al empezar la 0.15)*: en un teléfono típico en vertical, cabecera, tabla, seis filas de bandeja y botones suman unos 790 px. En pantallas pequeñas las fichas bajan a 40 px y, si aun así no cabe, **solo la bandeja se desplaza por dentro**. La tabla nunca se desplaza (sección 2.1). Se revisa en el teléfono en la 0.15.2.
 
@@ -615,7 +615,7 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.14.4 | Diagonal: la L crece y se va con la misma transición que Cuadrados en Suma (sección 4.1.2) | Aprobada |
 | 0.15.0 | Solo documento: Construir en el GDD (secciones 3.5, 6 y 9) y en CLAUDE.md | Aprobada |
 | 0.15.1 | Construir: lógica pura y estado (`src/build.ts`: fichas por valor, colocar, quitar, comprobar, desarmar), `cellView` sin revelar el producto, guardado de la construcción Libre. Pruebas | Aprobada |
-| 0.15.2 | Construir: panel con la píldora «Libre \| Tabla del…», «Comprobar» y «Desarmar»; bandeja con pilas y siluetas; colocar por toque y teclado | — |
+| 0.15.2 | Construir: panel con «Comprobar» y «Desarmar» (confirmación en el mismo lugar); bandeja con pilas y siluetas, que se desplaza si no cabe; colocar por toque y teclado; entrada en el menú y ruta `#build`. La píldora «Libre \| Tabla del…» se pasa a la 0.15.6, con su segunda opción. En horizontal, 8 columnas en lugar de 9 (fichas de unos 42 px) | Aprobada |
 | 0.15.3 | Construir: arrastre con imán al hueco libre más cercano | — |
 | 0.15.4 | Construir: animación al colocar (trazo por los bordes de la casilla) | — |
 | 0.15.5 | Construir: Comprobar y Desarmar con física (Matter.js, carga diferida) | — |
@@ -761,7 +761,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Tabla siempre completa en pantalla, sin zoom ni desplazamiento, en la primera versión | 19/12/2026 (sección 2.1) |
 | Quitar «Pares e impares» de Múltiplos de 2; los impares se prueban como patrón propio, pintando | 19/12/2026 (secciones 4.3 y 4.5) |
 | Un enlace abre la pregunta, nunca la respuesta: no viajan el paso de la suma, «Revelar» ni «Mostrar». En Gemelas la casilla tiene que ser una pregunta válida; en Diagonal vale cualquiera; Pintar es solo `#paint` | 0.12 (sección 2.4) |
-| **Construir**, en Entender junto a Tapar: la tabla vacía se reconstruye con fichas; bandeja de 42 pilas ascendentes (7 columnas en vertical, 9 en horizontal, fichas de 44 px); la altura de la pila dice cuántas quedan y la pila agotada deja su silueta; validación por valor; arrastrar o tocar pila y hueco, y teclado; tocar una ficha puesta la devuelve | 0.15.0 (sección 3.5) |
+| **Construir**, en Entender junto a Tapar: la tabla vacía se reconstruye con fichas; bandeja de 42 pilas ascendentes (7 columnas en vertical, 8 en horizontal desde la 0.15.2, fichas de 44 px); la altura de la pila dice cuántas quedan y la pila agotada deja su silueta; validación por valor; arrastrar o tocar pila y hueco, y teclado; tocar una ficha puesta la devuelve | 0.15.0 (sección 3.5) |
 | Construir: imán al hueco libre más cercano, nunca solo al correcto; la ficha flota sobre el dedo y las guías y la franja («4 × 6») marcan el destino | 0.15.0 (sección 3.5) |
 | Construir: sin aviso inmediato; «Comprobar» levanta y hace temblar todas las fichas y caen solo las equivocadas; el hueco vacío marca el error, sin rojo ni ✕; «Desarmar» con confirmación en el mismo lugar; trazo por los bordes de la casilla al colocar, igual para acierto y error | 0.15.0 (sección 3.5) |
 | Construir: física con **Matter.js**, incluida en la app y cargada solo en Construir; con movimiento reducido, sin temblor ni física. Primera librería en la app publicada | 0.15.0 (secciones 3.5 y 7) |

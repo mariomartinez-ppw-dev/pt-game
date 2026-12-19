@@ -20,11 +20,13 @@ import {
   checkTiles,
   createStore,
   initialState,
+  pickStack,
   placeTile,
   setMode,
   summarize,
   takeApart,
   takeTile,
+  tapBuild,
 } from './state';
 import { cellIndex } from './workshop';
 
@@ -205,5 +207,59 @@ describe('build actions', () => {
     store.set(checkTiles(store.get()));
     store.set(takeApart(store.get()));
     expect(calls).toBe(1);
+  });
+});
+
+describe('picking a stack and tapping a cell', () => {
+  const building = () => {
+    const store = createStore();
+    store.set(setMode('build'));
+    return store;
+  };
+
+  it('puts the picked tile in a hole, then the hand is empty', () => {
+    const store = building();
+    store.set(pickStack(store.get(), 24));
+    expect(store.get().picked).toBe(24);
+    store.set(tapBuild(store.get(), 6, 4));
+    expect(cellView(store.get(), 6, 4).text).toBe('24');
+    expect(store.get().picked).toBeNull();
+  });
+
+  it('a hole with nothing picked does nothing', () => {
+    const store = building();
+    const before = store.get();
+    store.set(tapBuild(store.get(), 6, 4));
+    expect(store.get()).toBe(before);
+  });
+
+  it('a placed tile goes back, even with another one picked', () => {
+    const store = building();
+    store.set(pickStack(store.get(), 24));
+    store.set(tapBuild(store.get(), 6, 4));
+    store.set(pickStack(store.get(), 7));
+    store.set(tapBuild(store.get(), 6, 4));
+    expect(cellView(store.get(), 6, 4).hole).toBe(true);
+    expect(store.get().picked).toBe(7);
+  });
+
+  it('tapping the picked stack again puts it down', () => {
+    const store = building();
+    store.set(pickStack(store.get(), 24));
+    store.set(pickStack(store.get(), 24));
+    expect(store.get().picked).toBeNull();
+  });
+
+  it('never picks from an empty stack, and forgets the pick outside build', () => {
+    const store = building();
+    store.set(pickStack(store.get(), 49));
+    store.set(tapBuild(store.get(), 7, 7));
+    store.set(pickStack(store.get(), 49));
+    expect(store.get().picked).toBeNull();
+    store.set(pickStack(store.get(), 24));
+    store.set(setMode('cover'));
+    expect(store.get().picked).toBeNull();
+    store.set({ mode: 'build' });
+    expect(store.get().picked).toBeNull();
   });
 });

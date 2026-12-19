@@ -17,6 +17,10 @@
   /* Destructive action (delete a drawing). */
   --danger: light-dark(#b91c1c, #f87171);
   --danger-fg: light-dark(#ffffff, #16181c);
+  /* Build's tiles (GDD §3.5): a face a little lighter than the panel and an
+     edge that shows each tile under it in the stack. */
+  --tile-bg: light-dark(#ffffff, #2b3038);
+  --tile-edge: light-dark(#a8a397, #5b6069);
 
   /* Workshop palette (GDD §5.1): light tints so the numbers stay readable;
      in the dark theme, deeper versions of the same colors. Numbers on a
@@ -154,7 +158,8 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.result[data-state='none'] {
+.result[data-state='none'],
+.result[data-state='status'] {
   font-size: clamp(1rem, 4.4vmin, 1.3rem);
   font-weight: 400;
   color: var(--muted);
@@ -398,7 +403,8 @@ button:focus-visible {
     font-size: clamp(1.5rem, 9vmin, 3rem);
   }
 
-  .result[data-state='none'] {
+  .result[data-state='none'],
+  .result[data-state='status'] {
     font-size: clamp(1rem, 5vmin, 1.5rem);
   }
 
@@ -1488,12 +1494,170 @@ button:focus-visible {
   background: var(--paint);
 }
 
+/* --- Build (GDD §3.5) ---
+   The tray: one stack per value, smallest first, 7 columns in portrait and
+   8 in landscape. Every stack keeps its place; its height says how many
+   tiles are left (a visible edge for each tile under the top one), and an
+   empty one leaves a dashed outline. The board keeps its size: if the tray
+   does not fit, only the tray scrolls. */
+.build {
+  display: grid;
+  gap: 0.6rem;
+  background: var(--header-bg);
+  --tile: 2.75rem;
+  --layer: 0.2rem;
+  --columns: 7;
+}
+
+/* Small phones: slightly smaller tiles before the tray has to scroll. */
+@media (orientation: portrait) and (max-height: 760px) {
+  .build {
+    --tile: 2.5rem;
+  }
+}
+
+.tray {
+  container-type: inline-size;
+  display: grid;
+  /* The tracks take the stacks' size, worked out inside the tray (its own
+     container): never wider than the panel. */
+  grid-template-columns: repeat(var(--columns), auto);
+  justify-content: center;
+  gap: 0.3rem;
+  /* The board's full width stays, as in every mode; the rest is the tray's. */
+  max-height: max(7rem, 100dvh - 100vw - 10rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Room for the picked stack's lift and ring at the top. */
+  padding-top: 0.35rem;
+}
+
+/* More stacks below: the last visible row fades out, so it reads as cut. */
+.tray[data-more] {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 1.75rem), transparent);
+}
+
+.stack {
+  /* At most --tile, and narrower if the columns would not fit the tray. */
+  --tile-size: min(var(--tile), (100cqw - (var(--columns) - 1) * 0.3rem) / var(--columns));
+  width: var(--tile-size);
+  height: var(--tile-size);
+  /* Room under every stack for the tallest one (4 tiles), so rows line up. */
+  margin-bottom: calc(3 * var(--layer));
+  padding: 0;
+  border: 0.08rem solid var(--tile-edge);
+  border-radius: 0.4rem;
+  background: var(--tile-bg);
+  color: var(--fg);
+  font-size: calc(var(--tile-size) * 0.4);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The tiles under the top one: an edge peeking out for each. */
+.stack[data-left='2'] {
+  box-shadow:
+    0 var(--layer) 0 -0.08rem var(--tile-bg), 0 var(--layer) 0 0 var(--tile-edge);
+}
+.stack[data-left='3'] {
+  box-shadow:
+    0 var(--layer) 0 -0.08rem var(--tile-bg), 0 var(--layer) 0 0 var(--tile-edge),
+    0 calc(2 * var(--layer)) 0 -0.08rem var(--tile-bg), 0 calc(2 * var(--layer)) 0 0 var(--tile-edge);
+}
+.stack[data-left='4'] {
+  box-shadow:
+    0 var(--layer) 0 -0.08rem var(--tile-bg), 0 var(--layer) 0 0 var(--tile-edge),
+    0 calc(2 * var(--layer)) 0 -0.08rem var(--tile-bg), 0 calc(2 * var(--layer)) 0 0 var(--tile-edge),
+    0 calc(3 * var(--layer)) 0 -0.08rem var(--tile-bg), 0 calc(3 * var(--layer)) 0 0 var(--tile-edge);
+}
+
+/* No tiles left: the stack's outline stays in its place, dashed. */
+.stack[data-left='0'] {
+  border-style: dashed;
+  border-color: var(--muted);
+  background: transparent;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* The picked tile: lifted off its stack, filled and with a thick edge, not
+   color alone. */
+.stack[aria-pressed='true'] {
+  border: 0.15rem solid var(--fg);
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 800;
+  transform: translateY(calc(-1 * var(--layer)));
+}
+
+.build-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: min(100%, 20rem);
+  justify-self: center;
+}
+
+.build-actions button {
+  min-height: 3rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.build-check {
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.build-apart,
+.build-cancel {
+  border: 0.1rem solid var(--accent);
+  background: var(--bg);
+  color: var(--accent);
+}
+
+.build-actions button:disabled {
+  opacity: 0.45;
+}
+
+/* Confirming "Take apart": the confirm button where "Check" was, red and
+   named, and the ✕ where "Take apart" was, so a double tap cancels. */
+.build-confirm {
+  border: 0;
+  background: var(--danger);
+  color: var(--danger-fg);
+}
+
+.build-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (orientation: landscape) {
+  /* 8, not 9: the right column is at most 24rem, and 9 tiles would be
+     about 37 px, under the 40 px minimum (agreed in 0.15.2). */
+  .build {
+    --columns: 8;
+  }
+
+  .tray {
+    max-height: max(7rem, 100dvh - 11rem);
+  }
+}
+
 /* --- Mode panels on the bottom edge ---
    Sum, Cover, Swap and Paint share one shape: a bar across the bottom of
    the screen, rounded only on top, its content kept clear of the phone's
    gesture area and centered within 30rem on wide screens. */
 .sum,
 .cover,
+.build,
 .swap,
 .curiosity,
 .paint {
@@ -1511,6 +1675,7 @@ button:focus-visible {
 @media (orientation: landscape) {
   .sum,
   .cover,
+  .build,
   .swap,
   .curiosity,
   .paint {

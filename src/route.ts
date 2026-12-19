@@ -20,7 +20,7 @@ export interface Route {
   col: number;
 }
 
-const MODES: readonly Mode[] = ['table', 'sum', 'cover', 'swap', 'twins', 'diagonal', 'paint'];
+const MODES: readonly Mode[] = ['table', 'sum', 'cover', 'build', 'swap', 'twins', 'diagonal', 'paint'];
 
 /** A factor as written in a route: 1..TABLE_SIZE, no leading zeros. Empty means parked. */
 function readFactor(text: string): number | null {
@@ -52,12 +52,13 @@ export function parseRoute(hash: string): Route | null {
 
 /**
  * Writes the route of a state: "" for the plain table without guides (a clean
- * address). Paint puts the guides away, so its route is the mode alone.
+ * address). Paint and Build put the guides away, so their route is the mode
+ * alone: what is painted or built stays on the device.
  */
 export function formatRoute(state: State): string {
   const { mode, row, col } = state;
   if (mode === 'table' && !row && !col) return '';
-  if (mode === 'paint' || (!row && !col)) return `#${mode}`;
+  if (mode === 'paint' || mode === 'build' || (!row && !col)) return `#${mode}`;
   return `#${mode}/${row || ''}x${col || ''}`;
 }
 

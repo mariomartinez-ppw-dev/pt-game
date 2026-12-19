@@ -1,4 +1,4 @@
-import { check, emptyPlaced, place, takeBack, type Placed } from './build';
+import { check, emptyPlaced, place, takeBack, tilesLeft, type Placed } from './build';
 import { TABLE_SIZE, pickTwinQuestion, product, repeatedSum, twinQuestions, type Cell } from './math';
 import { cellIndex } from './workshop';
 
@@ -53,6 +53,8 @@ export type SumShape = 'numbers' | 'squares';
  * `placed` is for 'build' (GDD §3.5): the tile on each cell, 0 for a hole
  * (see src/build.ts). Unlike the rest it is saved: it is the child's work,
  * kept across modes and visits.
+ * `picked` is for 'build' too: the stack the child tapped, whose next tile
+ * goes where the child taps next. Only while that stack still has tiles.
  */
 export type Edge = 'grow' | 'shrink';
 
@@ -68,6 +70,7 @@ export interface State {
   tried: readonly Cell[];
   edge: Edge | null;
   placed: Placed;
+  picked: number | null;
 }
 
 const NONE_TRIED: readonly Cell[] = [];
@@ -84,6 +87,7 @@ export const initialState: State = {
   tried: NONE_TRIED,
   edge: null,
   placed: emptyPlaced(),
+  picked: null,
 };
 
 type Listener = (state: State) => void;
@@ -139,7 +143,9 @@ export function applyPatch(state: State, patch: Partial<State>): State {
   if (mode !== 'diagonal' || !shown || row !== col) edge = null;
   if ((edge === 'grow' && row < 2) || (edge === 'shrink' && row >= TABLE_SIZE)) edge = null;
   const placed = patch.placed ?? state.placed;
-  return { mode, row, col, sum, sumShape, revealed, rolling, shown, tried, edge, placed };
+  let picked = patch.picked === undefined ? state.picked : patch.picked;
+  if (mode !== 'build' || (picked !== null && tilesLeft(placed, picked) === 0)) picked = null;
+  return { mode, row, col, sum, sumShape, revealed, rolling, shown, tried, edge, placed, picked };
 }
 
 export function createStore(initial: State = initialState): Store {
@@ -160,7 +166,8 @@ export function createStore(initial: State = initialState): Store {
         next.shown === state.shown &&
         next.tried === state.tried &&
         next.edge === state.edge &&
-        next.placed === state.placed
+        next.placed === state.placed &&
+        next.picked === state.picked
       ) return;
       state = next;
       listeners.forEach((listener) => listener(state));
@@ -183,6 +190,7 @@ export const setMode = (mode: Mode): Partial<State> => ({
   shown: false,
   tried: NONE_TRIED,
   edge: null,
+  picked: null,
 });
 /** 'sum' mode: switches tab; the sum keeps its step. */
 export const setSumShape = (sumShape: SumShape): Partial<State> => ({ sumShape });
@@ -263,6 +271,19 @@ export const checkTiles = (state: State): Partial<State> => ({ placed: check(sta
 /** 'build' mode, "Take apart": every tile goes back. */
 export const takeApart = (state: State): Partial<State> =>
   state.placed.some(Boolean) ? { placed: emptyPlaced() } : {};
+/** 'build' mode: a tap on a stack picks its next tile; on the picked one, puts it down. */
+export const pickStack = (state: State, value: number): Partial<State> =>
+  ({ picked: state.picked === value ? null : value });
+/**
+ * 'build' mode: a tap on a cell. A placed tile goes back to its stack;
+ * a hole takes the picked tile, and the hand is empty again. A hole with
+ * nothing picked does nothing.
+ */
+export function tapBuild(state: State, row: number, col: number): Partial<State> {
+  if (state.placed[cellIndex(row, col)]) return takeTile(state, row, col);
+  if (state.picked === null) return {};
+  return { ...placeTile(state, row, col, state.picked), picked: null };
+}
 
 export interface CellView {
   /**

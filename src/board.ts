@@ -183,8 +183,9 @@ export function createBoard(el: HTMLElement): Board {
       lastStrings = t;
     }
     el.dataset.mode = state.mode;
-    // Paint and Twins put the guides away: a touch paints, or looks for a twin.
-    const guides = paint === null && !TAP_MODES.includes(state.mode);
+    // Paint, Build and the tap curiosities put the guides away: a touch
+    // paints, places a tile, or answers the curiosity.
+    const guides = paint === null && state.mode !== 'build' && !TAP_MODES.includes(state.mode);
     for (const row of factors()) {
       for (const col of factors()) {
         const view = cellView(state, row, col);

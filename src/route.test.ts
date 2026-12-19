@@ -3,7 +3,7 @@ import { product, TABLE_SIZE, twinQuestions } from './math';
 import { formatRoute, openRoute, parseRoute } from './route';
 import { applyPatch, initialState, type Mode, type State } from './state';
 
-const MODES: Mode[] = ['table', 'sum', 'cover', 'swap', 'twins', 'diagonal', 'paint'];
+const MODES: Mode[] = ['table', 'sum', 'cover', 'build', 'swap', 'twins', 'diagonal', 'paint'];
 
 const open = (hash: string, from: State = initialState, random = () => 0): State => {
   const route = parseRoute(hash);
@@ -60,12 +60,13 @@ describe('formatRoute', () => {
     expect(at('cover', 0, 0)).toBe('#cover');
   });
 
-  it('writes only the mode in paint, where the guides are put away', () => {
+  it('writes only the mode in paint and build, where the guides are put away', () => {
     expect(formatRoute({ ...initialState, mode: 'paint', row: 7, col: 6 })).toBe('#paint');
+    expect(formatRoute({ ...initialState, mode: 'build', row: 7, col: 6 })).toBe('#build');
   });
 
   it('round-trips every mode and every guide position', () => {
-    for (const mode of MODES.filter((m) => m !== 'paint')) {
+    for (const mode of MODES.filter((m) => m !== 'paint' && m !== 'build')) {
       for (let row = 0; row <= TABLE_SIZE; row++) {
         for (let col = 0; col <= TABLE_SIZE; col++) {
           const state = { ...initialState, mode, row, col };
@@ -121,8 +122,13 @@ describe('openRoute', () => {
     expect(open('#paint')).toMatchObject({ mode: 'paint', row: 0, col: 0 });
   });
 
+  it('opens build with nothing picked; a link never carries what was built', () => {
+    expect(open('#build')).toMatchObject({ mode: 'build', picked: null });
+    expect(parseRoute('#build/4x6')).toEqual({ mode: 'build', row: 4, col: 6 });
+  });
+
   it('writes back the route it opened', () => {
-    for (const hash of ['', '#table/7x6', '#sum/3x8', '#cover/7x', '#swap/4x6', '#diagonal/4x4', '#paint']) {
+    for (const hash of ['', '#table/7x6', '#sum/3x8', '#cover/7x', '#swap/4x6', '#diagonal/4x4', '#paint', '#build']) {
       expect(formatRoute(open(hash))).toBe(hash);
     }
   });

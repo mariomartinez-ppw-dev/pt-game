@@ -12,7 +12,7 @@ export interface Menu {
  * has a single mode, Paint: printing is a button of its panel (GDD §5).
  */
 const SECTIONS: readonly { title: (t: Strings) => string; entries: readonly Mode[] }[] = [
-  { title: (t) => t.sectionUnderstand, entries: ['table', 'sum', 'cover'] },
+  { title: (t) => t.sectionUnderstand, entries: ['table', 'sum', 'cover', 'build'] },
   { title: (t) => t.sectionCuriosities, entries: ['swap', 'twins', 'diagonal'] },
   { title: (t) => t.sectionWorkshop, entries: ['paint'] },
 ];

@@ -15,6 +15,7 @@ import { shareLink } from './share';
 import { formatRoute, openRoute, parseRoute } from './route';
 import { createSettings } from './settings';
 import { deserializeBuild, serializeBuild } from './build';
+import { createBuildPanel } from './buildPanel';
 import { createStore, initialState, startDiagonal, startTwins, type State } from './state';
 import { createSumCard } from './sum';
 import { createSwapPanel } from './swap';
@@ -87,6 +88,9 @@ const sum = createSumCard($('#sum'), $('#sum-title'), $('#sum-empty'), store);
 const cover = createCoverPanel($('#cover'), store, () =>
   board.focusCell(store.get().row, store.get().col),
 );
+const build = createBuildPanel($('#build'), store, () =>
+  board.element.querySelector<HTMLElement>('.cell[tabindex="0"]')?.focus(),
+);
 const swap = createSwapPanel($('#swap'));
 const diagonal = createDiagonalPanel($('#diagonal'), store);
 const foldDialog = createFoldDialog($<HTMLDialogElement>('#fold'), $('#print-root'));
@@ -136,9 +140,13 @@ function render(): void {
   const drawing = state.mode === 'paint' ? workshop.view() : null;
   board.update(state, t, drawing && { cells: drawing.current.cells, tool: drawing.tool, mirror: drawing.mirror });
   // Paint has no operation to show: the strip stays empty (the swatch shows the tool).
-  renderResult(resultEl, state, t, drawing ? '' : undefined);
+  // Build shows none either: the strip says what a tap on the board will do.
+  const building = state.mode === 'build';
+  const status = drawing ? '' : building ? (state.picked ? t.buildPlace(state.picked) : t.buildHint) : undefined;
+  renderResult(resultEl, state, t, status);
   sum.render(state, t);
   cover.render(state, t);
+  build.render(state, t);
   swap.render(state, t);
   twins.render(state, t);
   diagonal.render(state, t);
