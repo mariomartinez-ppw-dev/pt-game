@@ -63,6 +63,10 @@ Conclusiones para el diseño:
 - **Horizontal:** el adulto, que había probado todo en vertical, encontró cómodo el teléfono en horizontal. Pero el espacio se desperdiciaba: el resultado quedaba arriba a la derecha y el centro de la columna, vacío. De ahí el ajuste de la 0.13 (§2.1).
 - **Pintar:** al entrar, el niño busca un botón para **empezar un dibujo nuevo**; hoy tiene que abrir «Mis tablas». De ahí «Nueva» en el panel, que se deshace con «Deshacer» si se toca por error (§5.1).
 
+**Observación 10 · Diagonal frente a Cuadrados (19/12/2026).**
+
+- **Diagonal:** en la pestaña Cuadrados de Suma, al pulsar «+» o «−» los cuadrados crecen o se van y los números vuelven con un leve salto. Se ve más limpio y natural que la L de Diagonal, que primero aparece como un recuadro de otro color y después se rellena. Se pide la misma transición en las dos, por uniformidad y porque tiene menos ruido y explica igual su intención (§4.1.2).
+
 **Observación 9 · Revisión de la 0.14.2 en el teléfono (19/12/2026).**
 
 - **Pintar en horizontal:** con los botones de 56 px, el panel destaca más que la tabla; en el teléfono los botones quedan casi del tamaño de las casillas. La tabla debe ser la protagonista (§5.1).
@@ -329,7 +333,7 @@ Por qué los números de la diagonal (1, 4, 9 … 100) se llaman **cuadrados**. 
 - **Pensar.** No hay que contestar nada.
 - **Mostrar.** Desde 1 × 1 hasta la casilla, cada casilla se llena con un cuadrado (los de la pestaña Cuadrados de Suma), columna a columna; con movimiento reducido, de golpe. Solo la casilla de la pregunta conserva su número. También se revela **la diagonal**, la misma línea que en Gemelas, por encima de los cuadrados: el cuadrado siempre tiene su esquina sobre ella, y el rectángulo no. Panel: «4 × 4 = 16» y «16 cuadrados forman un cuadrado de 4 por 4: por eso el 16 es un número cuadrado».
 - **Crecer y achicar.** *(Ajuste 0.13: antes solo «Crecer».)* Un control **− 4 × 4 +**, como el de Suma. «+» pasa el cuadrado a 5 × 5: las casillas nuevas forman una **L** de cuadrados huecos (forma, no solo color): «16 + 9 = 25: la L tiene 9 casillas». Al repetirlo aparecen los saltos impares 3, 5, 7, 9… «−» lo achica sin marcar nada. Va de 1 × 1 a 10 × 10, y cada botón se apaga en su extremo.
-  - *Ajuste 0.14.1 (observación 7): un toque por paso, la L como animación.* Al crecer, la L nueva aparece hueca un momento y se rellena sola: «16 + 9 = 25: la L tiene 9 casillas». Al achicar, la L que sale se vacía y se desvanece: «25 − 9 = 16: la L tiene 9 casillas». El 10 × 10 queda completo. *(0.14.2: un poco más rápido, 650 ms en lugar de 900.)* Con movimiento reducido se ve directamente el final; el texto dice cuántas casillas tiene la L. *Descartado:* los dos toques por paso de la 0.14 (obligaban a pulsar dos veces para avanzar o retroceder, y no se sentía bien). Las preguntas al azar siguen entre 2 × 2 y 9 × 9 (el 1 × 1 es trivial y el 10 × 10 no crece), pero con el control se llega a los dos. Fuera de la diagonal no aparece: un rectángulo no crece como cuadrado.
+  - *Ajuste 0.14.1 (observación 7): un toque por paso, la L como animación.* Al crecer, la L nueva aparece hueca un momento y se rellena sola: «16 + 9 = 25: la L tiene 9 casillas». Al achicar, la L que sale se vacía y se desvanece: «25 − 9 = 16: la L tiene 9 casillas». El 10 × 10 queda completo. *(0.14.2: un poco más rápido, 650 ms en lugar de 900.)* *Ajuste 0.14.4 (observación 10):* la L usa la misma transición que la pestaña Cuadrados de Suma: al crecer, sus cuadrados crecen todos a la vez desde el centro de cada casilla; al achicar, se van y los números vuelven con un leve salto. Sin recuadro de otro color. Con movimiento reducido se ve directamente el final; el texto dice cuántas casillas tiene la L. *Descartado:* los dos toques por paso de la 0.14 (obligaban a pulsar dos veces para avanzar o retroceder, y no se sentía bien). Las preguntas al azar siguen entre 2 × 2 y 9 × 9 (el 1 × 1 es trivial y el 10 × 10 no crece), pero con el control se llega a los dos. Fuera de la diagonal no aparece: un rectángulo no crece como cuadrado.
 - **¿Y fuera de la diagonal?** Cada toque dibuja al instante la figura de esa casilla: fuera de la diagonal, un rectángulo («21 cuadrados forman un rectángulo de 3 por 7»).
 - **«Otra pregunta»** vuelve a empezar en otro cuadrado. Sin puntos ni rondas.
 - *Nombre:* «Diagonal», porque «Cuadrados» ya es una pestaña de Suma.
@@ -567,6 +571,7 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.14.1 | Diagonal: un toque por paso; la L aparece hueca y se rellena al crecer, y se vacía y desvanece al achicar (sección 4.1.2) | Revisada (observación 8) |
 | 0.14.2 | La línea de la diagonal se corta alrededor del número; la L de Diagonal un poco más rápida; panel de Pintar más grande en horizontal (secciones 4.1.1, 4.1.2 y 5.1) | Revisada (observación 9) |
 | 0.14.3 | Pintar: los botones vuelven a 44 px en horizontal; la tabla es la protagonista (sección 5.1) | Aprobada |
+| 0.14.4 | Diagonal: la L crece y se va con la misma transición que Cuadrados en Suma (sección 4.1.2) | Aprobada |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
 *Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
@@ -679,6 +684,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Intercambiar: las dos operaciones una sobre la otra, con su marca (● y ◆) y los «=» alineados, también en vertical | 0.14 (sección 4.1) |
 | Imprimir para doblar: «Toda la fila» (la fila y la columna del primer factor) reemplaza a «Varias parejas»; la misma pregunta imprime siempre la misma hoja | 0.14 (sección 4.1.1) |
 | Diagonal: un toque por paso; la L se marca con una animación (hueca y luego llena al crecer; hueca y luego se desvanece al achicar); el 10 × 10 queda completo. Reemplaza los dos toques de la 0.14 | 0.14.1 (sección 4.1.2) |
+| Diagonal: la L usa la transición de la pestaña Cuadrados de Suma (los cuadrados crecen a la vez; al quitarlos, los números vuelven con un leve salto), sin recuadro de otro color. Reemplaza la animación de la 0.14.1 | 0.14.4, observación 10 (sección 4.1.2) |
 | Panel de Pintar igual en las dos orientaciones: colores, goma y Espejo arriba; «Deshacer» solo; Nueva, Mis tablas e Imprimir juntos | 0.14 (sección 5.1) |
 | La línea de la diagonal se corta en el centro de cada casilla con número: nunca cruza un número (Gemelas y Diagonal) | 0.14.2 (sección 4.1.1) |
 | Pintar en horizontal: el panel sigue abajo, no se centra, y sus botones miden 44 px como en vertical; la tabla es la protagonista. Se descarta agrandarlos (probado en la 0.14.2) | 0.14.3 (sección 5.1) |
@@ -728,6 +734,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.14.4, Diagonal como Cuadrados (19/12/2026; observación 10):** la L de cada paso crece y se va con la misma transición que la pestaña Cuadrados de Suma; se quita el recuadro de otro color.
 - **Revisión de pendientes (19/12/2026):** pasan a acordadas tres propuestas que ya se cumplían: la tabla neutra fuera del Taller, la tabla completa sin zoom y quitar «Pares e impares» de Múltiplos. Se quitan del documento dos restos desactualizados: la ubicación de «Otra al azar» (ya acordada en Tapar) y el dibujo del Taller como pendiente en la arquitectura (resuelto en la 0.8).
 - **0.14.3, la tabla como protagonista (19/12/2026; observación 9):** los botones de Pintar vuelven a 44 px en horizontal; el espacio libre sobre el panel se acepta. Probada y aprobada el 19/12/2026.
 - **0.14.2, ajustes tras revisar la 0.14.1 (19/12/2026; observación 8):** la línea de la diagonal se corta alrededor del número; la animación de la L pasa de 900 a 650 ms; en horizontal, las muestras y los botones de Pintar crecen con el ancho de la columna.

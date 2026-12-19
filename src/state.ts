@@ -42,8 +42,9 @@ export type SumShape = 'numbers' | 'squares';
  * 21?"), each tapped cell is kept.
  * `edge` is for 'diagonal': the L of the last step, one tap each way.
  * 'grow': the square has just grown from (n-1) × (n-1) to n × n, and its
- * outer L appears outlined, then fills. 'shrink': it has just shrunk from
- * (n+1) × (n+1), and the L that left is outlined, then fades. The
+ * outer L grows in at once, like a new column in Sum's Squares tab.
+ * 'shrink': it has just shrunk from (n+1) × (n+1), and the L that left
+ * turns back into numbers. The
  * animation is CSS; the state only says which L it is.
  */
 export type Edge = 'grow' | 'shrink';
