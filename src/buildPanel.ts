@@ -1,12 +1,21 @@
-import { stacks } from './build';
+import type { Board } from './board';
+import { stacks, tilesLeft, wrongTiles } from './build';
 import type { Strings } from './i18n';
 import { icons } from './icons';
 import { onPress } from './press';
 import { checkTiles, pickStack, takeApart, type State, type Store } from './state';
+import { factors } from './math';
+import { loadPhysics, stopTumble, tumble, type Tile } from './tumble';
+import { cellIndex } from './workshop';
 
 export interface BuildPanel {
   /** The tray, where src/tileDrag.ts takes tiles out by dragging. */
   tray: HTMLElement;
+  /**
+   * A tile of `value` leaves its stack for the hand or the air (+1), or
+   * comes back (−1): the stack shows it at once, before the state does.
+   */
+  carry(value: number, change: number): void;
   render(state: State, t: Strings): void;
 }
 
@@ -24,7 +33,12 @@ export interface BuildPanel {
  * same place, never a dialog on top: the confirm button takes "Check"'s
  * place and a ✕ takes its own, so a quick double tap cancels.
  */
-export function createBuildPanel(panel: HTMLElement, store: Store, onPicked: () => void): BuildPanel {
+export function createBuildPanel(
+  panel: HTMLElement,
+  store: Store,
+  board: Board,
+  onPicked: () => void,
+): BuildPanel {
   const tray = document.createElement('div');
   tray.className = 'tray';
   tray.setAttribute('role', 'group');
@@ -56,6 +70,48 @@ export function createBuildPanel(panel: HTMLElement, store: Store, onPicked: () 
   window.addEventListener('resize', markMore);
   let focusable = buttons[0].button;
   focusable.tabIndex = 0;
+
+  // Tiles out of their stacks but not on the board yet: dragged or falling.
+  const inHand = new Map<number, number>();
+  const buttonOf = (value: number) => buttons.find((b) => b.value === value)!.button;
+  function showLeft(value: number): void {
+    const left = tilesLeft(store.get().placed, value) - (inHand.get(value) ?? 0);
+    buttonOf(value).dataset.left = String(Math.max(0, left));
+  }
+  function carry(value: number, change: number): void {
+    const n = Math.max(0, (inHand.get(value) ?? 0) + change);
+    if (n) inHand.set(value, n);
+    else inHand.delete(value);
+    showLeft(value);
+  }
+  /** A stack's place on screen; if scrolled out of view, the nearest edge of the tray. */
+  function stackBox(value: number): DOMRect {
+    const box = buttonOf(value).getBoundingClientRect();
+    const view = tray.getBoundingClientRect();
+    const top = Math.min(Math.max(box.top, view.top), view.bottom - box.height);
+    return new DOMRect(box.left, top, box.width, box.height);
+  }
+  // While Check or Take apart plays, another press waits for it to end. The
+  // buttons stay enabled, so the keyboard focus is never lost.
+  let busy = false;
+  async function play(tiles: Tile[], tremble: boolean, apply: () => void): Promise<void> {
+    busy = true;
+    await tumble(board, tiles, tremble, { stackBox, carry }, apply);
+    busy = false;
+  }
+  /** Placed tiles; `falls` says which ones Check (or Take apart) drops. */
+  function placedTiles(all: boolean): Tile[] {
+    const { placed } = store.get();
+    const wrong = new Set(wrongTiles(placed).map(({ row, col }) => cellIndex(row, col)));
+    const tiles: Tile[] = [];
+    for (const row of factors()) {
+      for (const col of factors()) {
+        const value = placed[cellIndex(row, col)];
+        if (value) tiles.push({ row, col, value, falls: all || wrong.has(cellIndex(row, col)) });
+      }
+    }
+    return tiles;
+  }
 
   tray.addEventListener('keydown', (event) => {
     const index = buttons.findIndex(({ button }) => button === event.target);
@@ -120,10 +176,13 @@ export function createBuildPanel(panel: HTMLElement, store: Store, onPicked: () 
   setConfirming(false);
 
   onPress(checkButton, () => {
-    const before = store.get().placed;
-    store.set(checkTiles(store.get()));
-    const fell = store.get().placed !== before;
-    if (texts) live.textContent = fell ? texts.buildCheckedSome : texts.buildCheckedAll;
+    if (busy) return;
+    void play(placedTiles(false), true, () => {
+      const before = store.get().placed;
+      store.set(checkTiles(store.get()));
+      const fell = store.get().placed !== before;
+      if (texts) live.textContent = fell ? texts.buildCheckedSome : texts.buildCheckedAll;
+    });
   });
   apartButton.addEventListener('click', () => {
     setConfirming(true);
@@ -131,9 +190,12 @@ export function createBuildPanel(panel: HTMLElement, store: Store, onPicked: () 
   });
   confirmButton.addEventListener('click', () => {
     setConfirming(false);
-    store.set(takeApart(store.get()));
-    if (texts) live.textContent = texts.buildTakenApart;
     apartButton.focus();
+    if (busy) return;
+    void play(placedTiles(true), false, () => {
+      store.set(takeApart(store.get()));
+      if (texts) live.textContent = texts.buildTakenApart;
+    });
   });
   cancelButton.addEventListener('click', () => {
     setConfirming(false);
@@ -152,34 +214,37 @@ export function createBuildPanel(panel: HTMLElement, store: Store, onPicked: () 
     apartButton.focus();
   });
 
-  return {
-    tray,
-    render(state, t) {
-      texts = t;
-      panel.hidden = state.mode !== 'build';
-      if (panel.hidden) {
-        cancelConfirm();
-        live.textContent = '';
-        return;
-      }
-      tray.setAttribute('aria-label', t.tray);
-      stacks(state.placed).forEach(({ value, left }, i) => {
-        const { button } = buttons[i];
-        // A tile being dragged is out of its stack already (src/tileDrag.ts).
-        button.dataset.left = String(left - (button.hasAttribute('data-carrying') ? 1 : 0));
-        button.setAttribute('aria-disabled', String(left === 0));
-        button.setAttribute('aria-pressed', String(state.picked === value));
-        button.setAttribute('aria-label', t.stackLabel(value, left));
-      });
-      markMore();
-      const empty = !state.placed.some(Boolean);
-      if (empty) cancelConfirm();
-      checkButton.textContent = t.buildCheck;
-      checkButton.disabled = empty;
-      apartButton.textContent = t.takeApart;
-      apartButton.disabled = empty;
-      confirmButton.textContent = t.takeApart;
-      cancelButton.setAttribute('aria-label', t.cancel);
-    },
-  };
+  function render(state: State, t: Strings): void {
+    texts = t;
+    const opening = panel.hidden && state.mode === 'build';
+    panel.hidden = state.mode !== 'build';
+    if (panel.hidden) {
+      cancelConfirm();
+      stopTumble();
+      live.textContent = '';
+      return;
+    }
+    // The physics engine loads now, ready for the first Check.
+    if (opening) void loadPhysics();
+    tray.setAttribute('aria-label', t.tray);
+    stacks(state.placed).forEach(({ value, left }, i) => {
+      const { button } = buttons[i];
+      // A tile dragged or falling is out of its stack already.
+      button.dataset.left = String(Math.max(0, left - (inHand.get(value) ?? 0)));
+      button.setAttribute('aria-disabled', String(left === 0));
+      button.setAttribute('aria-pressed', String(state.picked === value));
+      button.setAttribute('aria-label', t.stackLabel(value, left));
+    });
+    markMore();
+    const empty = !state.placed.some(Boolean);
+    if (empty) cancelConfirm();
+    checkButton.textContent = t.buildCheck;
+    checkButton.disabled = empty;
+    apartButton.textContent = t.takeApart;
+    apartButton.disabled = empty;
+    confirmButton.textContent = t.takeApart;
+    cancelButton.setAttribute('aria-label', t.cancel);
+  }
+
+  return { tray, carry, render };
 }

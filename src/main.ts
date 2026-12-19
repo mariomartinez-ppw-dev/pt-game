@@ -89,7 +89,7 @@ const sum = createSumCard($('#sum'), $('#sum-title'), $('#sum-empty'), store);
 const cover = createCoverPanel($('#cover'), store, () =>
   board.focusCell(store.get().row, store.get().col),
 );
-const build = createBuildPanel($('#build'), store, () =>
+const build = createBuildPanel($('#build'), store, board, () =>
   board.element.querySelector<HTMLElement>('.cell[tabindex="0"]')?.focus(),
 );
 const swap = createSwapPanel($('#swap'));
@@ -196,7 +196,7 @@ function followAddress(): void {
 applyLanguage();
 attachGuides(board, store);
 attachBrush(board, store, workshop);
-attachTileDrag(build.tray, board, store);
+attachTileDrag(build.tray, board, store, build.carry);
 followAddress();
 store.subscribe(render);
 store.subscribe(writeRoute);

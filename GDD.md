@@ -279,11 +279,11 @@ Inspirada en el tablero pitagórico Montessori: la tabla aparece **vacía** y el
 - **Sin aviso inmediato** de acierto o error. Comprobar es una decisión del niño, como «Revelar» en Tapar.
 - Las guías no se mueven tocando: en Construir, tocar coloca o quita fichas (como en Pintar, las guías solo aparecen para marcar el hueco destino).
 
-**Comprobar.** Al tocar «Comprobar», **todas** las fichas puestas se levantan y tiemblan un instante (menos de 0,5 s). Las equivocadas **caen con física real** y vuelven a su pila; las demás se asientan. El hueco que queda vacío es la marca del error: **sin rojo ni ✕**, y sin decir cuántas estaban mal. Que tiemblen todas evita señalar las equivocadas antes de tiempo.
+**Comprobar.** Al tocar «Comprobar», **todas** las fichas puestas se levantan y tiemblan un instante (menos de 0,5 s). Las equivocadas **caen con física real** y vuelven a su pila; las demás se asientan. El hueco que queda vacío es la marca del error: **sin rojo ni ✕**, y sin decir cuántas estaban mal. Que tiemblen todas evita señalar las equivocadas antes de tiempo. *(0.15.5:)* las que caen rebotan en el borde de abajo de la pantalla y, en menos de un segundo y medio, vuelan a su pila; mientras están en el aire, su pila muestra una ficha menos. Todo dura unos 2 s. El estado cambia al principio, así la tabla, la franja y el lector de pantalla ya están al día; lo que cae son copias dibujadas por encima. Cambiar de modalidad a mitad de camino aplica el cambio y quita las copias. Mientras se ve, otro toque en «Comprobar» o «Desarmar» espera a que termine.
 
 **Desarmar.** No es «Deshacer»: vacía la tabla. Todas las fichas caen con física y vuelven a sus pilas. Pide **confirmación en el mismo lugar**, como «Eliminar» en Mis tablas (sección 5.2), sin un diálogo encima.
 
-**Movimiento reducido:** sin temblor ni física; las fichas se desvanecen y vuelven a su pila.
+**Movimiento reducido:** sin temblor ni física; las fichas que salen se desvanecen en su casilla, sin moverse, y ya están en su pila.
 
 **Sin sonido** en la primera versión *(confirmado al empezar la 0.15)*, tampoco al caer. Nada depende del sonido.
 
@@ -618,8 +618,8 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.15.1 | Construir: lógica pura y estado (`src/build.ts`: fichas por valor, colocar, quitar, comprobar, desarmar), `cellView` sin revelar el producto, guardado de la construcción Libre. Pruebas | Aprobada |
 | 0.15.2 | Construir: panel con «Comprobar» y «Desarmar» (confirmación en el mismo lugar); bandeja con pilas y siluetas, que se desplaza si no cabe; colocar por toque y teclado; entrada en el menú y ruta `#build`. La píldora «Libre \| Tabla del…» se pasa a la 0.15.6, con su segunda opción. En horizontal, 8 columnas en lugar de 9 (fichas de unos 42 px) | Aprobada |
 | 0.15.3 | Construir: arrastre con imán al hueco libre más cercano; la ficha flota sobre el dedo y se asienta cerca del hueco; las guías y la franja marcan el destino; en una bandeja que se desplaza, apoyar el dedo levanta la ficha | Aprobada |
-| 0.15.4 | Construir: animación al colocar (trazo por los bordes de la casilla) | En revisión |
-| 0.15.5 | Construir: Comprobar y Desarmar con física (Matter.js, carga diferida) | — |
+| 0.15.4 | Construir: animación al colocar (trazo por los bordes de la casilla) | Aprobada |
+| 0.15.5 | Construir: Comprobar y Desarmar con física (Matter.js, carga diferida y guardada para usar sin conexión) | En revisión |
 | 0.15.6 | Construir: Tabla del n (solo la fila n tiene huecos) | — |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 

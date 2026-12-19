@@ -1583,6 +1583,38 @@ button:focus-visible {
   background: var(--accent-b);
 }
 
+/* Check and Take apart (src/tumble.ts): stand-in tiles above everything,
+   lifting, trembling, falling and flying back to their stacks. Their cells
+   hide the number meanwhile. */
+.tumble-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tumble-tile {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 0.1rem solid var(--tile-edge);
+  border-radius: 0.3rem;
+  background: var(--tile-bg);
+  color: var(--fg);
+  font-size: calc(var(--size) * 0.48);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0.25rem 0.6rem rgb(0 0 0 / 0.25);
+  will-change: transform;
+}
+
+.cell[data-lifted] {
+  color: transparent;
+}
+
 /* A finger on the tray drags tiles. When the tray scrolls, a quick vertical
    swipe scrolls it and resting the finger lifts a tile (src/tileDrag.ts). */
 .tray {

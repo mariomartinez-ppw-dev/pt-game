@@ -41,7 +41,12 @@ interface Press {
  * swipe scrolls, resting the finger a moment lifts the tile (then it
  * drags), and a sideways move takes it out at once.
  */
-export function attachTileDrag(tray: HTMLElement, board: Board, store: Store): void {
+export function attachTileDrag(
+  tray: HTMLElement,
+  board: Board,
+  store: Store,
+  carry: (value: number, change: number) => void,
+): void {
   let press: Press | null = null;
   let float: HTMLElement | null = null;
   /** After a drag the browser may still send a click: it must not pick the stack. */
@@ -104,9 +109,8 @@ export function attachTileDrag(tray: HTMLElement, board: Board, store: Store): v
   function startDrag(current: Press, pointerId: number): void {
     current.phase = 'drag';
     current.stack.removeAttribute('data-lifted');
-    // The tile is in the hand: its stack shows one less (src/buildPanel.ts).
-    current.stack.toggleAttribute('data-carrying', true);
-    current.stack.dataset.left = String(tilesLeft(store.get().placed, current.value) - 1);
+    // The tile is in the hand: its stack shows one less.
+    carry(current.value, 1);
     // A drag is not a tap: no pick afterwards.
     swallowClick = true;
     tray.setPointerCapture(pointerId);
@@ -151,10 +155,6 @@ export function attachTileDrag(tray: HTMLElement, board: Board, store: Store): v
     press = null;
     clearTimeout(timer);
     stack.removeAttribute('data-lifted');
-    if (stack.hasAttribute('data-carrying')) {
-      stack.removeAttribute('data-carrying');
-      stack.dataset.left = String(tilesLeft(store.get().placed, value));
-    }
     if (phase === 'held') {
       // A finger rested on the stack and lifted where it was: a tap, as with
       // "Reveal" (GDD §3.3). The browser may send no click after a long press.
@@ -171,6 +171,8 @@ export function attachTileDrag(tray: HTMLElement, board: Board, store: Store): v
     }
     float?.remove();
     float = null;
+    // Placed or back to its stack: out of the hand either way.
+    carry(value, -1);
   }
   tray.addEventListener('pointerup', (event) => end(event, false));
   tray.addEventListener('pointercancel', (event) => end(event, true));
