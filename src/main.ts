@@ -14,7 +14,8 @@ import { renderResult } from './result';
 import { shareLink } from './share';
 import { formatRoute, openRoute, parseRoute } from './route';
 import { createSettings } from './settings';
-import { createStore, startDiagonal, startTwins, type State } from './state';
+import { deserializeBuild, serializeBuild } from './build';
+import { createStore, initialState, startDiagonal, startTwins, type State } from './state';
 import { createSumCard } from './sum';
 import { createSwapPanel } from './swap';
 import { createTwinsPanel } from './twins';
@@ -61,7 +62,27 @@ function applyLanguage(): void {
 const menuButton = $<HTMLButtonElement>('#menu-open');
 const resultEl = $('#result');
 const board = createBoard($('#board'));
-const store = createStore();
+// Build's single Free construction is the child's work too (GDD §3.5): it
+// is kept on the device, apart from the rest of the state, which is not.
+const BUILD_KEY = 'pt-game:build';
+function loadBuild(): string | null {
+  try {
+    return localStorage.getItem(BUILD_KEY);
+  } catch {
+    return null;
+  }
+}
+const store = createStore({ ...initialState, placed: deserializeBuild(loadBuild()) });
+let savedPlaced = store.get().placed;
+function saveBuild(state: State): void {
+  if (state.placed === savedPlaced) return;
+  savedPlaced = state.placed;
+  try {
+    localStorage.setItem(BUILD_KEY, serializeBuild(state.placed));
+  } catch {
+    // Storage unavailable (private mode, quota): the construction lasts until the app closes.
+  }
+}
 const sum = createSumCard($('#sum'), $('#sum-title'), $('#sum-empty'), store);
 const cover = createCoverPanel($('#cover'), store, () =>
   board.focusCell(store.get().row, store.get().col),
@@ -165,6 +186,7 @@ attachBrush(board, store, workshop);
 followAddress();
 store.subscribe(render);
 store.subscribe(writeRoute);
+store.subscribe(saveBuild);
 workshop.subscribe(render);
 window.addEventListener('popstate', followAddress);
 window.addEventListener('hashchange', followAddress);

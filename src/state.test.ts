@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { emptyPlaced } from './build';
 import { strings } from './i18n';
 import { resultText } from './result';
 import { product } from './math';
@@ -35,7 +36,7 @@ const at = (
   col: number,
   sum: number | null = null,
   mode: State['mode'] = sum === null ? 'table' : 'sum',
-): State => ({ mode, row, col, sum, sumShape: 'numbers', revealed: false, rolling: false, shown: false, tried: [], edge: null });
+): State => ({ mode, row, col, sum, sumShape: 'numbers', revealed: false, rolling: false, shown: false, tried: [], edge: null, placed: emptyPlaced() });
 
 describe('store', () => {
   it('starts in the plain table: guides parked, sum closed', () => {

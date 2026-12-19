@@ -22,6 +22,7 @@ function entryTexts(entry: Mode, t: Strings): { name: string; hint: string } {
     table: { name: t.modeTable, hint: t.modeTableHint },
     sum: { name: t.modeSum, hint: t.modeSumHint },
     cover: { name: t.modeCover, hint: t.modeCoverHint },
+    build: { name: t.modeBuild, hint: t.modeBuildHint },
     swap: { name: t.modeSwap, hint: t.modeSwapHint },
     twins: { name: t.modeTwins, hint: t.modeTwinsHint },
     diagonal: { name: t.modeDiagonal, hint: t.modeDiagonalHint },

@@ -193,7 +193,9 @@ export function createBoard(el: HTMLElement): Board {
         const color = paint?.cells[cellIndex(row, col)] ?? 0;
         if (color) cell.dataset.paint = String(color);
         else delete cell.dataset.paint;
-        let label = view.hidden ? t.cellHidden(row, col) : t.cellLabel(row, col, view.text);
+        let label = view.hole
+          ? t.cellHole(row, col)
+          : view.hidden ? t.cellHidden(row, col) : t.cellLabel(row, col, view.text);
         if (view.twin) label = t.twinCell(label);
         if (view.tried) label = t.triedCell(label);
         if (color) label = t.paintedCell(label, t.colorName(color));
@@ -201,6 +203,7 @@ export function createBoard(el: HTMLElement): Board {
         cell.toggleAttribute('data-selected', view.selected && !state.rolling);
         if (stopped && view.selected) fadeIn(cell);
         cell.toggleAttribute('data-hidden', view.hidden);
+        cell.toggleAttribute('data-hole', view.hole);
         cell.toggleAttribute('data-visited', view.visited);
         // Back from a square to its number: the number fades in.
         if (cell.hasAttribute('data-square') && !view.square) fadeIn(cell);

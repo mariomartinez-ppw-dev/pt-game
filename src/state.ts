@@ -1,12 +1,16 @@
+import { check, emptyPlaced, place, takeBack, type Placed } from './build';
 import { TABLE_SIZE, pickTwinQuestion, product, repeatedSum, twinQuestions, type Cell } from './math';
+import { cellIndex } from './workshop';
 
 /**
  * Modes chosen in the menu, one at a time. The app always starts in 'table':
  * the board with its guides and nothing else. In 'paint' (the workshop) a
  * touch paints, so the guides are put away; the operation is kept for the
- * other modes. What is painted lives in src/workshop.ts, not here.
+ * other modes. What is painted lives in src/workshop.ts, not here. In
+ * 'build' the table starts empty and a touch places or takes back a tile,
+ * so the guides are put away too.
  */
-export type Mode = 'table' | 'sum' | 'cover' | 'swap' | 'twins' | 'diagonal' | 'paint';
+export type Mode = 'table' | 'sum' | 'cover' | 'build' | 'swap' | 'twins' | 'diagonal' | 'paint';
 
 /** Curiosities where the guides are put away and a tap picks the question's cell. */
 export const TAP_MODES: readonly Mode[] = ['twins', 'diagonal'];
@@ -46,6 +50,9 @@ export type SumShape = 'numbers' | 'squares';
  * 'shrink': it has just shrunk from (n+1) × (n+1), and the L that left
  * turns back into numbers. The
  * animation is CSS; the state only says which L it is.
+ * `placed` is for 'build' (GDD §3.5): the tile on each cell, 0 for a hole
+ * (see src/build.ts). Unlike the rest it is saved: it is the child's work,
+ * kept across modes and visits.
  */
 export type Edge = 'grow' | 'shrink';
 
@@ -60,6 +67,7 @@ export interface State {
   shown: boolean;
   tried: readonly Cell[];
   edge: Edge | null;
+  placed: Placed;
 }
 
 const NONE_TRIED: readonly Cell[] = [];
@@ -75,6 +83,7 @@ export const initialState: State = {
   shown: false,
   tried: NONE_TRIED,
   edge: null,
+  placed: emptyPlaced(),
 };
 
 type Listener = (state: State) => void;
@@ -129,7 +138,8 @@ export function applyPatch(state: State, patch: Partial<State>): State {
   if (guidesMoved && patch.edge === undefined) edge = null;
   if (mode !== 'diagonal' || !shown || row !== col) edge = null;
   if ((edge === 'grow' && row < 2) || (edge === 'shrink' && row >= TABLE_SIZE)) edge = null;
-  return { mode, row, col, sum, sumShape, revealed, rolling, shown, tried, edge };
+  const placed = patch.placed ?? state.placed;
+  return { mode, row, col, sum, sumShape, revealed, rolling, shown, tried, edge, placed };
 }
 
 export function createStore(initial: State = initialState): Store {
@@ -149,7 +159,8 @@ export function createStore(initial: State = initialState): Store {
         next.rolling === state.rolling &&
         next.shown === state.shown &&
         next.tried === state.tried &&
-        next.edge === state.edge
+        next.edge === state.edge &&
+        next.placed === state.placed
       ) return;
       state = next;
       listeners.forEach((listener) => listener(state));
@@ -241,9 +252,27 @@ export function tapTwins(state: State, row: number, col: number): Partial<State>
 }
 export const removeStep = (state: State): Partial<State> => ({ sum: (state.sum ?? 0) - 1 });
 
+/** 'build' mode: a tile of `value` into the hole at row × col (if free and the stack is not empty). */
+export const placeTile = (state: State, row: number, col: number, value: number): Partial<State> =>
+  ({ placed: place(state.placed, row, col, value) });
+/** 'build' mode: a tap on a placed tile sends it back to its stack. */
+export const takeTile = (state: State, row: number, col: number): Partial<State> =>
+  ({ placed: takeBack(state.placed, row, col) });
+/** 'build' mode, "Check": the wrong tiles go back to their stacks. */
+export const checkTiles = (state: State): Partial<State> => ({ placed: check(state.placed) });
+/** 'build' mode, "Take apart": every tile goes back. */
+export const takeApart = (state: State): Partial<State> =>
+  state.placed.some(Boolean) ? { placed: emptyPlaced() } : {};
+
 export interface CellView {
-  /** Text shown in the cell: the product, or "?" while it is hidden. */
+  /**
+   * Text shown in the cell: the product, or "?" while it is hidden. In
+   * 'build', the placed tile's value (right or wrong) or "" for a hole:
+   * never the product itself.
+   */
   text: string;
+  /** 'build' mode: an empty hole, waiting for a tile. */
+  hole: boolean;
   /** The product is covered: no layer may show or announce it. */
   hidden: boolean;
   inRow: boolean;
@@ -287,7 +316,10 @@ export const HIDDEN_TEXT = '?';
  */
 export function cellView(state: State, row: number, col: number): CellView {
   // Paint and the tap curiosities put the guides away: no row or column is marked.
-  const guides = state.mode !== 'paint' && !TAP_MODES.includes(state.mode);
+  const building = state.mode === 'build';
+  const guides = state.mode !== 'paint' && !building && !TAP_MODES.includes(state.mode);
+  // Build shows what was placed, never the product (GDD §3.5).
+  const tile = building ? state.placed[cellIndex(row, col)] : 0;
   const inRow = guides && state.row === row;
   const inCol = guides && state.col === col;
   const asking = TAP_MODES.includes(state.mode) && state.row > 0 && state.col > 0;
@@ -314,7 +346,8 @@ export function cellView(state: State, row: number, col: number): CellView {
   const onB = swapping && state.row !== state.col && inCol && row >= 1 && row <= state.row;
   const swapPath: SwapPath | null = onA && onB ? 'ab' : onA ? 'a' : onB ? 'b' : null;
   return {
-    text: hidden ? HIDDEN_TEXT : String(product(row, col)),
+    text: building ? (tile ? String(tile) : '') : hidden ? HIDDEN_TEXT : String(product(row, col)),
+    hole: building && !tile,
     hidden,
     inRow,
     inCol,
@@ -343,6 +376,8 @@ export type Summary =
 /** What the result strip should describe. Never invents a missing factor. */
 export function summarize(state: State): Summary {
   const { row, col } = state;
+  // Build keeps the operation for the other modes but shows none of it.
+  if (state.mode === 'build') return { kind: 'none' };
   if (row && col) return { kind: 'product', row, col, text: cellView(state, row, col).text };
   if (row) return { kind: 'row', row };
   if (col) return { kind: 'col', col };

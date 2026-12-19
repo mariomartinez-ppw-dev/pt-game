@@ -614,7 +614,7 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.14.3 | Pintar: los botones vuelven a 44 px en horizontal; la tabla es la protagonista (sección 5.1) | Aprobada |
 | 0.14.4 | Diagonal: la L crece y se va con la misma transición que Cuadrados en Suma (sección 4.1.2) | Aprobada |
 | 0.15.0 | Solo documento: Construir en el GDD (secciones 3.5, 6 y 9) y en CLAUDE.md | Aprobada |
-| 0.15.1 | Construir: lógica pura y estado (`src/build.ts`: fichas por valor, colocar, quitar, comprobar, desarmar), `cellView` sin revelar el producto, guardado de la construcción Libre. Pruebas | — |
+| 0.15.1 | Construir: lógica pura y estado (`src/build.ts`: fichas por valor, colocar, quitar, comprobar, desarmar), `cellView` sin revelar el producto, guardado de la construcción Libre. Pruebas | Aprobada |
 | 0.15.2 | Construir: panel con la píldora «Libre \| Tabla del…», «Comprobar» y «Desarmar»; bandeja con pilas y siluetas; colocar por toque y teclado | — |
 | 0.15.3 | Construir: arrastre con imán al hueco libre más cercano | — |
 | 0.15.4 | Construir: animación al colocar (trazo por los bordes de la casilla) | — |

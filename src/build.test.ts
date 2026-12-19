@@ -1,0 +1,209 @@
+import { describe, expect, it } from 'vitest';
+import {
+  check,
+  deserializeBuild,
+  emptyPlaced,
+  place,
+  serializeBuild,
+  stacks,
+  takeBack,
+  tileCounts,
+  tilesLeft,
+  wrongTiles,
+  type Placed,
+} from './build';
+import { strings } from './i18n';
+import { factors, product } from './math';
+import { resultText } from './result';
+import {
+  cellView,
+  checkTiles,
+  createStore,
+  initialState,
+  placeTile,
+  setMode,
+  summarize,
+  takeApart,
+  takeTile,
+} from './state';
+import { cellIndex } from './workshop';
+
+/** Every cell with its right tile. */
+const full = (): Placed => {
+  let placed = emptyPlaced();
+  for (const row of factors()) for (const col of factors()) placed = place(placed, row, col, product(row, col));
+  return placed;
+};
+
+describe('tray', () => {
+  it('has one stack per distinct product, 42 in all, smallest first', () => {
+    const tray = stacks(emptyPlaced());
+    expect(tray).toHaveLength(42);
+    expect(tray.map((s) => s.value)).toEqual([...tray.map((s) => s.value)].sort((a, b) => a - b));
+    expect(tray[0]).toEqual({ value: 1, total: 1, left: 1 });
+    expect(tray.at(-1)).toEqual({ value: 100, total: 1, left: 1 });
+  });
+
+  it('holds 100 tiles, one per cell, never more than 4 of a value', () => {
+    const counts = [...tileCounts().values()];
+    expect(counts.reduce((a, b) => a + b, 0)).toBe(100);
+    expect(Math.max(...counts)).toBe(4);
+    expect(tileCounts().get(24)).toBe(4);
+    expect(tileCounts().get(49)).toBe(1);
+    expect(tileCounts().get(11)).toBeUndefined();
+  });
+
+  it('keeps every stack in place when it runs out', () => {
+    const tray = stacks(full());
+    expect(tray).toHaveLength(42);
+    expect(tray.every((s) => s.left === 0)).toBe(true);
+  });
+});
+
+describe('placing', () => {
+  it('fits a tile by value: a 24 goes in any hole whose product is 24', () => {
+    let placed = emptyPlaced();
+    for (const [row, col] of [[3, 8], [4, 6], [6, 4], [8, 3]]) placed = place(placed, row, col, 24);
+    expect(tilesLeft(placed, 24)).toBe(0);
+    expect(wrongTiles(placed)).toEqual([]);
+  });
+
+  it('accepts a wrong value too: nothing says so until Check', () => {
+    const placed = place(emptyPlaced(), 4, 6, 25);
+    expect(placed[cellIndex(4, 6)]).toBe(25);
+    expect(wrongTiles(placed)).toEqual([{ row: 4, col: 6 }]);
+  });
+
+  it('never places on a taken hole, from an empty stack, a value without tiles or outside the table', () => {
+    const one = place(emptyPlaced(), 7, 7, 49);
+    expect(place(one, 7, 7, 1)).toBe(one);
+    expect(place(one, 1, 1, 49)).toBe(one);
+    expect(place(one, 1, 1, 11)).toBe(one);
+    expect(place(one, 0, 1, 1)).toBe(one);
+    expect(place(one, 11, 1, 1)).toBe(one);
+  });
+
+  it('takes a tile back to its stack', () => {
+    const placed = place(emptyPlaced(), 2, 3, 6);
+    expect(tilesLeft(placed, 6)).toBe(3);
+    const back = takeBack(placed, 2, 3);
+    expect(back[cellIndex(2, 3)]).toBe(0);
+    expect(tilesLeft(back, 6)).toBe(4);
+    expect(takeBack(back, 2, 3)).toBe(back);
+  });
+});
+
+describe('check', () => {
+  it('sends only the wrong tiles back; the empty holes mark them', () => {
+    let placed = place(emptyPlaced(), 4, 6, 24);
+    placed = place(placed, 6, 4, 25);
+    placed = place(placed, 3, 3, 8);
+    const checked = check(placed);
+    expect(checked[cellIndex(4, 6)]).toBe(24);
+    expect(checked[cellIndex(6, 4)]).toBe(0);
+    expect(checked[cellIndex(3, 3)]).toBe(0);
+    expect(tilesLeft(checked, 25)).toBe(1);
+  });
+
+  it('leaves a right construction as it is', () => {
+    const placed = full();
+    expect(check(placed)).toBe(placed);
+  });
+});
+
+describe('saving', () => {
+  it('round-trips a construction', () => {
+    const placed = place(place(emptyPlaced(), 4, 6, 25), 1, 1, 1);
+    expect(deserializeBuild(serializeBuild(placed))).toEqual(placed);
+    expect(deserializeBuild(serializeBuild(full()))).toEqual(full());
+  });
+
+  it('starts empty from nothing, a damaged save or another version', () => {
+    expect(deserializeBuild(null)).toEqual(emptyPlaced());
+    expect(deserializeBuild('{oops')).toEqual(emptyPlaced());
+    expect(deserializeBuild(JSON.stringify({ v: 2, placed: emptyPlaced() }))).toEqual(emptyPlaced());
+    expect(deserializeBuild(JSON.stringify({ v: 1, placed: [1, 2] }))).toEqual(emptyPlaced());
+  });
+
+  it('drops values without tiles and more tiles of a value than exist', () => {
+    const raw = [...emptyPlaced()];
+    raw[0] = 11;
+    raw[1] = 49;
+    raw[2] = 49;
+    raw[3] = 'x' as unknown as number;
+    const placed = deserializeBuild(JSON.stringify({ v: 1, placed: raw }));
+    expect(placed.slice(0, 4)).toEqual([0, 49, 0, 0]);
+  });
+});
+
+describe("cellView in 'build'", () => {
+  const building = { ...initialState, mode: 'build' as const, row: 4, col: 6 };
+
+  it('never shows a product: holes are empty', () => {
+    for (const row of factors()) {
+      for (const col of factors()) {
+        const view = cellView(building, row, col);
+        expect(view).toMatchObject({ text: '', hole: true, inRow: false, inCol: false, selected: false });
+      }
+    }
+  });
+
+  it('shows the placed tile, right or wrong', () => {
+    const state = { ...building, placed: place(place(emptyPlaced(), 4, 6, 25), 3, 8, 24) };
+    expect(cellView(state, 4, 6)).toMatchObject({ text: '25', hole: false });
+    expect(cellView(state, 3, 8)).toMatchObject({ text: '24', hole: false });
+    expect(cellView(state, 6, 4)).toMatchObject({ text: '', hole: true });
+  });
+
+  it('keeps the operation for other modes but the strip shows none of it', () => {
+    expect(summarize(building)).toEqual({ kind: 'none' });
+    for (const t of [strings.es, strings.en]) expect(resultText(building, t)).not.toContain('24');
+  });
+
+  it('does not touch the other modes: the 100 products are still there', () => {
+    const state = { ...initialState, placed: place(emptyPlaced(), 4, 6, 25) };
+    for (const row of factors()) {
+      for (const col of factors()) {
+        expect(cellView(state, row, col)).toMatchObject({ text: String(row * col), hole: false });
+      }
+    }
+  });
+});
+
+describe('build actions', () => {
+  it('place, take back, check and take apart through the store', () => {
+    const store = createStore();
+    store.set(setMode('build'));
+    store.set(placeTile(store.get(), 4, 6, 24));
+    store.set(placeTile(store.get(), 2, 2, 5));
+    expect(cellView(store.get(), 4, 6).text).toBe('24');
+    store.set(takeTile(store.get(), 4, 6));
+    expect(cellView(store.get(), 4, 6).hole).toBe(true);
+    store.set(placeTile(store.get(), 4, 6, 24));
+    store.set(checkTiles(store.get()));
+    expect(cellView(store.get(), 2, 2).hole).toBe(true);
+    expect(cellView(store.get(), 4, 6).text).toBe('24');
+    store.set(takeApart(store.get()));
+    expect(store.get().placed).toEqual(emptyPlaced());
+  });
+
+  it('keeps the construction across modes', () => {
+    const store = createStore();
+    store.set(setMode('build'));
+    store.set(placeTile(store.get(), 4, 6, 24));
+    store.set(setMode('cover'));
+    store.set(setMode('build'));
+    expect(cellView(store.get(), 4, 6).text).toBe('24');
+  });
+
+  it('notifies only on a real change', () => {
+    const store = createStore();
+    let calls = 0;
+    store.subscribe(() => calls++);
+    store.set(setMode('build'));
+    store.set(takeTile(store.get(), 1, 1));
+    store.set(checkTiles(store.get()));
+    store.set(takeApart(store.get()));
+    expect(calls).toBe(1);
+  });
+});

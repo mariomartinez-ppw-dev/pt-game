@@ -20,6 +20,8 @@ export const icons = {
   sum: svg('<path d="M12 6v12M6 12h12"/>'),
   // A question mark, bare like the other mode icons.
   cover: svg('<path d="M8.5 8.5a3.5 3.5 0 1 1 4.8 3.3c-.8.3-1.3 1.1-1.3 2v.7"/><path d="M12 19h.01" stroke-width="2.5"/>'),
+  // A tile coming down onto a corner of the table: build it with tiles.
+  build: svg('<path d="M4 9v9a2 2 0 0 0 2 2h9"/><path d="M4 14.5h11M9.5 9v11"/><rect x="12" y="4" width="8" height="8" rx="1.5" fill="currentColor" stroke="none"/>'),
   // Two arrows going opposite ways: the order of the factors changes.
   swap: svg('<path d="M4 8h15M15 4l4 4-4 4"/><path d="M20 16H5M9 12l-4 4 4 4"/>'),
   // A brush: handle, ferrule and a rounded tip.
