@@ -14,9 +14,10 @@ export default defineConfig(({ command, isPreview }) => ({
       // Manifest and its icons are precached automatically; add the rest here.
       includeAssets: ['apple-touch-icon.png'],
       manifest: {
-        name: 'Tabla pitagórica',
+        name: 'Mi laboratorio de la tabla pitagórica',
         short_name: 'Tabla',
-        description: 'Laboratorio de la tabla de multiplicar. Sin anuncios, sin cuentas, sin conexión.',
+        // Same text as <meta name="description"> in index.html.
+        description: 'Para descubrir de dónde sale cada resultado de la tabla de multiplicar. Sin anuncios, sin cuentas y funciona sin conexión.',
         lang: 'es',
         display: 'standalone',
         start_url: '.',

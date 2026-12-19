@@ -12,7 +12,7 @@ const columnsOf = (columns: number, size: number) =>
   `${columns} ${columns === 1 ? 'column' : 'columns'} of ${size} ${size === 1 ? 'square' : 'squares'}`;
 
 export const en: Strings = {
-  appTitle: 'Multiplication table',
+  appTitle: 'My multiplication table lab',
   boardLabel: 'Multiplication table from 1 to 10',
   cornerLabel: 'Rows times columns',
   hint: 'Tap a cell or slide a guide',

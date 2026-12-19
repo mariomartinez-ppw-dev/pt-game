@@ -12,7 +12,7 @@ const columnsOf = (columns: number, size: number) =>
   `${columns} ${columns === 1 ? 'columna' : 'columnas'} de ${size} ${size === 1 ? 'cuadrado' : 'cuadrados'}`;
 
 export const es = {
-  appTitle: 'Tabla pitagórica',
+  appTitle: 'Mi laboratorio de la tabla pitagórica',
   boardLabel: 'Tabla de multiplicar del 1 al 10',
   cornerLabel: 'Filas por columnas',
   hint: 'Tocar una casilla o deslizar una guía',

@@ -624,6 +624,7 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.15.5 | Construir: Comprobar y Desarmar con física (Matter.js, carga diferida y guardada para usar sin conexión) | Aprobada |
 | 0.15.6 | Construir: píldora «Libre \| Tabla del…»; n se elige con los números del 1 al 10 en el lugar de la bandeja; solo la fila n tiene huecos y la bandeja muestra sus 10 pilas | Aprobada |
 | 0.15.7 | Construir: trazo por el borde de la fila en «Tabla del n» al comprobarla completa y sin errores; la ficha quitada con un toque vuela a su pila | Aprobada |
+| 0.15.8 | Vista previa al compartir (Open Graph): imagen de la tabla con las guías, título y descripción; la app pasa a llamarse «Mi laboratorio de la tabla pitagórica» | Aprobada |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
 *Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
@@ -774,12 +775,14 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 | Descartado en Construir: sacudir el teléfono para tirar fichas | 0.15.0 (sección 3.5) |
 | Construir, Tabla del n: n se elige con los números del 1 al 10 en el lugar de la bandeja (no con el encabezado de la fila ni con − / +); la bandeja muestra solo sus 10 pilas; al elegir «Tabla del…» no aparece ninguna fila hasta elegir n | 0.15.6 (sección 3.5) |
 | Construir: la ficha quitada con un toque vuela directo a su pila, sin caer (la caída queda para Comprobar y Desarmar). En Tabla del n, el trazo recorre toda la fila solo cuando Comprobar la encuentra completa y sin errores, nunca al poner la última ficha | 0.15.7 (sección 3.5) |
+| Nombre de la app: «Mi laboratorio de la tabla pitagórica» («My multiplication table lab»): título de la pestaña, del enlace compartido y del manifiesto. El nombre corto bajo el icono sigue siendo «Tabla», y el título impreso, «Tabla pitagórica de ___» | 0.15.8 |
+| Vista previa al compartir: etiquetas Open Graph en `index.html` con direcciones absolutas; imagen de 1200 × 630 (`public/og.png`, fuente `assets/og.svg`), la tabla con la fila 7 y la columna 6 cruzándose en el 42, sin texto, centrada para aguantar un recorte cuadrado; no se precarga. Siempre en español (los lectores no ejecutan JavaScript) y la misma para todos los enlaces: la ruta tras `#` no llega al servidor, así que nunca revela una pregunta. Descripción común con el manifiesto | 0.15.8 |
 
 ### Propuestas (a la espera de confirmación)
 
 | Propuesta | Sección |
 |---|---|
-| Página de presentación aparte (fuera de la app, que sigue abriendo en la tabla) y medios para presentarla: vista previa al compartir, videos cortos, capturas, QR. *(El README corto ya está en el repositorio, 19/12/2026.)* | — |
+| Página de presentación aparte (fuera de la app, que sigue abriendo en la tabla) y medios para presentarla: videos cortos, capturas, QR. *(El README corto ya está en el repositorio y la vista previa al compartir llegó en la 0.15.8, 19/12/2026.)* | — |
 | Revisar Intercambiar según el modelo de curiosidad (la segunda suma tapada hasta revelarla), después de la prueba en familia | 4, 4.1 |
 | Los patrones candidatos (espejo, tabla del 9, del 5 y del 10, ciclos de la última cifra, impares, vecinos del cuadrado, saltos entre cuadrados, números que no están) se prueban primero pintando, guiados por el adulto. Pasan a ser modalidad solo si despiertan preguntas y el pincel no alcanza | 4.5, 6.1 |
 | Reconsiderar el espejo, ahora como forma de toda la tabla (la diagonal), no como resultado; quizá como espejo diagonal en Pintar | 4.5 |
@@ -795,6 +798,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 
 ### Historial
 
+- **0.15.8, vista previa al compartir (19/12/2026):** se comparan dos imágenes (el icono o la tabla con las guías) en una simulación de WhatsApp y se elige la tabla, porque dice qué es la app antes de abrirla. La app pasa a llamarse «Mi laboratorio de la tabla pitagórica»: «laboratorio» dice que es para explorar, no para repetir.
 - **0.15.7, cerrar la tabla del n (19/12/2026):** el trazo de colocar se repite en toda la fila cuando «Comprobar» la encuentra completa y sin errores; la ficha quitada con un toque vuela a su pila en lugar de desaparecer. Se descarta usar la caída al quitar una ficha y repasar la fila al poner la última.
 - **Revisión del documento (19/12/2026):** se pone al día la cabecera (borrador 0.15), se quita «Diagonal» repetida en la tabla de secciones, la regla del panel inferior nombra todas las modalidades, la arquitectura nombra las funciones puras reales (incluida `src/build.ts`) y la sección 8 suma las comprobaciones de Construir. Se agrega un README corto al repositorio (parte de la propuesta de presentación, sección 9).
 - **0.15.1 a 0.15.5, Construir paso a paso (19/12/2026):** lógica pura, estado y guardado de la construcción Libre (0.15.1); panel, bandeja con pilas y siluetas, colocar por toque y teclado, y ruta `#build` (0.15.2; la píldora pasa a la 0.15.6 y la bandeja usa 8 columnas en horizontal); arrastre con imán y, en una bandeja que se desplaza, apoyar el dedo para levantar la ficha (0.15.3); trazo de dos colores por los bordes de la casilla al colocar (0.15.4); Comprobar y Desarmar con física, con Matter.js cargada solo en Construir (0.15.5).
