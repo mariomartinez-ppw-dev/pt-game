@@ -566,7 +566,7 @@ Vite, TypeScript, HTML y CSS Grid para la tabla. Pointer Events para el arrastre
 | 0.14 | **Ajustes tras revisar la 0.13** (observación 6): las dos operaciones de Intercambiar una sobre la otra; «Toda la fila» en lugar de «Varias parejas»; Diagonal con dos toques por paso en los dos sentidos; panel de Pintar agrupado por función e igual en las dos orientaciones (secciones 4.1, 4.1.1, 4.1.2 y 5.1) | Revisada (observación 7) |
 | 0.14.1 | Diagonal: un toque por paso; la L aparece hueca y se rellena al crecer, y se vacía y desvanece al achicar (sección 4.1.2) | Revisada (observación 8) |
 | 0.14.2 | La línea de la diagonal se corta alrededor del número; la L de Diagonal un poco más rápida; panel de Pintar más grande en horizontal (secciones 4.1.1, 4.1.2 y 5.1) | Revisada (observación 9) |
-| 0.14.3 | Pintar: los botones vuelven a 44 px en horizontal; la tabla es la protagonista (sección 5.1) | Para probar |
+| 0.14.3 | Pintar: los botones vuelven a 44 px en horizontal; la tabla es la protagonista (sección 5.1) | Aprobada |
 | Después | Mismo resultado, Múltiplos, Comparar, según lo que se observe | — |
 
 *Reordenado en el borrador 0.5:* se detiene la entrega de Patrones (Espejo, Mismo resultado, Múltiplos) que estaba prevista para la 0.6. Eran curiosidades y desplazaban lo que responde a la inquietud original. Primero se completa Entender, luego el Taller, y las curiosidades esperan a la prueba real.
@@ -729,7 +729,7 @@ Antes de ampliar el proyecto, observar una sesión corta en un teléfono real. D
 ### Historial
 
 - **Revisión de pendientes (19/12/2026):** pasan a acordadas tres propuestas que ya se cumplían: la tabla neutra fuera del Taller, la tabla completa sin zoom y quitar «Pares e impares» de Múltiplos. Se quitan del documento dos restos desactualizados: la ubicación de «Otra al azar» (ya acordada en Tapar) y el dibujo del Taller como pendiente en la arquitectura (resuelto en la 0.8).
-- **0.14.3, la tabla como protagonista (19/12/2026; observación 9):** los botones de Pintar vuelven a 44 px en horizontal; el espacio libre sobre el panel se acepta.
+- **0.14.3, la tabla como protagonista (19/12/2026; observación 9):** los botones de Pintar vuelven a 44 px en horizontal; el espacio libre sobre el panel se acepta. Probada y aprobada el 19/12/2026.
 - **0.14.2, ajustes tras revisar la 0.14.1 (19/12/2026; observación 8):** la línea de la diagonal se corta alrededor del número; la animación de la L pasa de 900 a 650 ms; en horizontal, las muestras y los botones de Pintar crecen con el ancho de la columna.
 - **0.14.1, Diagonal con un toque (19/12/2026; observación 7):** se vuelve a un toque por paso; la L del paso aparece hueca y se rellena al crecer, y se vacía y desvanece al achicar, como animación en CSS.
 - **0.14, ajustes tras revisar la 0.13 (19/12/2026; observación 6):** Intercambiar pone las dos operaciones una sobre la otra, con su marca y los «=» alineados; «Imprimir para doblar» cambia «Varias parejas» por «Toda la fila»; en Diagonal cada paso lleva dos toques, al crecer y al achicar, y el 10 × 10 se completa; el panel de Pintar se agrupa por función y es el mismo en vertical y en horizontal, con «Deshacer» aparte de Nueva, Mis tablas e Imprimir.
