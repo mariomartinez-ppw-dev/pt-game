@@ -54,6 +54,7 @@ export const es = {
   buildCheckedSome: 'Algunas fichas volvieron a la bandeja',
   buildCheckedAll: 'Todas las fichas se quedaron en su lugar',
   buildTakenApart: 'Todas las fichas volvieron a la bandeja',
+  buildRowDone: (n: number) => `La tabla del ${n} está completa y bien`,
   reveal: 'Revelar',
   randomQuestion: 'Otra al azar',
   coverEmpty: 'Tocar una casilla y pensar su resultado',

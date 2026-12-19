@@ -1,7 +1,7 @@
 import type { Strings } from './i18n';
 import { TABLE_SIZE, factors } from './math';
 import { TAP_MODES, cellView, type State } from './state';
-import { fadeIn, glideFrom, traceCell } from './motion';
+import { fadeIn, glideFrom, ROW_TRACE_MS, TRACE_MS, traceCells } from './motion';
 import { icons } from './icons';
 import { cellIndex, ERASER, type Cells, type Tool } from './workshop';
 
@@ -45,6 +45,8 @@ export interface Board {
   focusCell(row: number, col: number): void;
   /** Where an element of the board sits (row or col 0 for headers), or null. */
   spotOf(el: Element): { row: number; col: number } | null;
+  /** Build, "Times table of n": the two strokes round the whole row, checked and complete. */
+  traceRow(row: number): void;
 }
 
 function place(el: HTMLElement, row: number | string, col: number | string): void {
@@ -143,14 +145,26 @@ export function createBoard(el: HTMLElement): Board {
     focusable = next;
   }
 
-  /** Build: two strokes round a cell where a tile has just been placed. */
-  function tracePlaced(row: number, col: number): void {
+  /** Build: an overlay with the four edges the two strokes draw. */
+  function makeTrace(): HTMLElement {
     const trace = make('div', 'place-trace', el);
     trace.setAttribute('aria-hidden', 'true');
     // Two strokes of two edges each: top then right, left then bottom.
     for (const side of ['top', 'right', 'left', 'bottom']) make('span', 'trace-edge', trace).dataset.side = side;
+    return trace;
+  }
+
+  /** Build: two strokes round a cell where a tile has just been placed. */
+  function tracePlaced(row: number, col: number): void {
+    const trace = makeTrace();
     place(trace, row + LINE_OFFSET, col + LINE_OFFSET);
-    traceCell(cells[row][col], trace, () => trace.remove());
+    traceCells([cells[row][col]], trace, TRACE_MS, () => trace.remove());
+  }
+
+  function traceRow(row: number): void {
+    const trace = makeTrace();
+    place(trace, row + LINE_OFFSET, `${1 + LINE_OFFSET} / span ${TABLE_SIZE}`);
+    traceCells(factors().map((col) => cells[row][col]), trace, ROW_TRACE_MS, () => trace.remove());
   }
 
   /** Which cells were holes at the last update in Build, to see a tile land. */
@@ -313,5 +327,5 @@ export function createBoard(el: HTMLElement): Board {
     return row && col ? { row: Number(row), col: Number(col) } : null;
   }
 
-  return { element: el, update, dataArea, focusCell, spotOf };
+  return { element: el, update, dataArea, focusCell, spotOf, traceRow };
 }

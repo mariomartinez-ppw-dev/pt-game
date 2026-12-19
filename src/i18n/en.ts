@@ -53,6 +53,7 @@ export const en: Strings = {
   buildCheckedSome: 'Some tiles went back to the tray',
   buildCheckedAll: 'All the tiles stayed in place',
   buildTakenApart: 'All the tiles went back to the tray',
+  buildRowDone: (n) => `The ${n} times table is complete and right`,
   reveal: 'Reveal',
   randomQuestion: 'Another at random',
   coverEmpty: 'Tap a cell and think of its result',

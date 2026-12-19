@@ -7,9 +7,9 @@ import {
   boardTiles, checkTiles, chooseRow, holeRows, pickStack, setBuildKind, takeApart,
   type BuildKind, type State, type Store,
 } from './state';
-import { factors } from './math';
+import { TABLE_SIZE, factors } from './math';
 import { createSegmented } from './segmented';
-import { loadPhysics, stopTumble, tumble, type Tile } from './tumble';
+import { flyBack, loadPhysics, stopTumble, tumble, type Tile } from './tumble';
 import { cellIndex } from './workshop';
 
 export interface BuildPanel {
@@ -172,6 +172,30 @@ export function createBuildPanel(
 
   let confirming = false;
   let texts: Strings | null = null;
+  /** The tiles at the last render, to see one taken back by a tap; null out of Build. */
+  let lastTiles: readonly number[] | null = null;
+  let lastScope = '';
+
+  /** A single tile gone from the board outside Check and Take apart: a tap took it back. */
+  function takenBack(state: State): void {
+    const tiles = boardTiles(state);
+    const scope = `${state.buildKind} ${state.buildRow}`;
+    const before = scope === lastScope ? lastTiles : null;
+    lastTiles = tiles;
+    lastScope = scope;
+    if (!before || busy || before === tiles) return;
+    let gone: number | null = null;
+    for (let i = 0; i < tiles.length; i++) {
+      if (tiles[i] === before[i]) continue;
+      if (tiles[i] || gone !== null) return;
+      gone = i;
+    }
+    if (gone === null) return;
+    const row = Math.floor(gone / TABLE_SIZE) + 1;
+    const col = (gone % TABLE_SIZE) + 1;
+    if (cellIndex(row, col) !== gone) return;
+    flyBack(board, { row, col, value: before[gone] }, { stackBox, carry });
+  }
 
   function setConfirming(on: boolean): void {
     confirming = on;
@@ -187,14 +211,25 @@ export function createBuildPanel(
   }
   setConfirming(false);
 
-  onPress(checkButton, () => {
+  onPress(checkButton, async () => {
     if (busy) return;
-    void play(placedTiles(false), true, () => {
-      const before = store.get().placed;
+    let fell = false;
+    await play(placedTiles(false), true, () => {
+      const before = boardTiles(store.get());
       store.set(checkTiles(store.get()));
-      const fell = store.get().placed !== before;
+      fell = boardTiles(store.get()) !== before;
       if (texts) live.textContent = fell ? texts.buildCheckedSome : texts.buildCheckedAll;
     });
+    // The times table of n, complete and with nothing wrong: the two strokes
+    // go round the whole row, like round a cell when a tile is placed. Only
+    // after Check, never on placing the last tile: that would tell early.
+    const state = store.get();
+    const row = state.buildKind === 'row' ? state.buildRow : null;
+    if (fell || row === null || state.mode !== 'build') return;
+    if (factors().every((col) => boardTiles(state)[cellIndex(row, col)])) {
+      board.traceRow(row);
+      if (texts) live.textContent = texts.buildRowDone(row);
+    }
   });
   apartButton.addEventListener('click', () => {
     setConfirming(true);
@@ -234,8 +269,10 @@ export function createBuildPanel(
       cancelConfirm();
       stopTumble();
       live.textContent = '';
+      lastTiles = null;
       return;
     }
+    takenBack(state);
     // The physics engine loads now, ready for the first Check.
     if (opening) void loadPhysics();
     const choosing = state.buildKind === 'row' && state.buildRow === null;

@@ -49,10 +49,54 @@ const FALL_MS = 1500;
 const RETURN_MS = 300;
 
 let running: { abort: () => void } | null = null;
+/** Tiles taken back by a tap, on their way to the stack. */
+const flights = new Set<() => void>();
 
 /** Stops whatever is moving and leaves the page as the state says (leaving Build). */
 export function stopTumble(): void {
   running?.abort();
+  for (const stop of [...flights]) stop();
+}
+
+/**
+ * A tap took a placed tile back (GDD §3.5): it flies straight to its stack,
+ * without falling, since falling says a tile was wrong. The state has
+ * changed already; what flies is a stand-in, and the stack shows it only
+ * once it lands. With reduced motion it is simply back.
+ */
+export function flyBack(board: Board, tile: { row: number; col: number; value: number }, hooks: TumbleHooks): void {
+  if (prefersReducedMotion()) return;
+  const area = board.dataArea();
+  const size = Math.min(area.cellWidth, area.cellHeight);
+  const x = area.left + (tile.col - 0.5) * area.cellWidth;
+  const y = area.top + (tile.row - 0.5) * area.cellHeight;
+  const layer = document.createElement('div');
+  layer.className = 'tumble-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  const el = document.createElement('div');
+  el.className = 'tumble-tile';
+  el.textContent = String(tile.value);
+  el.style.setProperty('--size', `${size}px`);
+  el.style.left = `${x - size / 2}px`;
+  el.style.top = `${y - size / 2}px`;
+  layer.append(el);
+  document.body.append(layer);
+  hooks.carry(tile.value, 1);
+  const box = hooks.stackBox(tile.value);
+  const flight = el.animate(
+    [
+      { transform: moved(0, 0, 0), opacity: 1 },
+      { transform: moved(box.left + box.width / 2 - x, box.top + box.height / 2 - y, 0, box.width / size), opacity: 0.6 },
+    ],
+    { duration: RETURN_MS, easing: 'ease-in-out', fill: 'forwards' },
+  );
+  const land = () => {
+    if (!flights.delete(land)) return;
+    layer.remove();
+    hooks.carry(tile.value, -1);
+  };
+  flights.add(land);
+  flight.finished.then(land, land);
 }
 
 /**
@@ -67,7 +111,7 @@ export async function tumble(
   hooks: TumbleHooks,
   apply: () => void,
 ): Promise<void> {
-  stopTumble();
+  running?.abort();
   if (!tiles.length) {
     apply();
     return;
