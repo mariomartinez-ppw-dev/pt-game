@@ -38,8 +38,9 @@ export interface BuildPanel {
  *
  * "Check" sends the wrong tiles back, saying nothing else: the holes left
  * show where. "Take apart" empties the table after a confirmation in the
- * same place, never a dialog on top: the confirm button takes "Check"'s
- * place and a ✕ takes its own, so a quick double tap cancels.
+ * same place, never a dialog on top: "Take apart" splits into a red
+ * "Take apart" that confirms and a round ✕ that cancels, and "Check"
+ * stays where it is, dimmed.
  */
 export function createBuildPanel(
   panel: HTMLElement,
@@ -162,7 +163,10 @@ export function createBuildPanel(
   cancelButton.innerHTML = icons.close;
   const actions = document.createElement('div');
   actions.className = 'build-actions';
-  actions.append(checkButton, confirmButton, apartButton, cancelButton);
+  const confirmGroup = document.createElement('div');
+  confirmGroup.className = 'build-confirming';
+  confirmGroup.append(confirmButton, cancelButton);
+  actions.append(checkButton, apartButton, confirmGroup);
 
   // Only for assistive technology: the board already shows what happened.
   const live = document.createElement('p');
@@ -171,6 +175,8 @@ export function createBuildPanel(
   panel.append(pill.element, tray, chooser, actions, live);
 
   let confirming = false;
+  /** No tile on the board: nothing to check or take apart. */
+  let empty = true;
   let texts: Strings | null = null;
   /** The tiles at the last render, to see one taken back by a tap; null out of Build. */
   let lastTiles: readonly number[] | null = null;
@@ -200,10 +206,9 @@ export function createBuildPanel(
   function setConfirming(on: boolean): void {
     confirming = on;
     panel.toggleAttribute('data-confirming', on);
-    checkButton.hidden = on;
+    checkButton.disabled = on || empty;
     apartButton.hidden = on;
-    confirmButton.hidden = !on;
-    cancelButton.hidden = !on;
+    confirmGroup.hidden = !on;
   }
   function cancelConfirm(): void {
     if (!confirming) return;
@@ -300,10 +305,10 @@ export function createBuildPanel(
     }
     resetRoving(tray, visibleStacks());
     markMore();
-    const empty = !tiles.some(Boolean);
+    empty = !tiles.some(Boolean);
     if (empty) cancelConfirm();
     checkButton.textContent = t.buildCheck;
-    checkButton.disabled = empty;
+    checkButton.disabled = empty || confirming;
     apartButton.textContent = t.takeApart;
     apartButton.disabled = empty;
     confirmButton.textContent = t.takeApart;
