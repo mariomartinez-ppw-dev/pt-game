@@ -40,8 +40,12 @@ export interface BuildPanel {
  * show where. "Take apart" empties the table after a confirmation in the
  * same place, never a dialog on top: "Take apart" splits into a red
  * "Take apart" that confirms and a round ✕ that cancels, and "Check"
- * stays where it is, dimmed.
+ * stays where it is, dimmed. The confirm button ignores taps for a moment
+ * after it appears, so a quick double tap on "Take apart" takes nothing apart.
  */
+/** How long the confirm button of "Take apart" ignores taps after it appears. */
+const CONFIRM_GUARD_MS = 400;
+
 export function createBuildPanel(
   panel: HTMLElement,
   store: Store,
@@ -175,6 +179,8 @@ export function createBuildPanel(
   panel.append(pill.element, tray, chooser, actions, live);
 
   let confirming = false;
+  /** When the confirm button appeared: taps before CONFIRM_GUARD_MS are a double tap. */
+  let confirmShownAt = 0;
   /** No tile on the board: nothing to check or take apart. */
   let empty = true;
   let texts: Strings | null = null;
@@ -205,6 +211,7 @@ export function createBuildPanel(
 
   function setConfirming(on: boolean): void {
     confirming = on;
+    if (on) confirmShownAt = performance.now();
     panel.toggleAttribute('data-confirming', on);
     checkButton.disabled = on || empty;
     apartButton.hidden = on;
@@ -241,6 +248,7 @@ export function createBuildPanel(
     cancelButton.focus();
   });
   confirmButton.addEventListener('click', () => {
+    if (performance.now() - confirmShownAt < CONFIRM_GUARD_MS) return;
     setConfirming(false);
     apartButton.focus();
     if (busy) return;
