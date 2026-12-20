@@ -1783,6 +1783,19 @@ button:focus-visible {
   white-space: nowrap;
 }
 
+/* Narrow phones (320 px): the label shrinks a little so it fits its half;
+   the button keeps its size. */
+@media (max-width: 359px) {
+  .build-actions .build-confirm {
+    padding: 0 0.25rem;
+    font-size: 0.9rem;
+  }
+
+  .build-confirming {
+    gap: 0.25rem;
+  }
+}
+
 .build-actions .build-cancel {
   display: inline-flex;
   align-items: center;
