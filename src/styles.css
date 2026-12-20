@@ -1830,8 +1830,16 @@ button:focus-visible {
   }
 
   .tray {
-    /* Minus the pill, the actions and the strip above. */
-    max-height: max(7.5rem, 100dvh - 14.75rem);
+    /* Minus the pill, the actions and the strip above. The floor is one row
+       of tiles, not more: a phone in landscape with the browser's address
+       bar leaves about 330 px, and a taller floor made the page scroll. */
+    max-height: max(var(--tile) + 1rem, 100dvh - 14.75rem);
+  }
+
+  /* Choosing n: the gaps of the tray, so the two rows fit the same height. */
+  .row-choices {
+    gap: 0.3rem;
+    padding-block: 0;
   }
 }
 
