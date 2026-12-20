@@ -23,6 +23,8 @@ import { createSwapPanel } from './swap';
 import { createTwinsPanel } from './twins';
 import { createFoldDialog } from './fold';
 import { createDiagonalPanel } from './diagonal';
+import { fadeIn } from './motion';
+import { createWelcome, shouldWelcome } from './welcome';
 import { createWorkshop } from './workshop';
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
@@ -139,8 +141,30 @@ const menu = createMenu(
     }
   },
   () => share(),
+  () => {
+    app.hidden = true;
+    welcome.show(true);
+  },
   () => settings.open(),
 );
+
+const app = $('.app');
+const welcomeEl = $('#welcome');
+const welcome = createWelcome(welcomeEl, (fromMenu) => {
+  if (!fromMenu) {
+    prefs.welcomed = true;
+    savePrefs(prefs);
+  }
+  app.hidden = false;
+  fadeIn(app);
+  // The offline note arrived while the welcome was up: shown now, once.
+  if (offlinePending) {
+    offlinePending = false;
+    showStatus(t.offlineReady);
+  }
+  // Back from "About": everything is as it was, with focus on the menu button.
+  if (fromMenu) menuButton.focus();
+});
 
 function render(): void {
   const state = store.get();
@@ -171,6 +195,7 @@ function render(): void {
   foldDialog.render(t);
   menu.render(state, t);
   settings.render(t, langChoice);
+  welcome.render(t);
 }
 
 // Routes (GDD §2.4): the address follows the mode and the guides. Changing
@@ -194,6 +219,11 @@ function writeRoute(state: State): void {
 
 /** Opens the address's route; an invalid one opens the plain table and is cleaned up. */
 function followAddress(): void {
+  // Back, forward or a new link while the welcome is up: show where it leads.
+  if (!welcomeEl.hidden) {
+    welcome.dismiss();
+    app.hidden = false;
+  }
   const state = store.get();
   if (location.hash === formatRoute(state)) return;
   const route = parseRoute(location.hash) ?? { mode: 'table' as const, row: 0, col: 0 };
@@ -215,7 +245,13 @@ workshop.subscribe(render);
 window.addEventListener('popstate', followAddress);
 window.addEventListener('hashchange', followAddress);
 render();
-document.querySelector<HTMLElement>('.app')!.hidden = false;
+const standalone =
+  matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+if (shouldWelcome(prefs.welcomed === true, location.hash, standalone)) {
+  welcome.show(false);
+} else {
+  app.hidden = false;
+}
 
 // Brief notes in the empty space below the board. Tap or wait to dismiss.
 const STATUS_DURATION_MS = 6000;
@@ -248,5 +284,10 @@ async function share(): Promise<void> {
   if (outcome === 'failed') showStatus(t.shareFailed, true);
 }
 
-// Shown once, only after every essential file is cached.
-registerServiceWorker(() => showStatus(t.offlineReady));
+// Shown once, only after every essential file is cached. The note lives in
+// the app: if the welcome is up, it waits until the child enters.
+let offlinePending = false;
+registerServiceWorker(() => {
+  if (welcomeEl.hidden) showStatus(t.offlineReady);
+  else offlinePending = true;
+});

@@ -27,10 +27,12 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Tabla de multiplicar del 1 al 10: la fila 7 y la columna 6 se cruzan en el 42." />
+    <meta property="og:image:alt" content="Unos niños construyen una tabla de multiplicar gigante: uno sentado encima, otro acostado, una niña señala un hueco y un niño decide qué ficha poner." />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <!-- Only on the first visit to the plain address (src/welcome.ts). -->
+    <section id="welcome" class="welcome" hidden></section>
     <!-- Hidden until the first render, so no empty button flashes on load. -->
     <main class="app" hidden>
       <div class="result-area">

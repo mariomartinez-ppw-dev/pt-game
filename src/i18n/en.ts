@@ -13,6 +13,12 @@ const columnsOf = (columns: number, size: number) =>
 
 export const en: Strings = {
   appTitle: 'My multiplication table lab',
+  welcomeLead: 'To discover where each result of the multiplication table comes from.',
+  welcomeArt: 'Some kids build a giant multiplication table: one sits on top, another lies on it, a girl points at a gap and a boy decides which tile to place.',
+  welcomeEnter: 'Start',
+  welcomeBack: 'Back',
+  welcomeTile: (value: number) => `Tile ${value}`,
+  dedication: 'Con cariño, para Gonzalo, de papá, 2026',
   boardLabel: 'Multiplication table from 1 to 10',
   cornerLabel: 'Rows times columns',
   hint: 'Tap a cell or slide a guide',
@@ -109,6 +115,7 @@ export const en: Strings = {
   share: 'Share',
   linkCopied: 'Link copied',
   shareFailed: 'Could not share the link',
+  about: 'About',
   settings: 'Settings',
   language: 'Language',
   languageAuto: 'Device language',

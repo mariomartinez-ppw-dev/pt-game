@@ -111,10 +111,11 @@ export function attachBrush(board: Board, store: Store, workshop: Workshop): voi
     board.focusCell(clamp(next.row), clamp(next.col));
   });
 
-  // Undo from the keyboard, unless a dialog is open or a text field has the focus.
+  // Undo from the keyboard, unless a dialog is open, the board is hidden (the
+  // welcome screen is up) or a text field has the focus.
   document.addEventListener('keydown', (event) => {
     if (!painting() || event.key.toLowerCase() !== 'z' || !(event.ctrlKey || event.metaKey) || event.shiftKey) return;
-    if (document.querySelector('dialog[open]')) return;
+    if (document.querySelector('dialog[open]') || el.closest('[hidden]')) return;
     if ((event.target as Element).closest('input, textarea')) return;
     event.preventDefault();
     workshop.undo();

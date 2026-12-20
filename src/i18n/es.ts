@@ -13,6 +13,13 @@ const columnsOf = (columns: number, size: number) =>
 
 export const es = {
   appTitle: 'Mi laboratorio de la tabla pitagórica',
+  welcomeLead: 'Para descubrir de dónde sale cada resultado de la tabla de multiplicar.',
+  welcomeArt: 'Unos niños construyen una tabla de multiplicar gigante: uno sentado encima, otro acostado, una niña señala un hueco y un niño decide qué ficha poner.',
+  welcomeEnter: 'Entrar',
+  welcomeBack: 'Volver',
+  welcomeTile: (value: number) => `Ficha ${value}`,
+  /** Hidden behind the riddle of the welcome screen. Spanish in both languages: it is personal. */
+  dedication: 'Con cariño, para Gonzalo, de papá, 2026',
   boardLabel: 'Tabla de multiplicar del 1 al 10',
   cornerLabel: 'Filas por columnas',
   hint: 'Tocar una casilla o deslizar una guía',
@@ -116,6 +123,7 @@ export const es = {
   share: 'Compartir',
   linkCopied: 'Enlace copiado',
   shareFailed: 'No se pudo compartir el enlace',
+  about: 'Acerca de',
   settings: 'Ajustes',
   language: 'Idioma',
   languageAuto: 'Según el dispositivo',

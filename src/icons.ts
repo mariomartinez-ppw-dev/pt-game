@@ -14,6 +14,8 @@ export const icons = {
   ),
   // Three linked dots: share.
   share: svg('<circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.7 10.7l6.6-3.9M8.7 13.3l6.6 3.9"/>'),
+  // A circled "i": about (the welcome screen again).
+  about: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="0.6" fill="currentColor"/>'),
   // Closes a dialog.
   close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
   table: svg('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/>'),

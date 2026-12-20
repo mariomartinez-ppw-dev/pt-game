@@ -11,18 +11,21 @@ export interface Prefs {
   lang?: Lang;
   /** The name on the printed sheet's title, remembered for next time (GDD §5.3). */
   printName?: string;
+  /** The welcome screen was passed once on this device: it never shows again. */
+  welcomed?: true;
 }
 
 /** Reads stored preferences; anything unknown or damaged is left out. */
 export function parsePrefs(raw: string | null): Prefs {
   if (!raw) return {};
   try {
-    const parsed = JSON.parse(raw) as { v?: number; data?: { lang?: unknown; printName?: unknown } };
+    const parsed = JSON.parse(raw) as { v?: number; data?: { lang?: unknown; printName?: unknown; welcomed?: unknown } };
     if (parsed.v !== VERSION || !parsed.data) return {};
     const prefs: Prefs = {};
     if (isLang(parsed.data.lang)) prefs.lang = parsed.data.lang;
     const name = parsed.data.printName;
     if (typeof name === 'string' && name.trim()) prefs.printName = name.trim().slice(0, NAME_MAX);
+    if (parsed.data.welcomed === true) prefs.welcomed = true;
     return prefs;
   } catch {
     return {};

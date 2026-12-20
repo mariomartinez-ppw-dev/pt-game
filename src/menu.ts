@@ -41,7 +41,8 @@ interface Option {
  * its dialog: one option per
  * mode, grouped in sections, one mode at a time. Choosing closes the dialog.
  * After a separator, one centered row of round icon buttons: Share (the link
- * of what is on screen) and Settings, always the last. Neither is a mode, so
+ * of what is on screen), About (the welcome screen again) and Settings,
+ * always the last. Neither is a mode, so
  * they do not look like one; each carries its accessible name.
  */
 export function createMenu(
@@ -51,6 +52,7 @@ export function createMenu(
   store: Store,
   onChoose: (mode: Mode) => void,
   onShare: () => void,
+  onAbout: () => void,
   onSettings: () => void,
 ): Menu {
   button.innerHTML = icons.menu;
@@ -107,10 +109,11 @@ export function createMenu(
     return button;
   };
   const share = tool(icons.share, onShare);
+  const about = tool(icons.about, onAbout);
   const settings = tool(icons.settings, onSettings);
   const tools = document.createElement('div');
   tools.className = 'menu-tools';
-  tools.append(share, settings);
+  tools.append(share, about, settings);
   dialog.append(separator, tools);
 
   button.addEventListener('click', () => {
@@ -127,6 +130,7 @@ export function createMenu(
       title.textContent = t.menu;
       close.setAttribute('aria-label', t.close);
       share.setAttribute('aria-label', t.share);
+      about.setAttribute('aria-label', t.about);
       settings.setAttribute('aria-label', t.settings);
       SECTIONS.forEach((section, index) => (sectionTitles[index].textContent = section.title(t)));
       for (const [entry, option] of options) {

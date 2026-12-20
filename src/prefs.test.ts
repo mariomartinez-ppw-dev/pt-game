@@ -18,6 +18,11 @@ describe('parsePrefs', () => {
     expect(parsePrefs(stored({ printName: 'x'.repeat(99) })).printName).toHaveLength(NAME_MAX);
   });
 
+  it('remembers that the welcome screen was passed', () => {
+    expect(parsePrefs(stored({ welcomed: true }))).toEqual({ welcomed: true });
+    expect(parsePrefs(stored({ welcomed: 'yes' }))).toEqual({});
+  });
+
   it('ignores missing, foreign or damaged data', () => {
     expect(parsePrefs(null)).toEqual({});
     expect(parsePrefs('nope')).toEqual({});
