@@ -101,7 +101,7 @@ Evita la sobreingeniería. No crees abstracciones (registros, plugins, jerarquí
 ## Comandos
 
 - `npm install`: con npm 10.9 falla un error interno de npm al resolver los peers opcionales de Vitest 5. Si ocurre, usar `npx -y npm@11 install`.
-- `npm run dev -- --host`: servidor de desarrollo, accesible desde el teléfono en la red local.
+- `npm run dev`: servidor de desarrollo en el puerto 5174, accesible desde el teléfono en la misma red wifi (`http://<IP de la computadora>:5174/`, la IP sale con `hostname -I`). Es la forma de probar en el teléfono **sin publicar**: el push a `main` publica en producción. Por ser `http`, no permite instalar la app ni probar el modo sin conexión.
 - `npm test`: Vitest (funciones puras: matemática, estado, textos).
 - `npm run typecheck`: TypeScript 7 (`tsc --noEmit`).
 - `npm run build` y `npm run preview`: compilación de producción, con comprobación de tipos. La vista previa se sirve en `http://localhost:4173/pt-game/`, igual que en GitHub Pages. El service worker solo existe en producción; en `npm run dev` no se registra.

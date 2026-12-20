@@ -5,6 +5,10 @@ import { defineConfig } from 'vitest/config';
 // The dev server stays at the root.
 export default defineConfig(({ command, isPreview }) => ({
   base: command === 'build' || isPreview ? '/pt-game/' : '/',
+  // The dev server listens on the local network, so a phone on the same Wi-Fi
+  // can test changes before they are pushed. A fixed port keeps its address
+  // stable; if it is taken, Vite stops instead of moving to another one.
+  server: { host: true, port: 5174, strictPort: true },
   plugins: [
     VitePWA({
       // The waiting worker is activated by src/pwa.ts, never mid-session.
