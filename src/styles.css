@@ -2188,21 +2188,27 @@ button:focus-visible {
 /* Welcome screen (GDD §2.1): only on the first visit to the plain address.
    The illustration, the title, one line and "Enter"; nothing else. */
 .welcome {
-  position: relative;
   min-height: 100dvh;
   box-sizing: border-box;
   display: grid;
   justify-items: center;
   align-content: center;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.25rem;
   padding: max(1rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
-    calc(max(1.5rem, env(safe-area-inset-bottom)) + 2.5rem) max(1.25rem, env(safe-area-inset-left));
+    max(1.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
   text-align: center;
 }
 
 .welcome[hidden] {
   display: none;
+}
+
+.welcome-stage {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  width: 100%;
 }
 
 .welcome-figure {
@@ -2274,13 +2280,12 @@ button:focus-visible {
   display: none;
 }
 
-/* The riddle's dedication, at the foot of the screen (in the room the
-   padding keeps for it), so nothing moves when it appears. */
+/* The riddle's dedication, right under the drawing. Its line is kept while
+   empty, so nothing moves when it appears. */
 .welcome-dedication {
-  position: absolute;
-  inset-inline: 1rem;
-  bottom: max(1rem, env(safe-area-inset-bottom));
+  min-height: 1.4em;
   margin: 0;
+  line-height: 1.4;
   color: var(--muted);
   font-style: italic;
   animation: fade-up 0.6s ease-out;
@@ -2344,16 +2349,8 @@ button:focus-visible {
     gap: 2rem;
   }
 
-  .welcome {
-    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
-  }
-
+  /* The drawing leaves room for the dedication's line and its gap. */
   .welcome-figure {
-    width: min(100%, (100dvh - 2.5rem) * 1024 / 936);
-  }
-
-  /* At the foot of the text's column, where there is room to spare. */
-  .welcome-dedication {
-    inset-inline-start: 50%;
+    width: min(100%, (100dvh - 2.5rem - 1.4em - 0.75rem) * 1024 / 936);
   }
 }

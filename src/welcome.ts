@@ -37,7 +37,7 @@ export function shouldWelcome(welcomed: boolean, hash: string, standalone: boole
  * returns to where the child was (Escape too).
  * A riddle hides in the picture: helping the doubting boy (tapping his 28,
  * the tile for the hole 4 × 7) sends it from his hand to its place; then he
- * smiles and a dedication appears at the foot of the screen. The other tiles
+ * smiles and a dedication appears right under the drawing. The other tiles
  * do nothing: no error, as in Build. The drawing is inlined (loaded apart,
  * on first show) so its classes can change: `placed` and `solved`.
  */
@@ -140,7 +140,11 @@ export function createWelcome(root: HTMLElement, onLeave: (fromMenu: boolean) =>
   const text = document.createElement('div');
   text.className = 'welcome-text';
   text.append(title, lead, enter);
-  root.append(figure, text, dedication);
+  // The drawing and the dedication's line under it, kept empty until solved.
+  const stage = document.createElement('div');
+  stage.className = 'welcome-stage';
+  stage.append(figure, dedication);
+  root.append(stage, text);
 
   return {
     /** Hides the screen without leaving through its button (the address changed). */
